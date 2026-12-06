@@ -1,0 +1,90 @@
+# Central configuration. All paths are relative to the repo root.
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  figures: reports/figures
+  runs: reports/runs
+
+socrata:
+  domain: data.cityofnewyork.us
+  page_size: 50000
+  timeout_s: 120
+  max_retries: 5
+  datasets:
+    complaints_311: erm2-nwe9
+    nta_boundaries: 9nt8-h7nd
+    tract_nta_equivalency: hm78-6dwm
+
+complaints:
+  complaint_type: HEAT/HOT WATER
+  agency: HPD
+  # Heating seasons: [start, end) — end is exclusive (Oct 1 .. May 31 inclusive).
+  seasons:
+    "2023-24": {start: "2023-10-01", end: "2024-06-01"}
+    "2024-25": {start: "2024-10-01", end: "2025-06-01"}
+  columns:
+    - unique_key
+    - created_date
+    - closed_date
+    - status
+    - resolution_description
+    - incident_address
+    - bbl
+    - latitude
+    - longitude
+    - borough
+
+census:
+  year: 2024           # ACS 2020-2024 5-year
+  dataset: acs/acs5
+  state_fips: "36"
+  county_fips: ["005", "047", "061", "081", "085"]   # Bronx, Kings, New York, Queens, Richmond
+  variables:
+    median_income: B19013_001E
+    households: B25003_001E
+    renter_households: B25003_003E
+
+equity:
+  n_quartiles: 4
+  # NTAs with fewer households are non-residential (parks, airports, cemeteries)
+  min_households: 500
+  crs_projected: 2263  # NY State Plane Long Island (ft)
+
+stream:
+  bootstrap_servers: localhost:9092
+  cycle_hours: 4
+  topics:
+    complaint_events: complaint-events
+    nta_equity: nta-equity
+    dispatch_requests: dispatch-requests
+    assignments: assignments
+    backlog_log: backlog-log
+
+estimate:
+  # incident = chain of reports from the same building with gaps <= this many days
+  incident_gap_days: 3
+  # NTAs with fewer observed incidents shrink toward their quartile mean
+  shrinkage_prior_incidents: 30
+
+dispatch:
+  inspectors: 30            # K
+  capacity_per_inspector: 4 # C inspections per inspector per cycle
+  demand_source: corrected  # raw | corrected
+  policy: fair_lp           # fcfs | efficiency_lp | fair_lp | maxmin_lp
+  epsilon: 0.1              # wait-ratio slack for fair_lp
+  wait_weight_power: 1.0    # weight = (1 + mean age in days) ** power
+  proactive_hit_rate: 0.5   # P(proactive inspection finds a hidden incident | one exists)
+  solver_time_limit_s: 10
+
+synthetic:
+  seed: 7
+  # reporting probability per incident by income quartile (Q1 = lowest income)
+  report_prob_by_quartile: [0.35, 0.5, 0.65, 0.8]
+  # given an incident is reported, extra reports ~ Poisson(repeat_mean_by_quartile)
+  repeat_mean_by_quartile: [0.8, 1.0, 1.2, 1.4]
+  incident_duration_days_mean: 7.0
+
+experiments:
+  season: "2024-25"
+  epsilons: [0.0, 0.1, 0.25, 0.5]

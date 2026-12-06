@@ -1,0 +1,33 @@
+# secrets
+.env
+
+# data & outputs
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+reports/runs/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# java / gradle
+stream-java/.gradle/
+stream-java/build/
+stream-java/bin/
+*.class
+/tmp/kafka-streams/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
