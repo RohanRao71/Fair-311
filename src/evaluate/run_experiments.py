@@ -279,7 +279,11 @@ def analyse(runs: pd.DataFrame, quarts: pd.DataFrame, cfg: dict[str, Any]) -> di
                                         QUARTILE_METRICS, bs["n_resamples"], bs["level"], bs["seed"])
     tests = []
     for (study, ds, k, h), g in runs.groupby(["study", "dataset", "inspectors", "cycle_hours"]):
-        t = paired_vs_baseline(g, "unit", "policy_key", ex["baseline"], RUN_METRICS, bs["n_resamples"],
+        # ``experiments.baseline`` names a policy family; the runs are keyed by family + demand source
+        base_keys = g.loc[g["policy"] == ex["baseline"], "policy_key"].unique()
+        if len(base_keys) != 1:
+            raise ValueError(f"expected one baseline run per unit in {study}/{ds}, found {list(base_keys)}")
+        t = paired_vs_baseline(g, "unit", "policy_key", str(base_keys[0]), RUN_METRICS, bs["n_resamples"],
                                bs["level"], bs["seed"])
         tests.append(t.assign(study=study, dataset=ds, inspectors=k, cycle_hours=h))
     out["paired_tests"] = pd.concat(tests, ignore_index=True)
@@ -424,6 +428,9 @@ def main() -> None:
         nmap = pd.read_csv(out / "nta_map.csv")
         series = pd.read_csv(out / "demo_failure_series.csv")
         n_tasks = len(runs)
+        previous = out / "summary.json"  # keep the runtime of the run that produced runs.csv
+        if previous.exists():
+            t0 -= json.loads(previous.read_text(encoding="utf-8")).get("runtime_s", 0.0)
     else:
         tasks = build_tasks(cfg, args.only, args.quick)
         workers = args.workers or cfg["experiments"]["workers"] or max(1, (os.cpu_count() or 2) - 2)

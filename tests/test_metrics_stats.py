@@ -95,6 +95,13 @@ def test_paired_vs_baseline() -> None:
     assert t["wilcoxon_p"] < 0.01
 
 
+def test_paired_vs_baseline_rejects_unknown_baseline() -> None:
+    """A misspelt baseline must fail loudly, not yield n = 0 comparisons with p = 1."""
+    df = pd.DataFrame({"unit": [0, 1], "policy": ["base", "new"], "m": [1.0, 2.0]})
+    with pytest.raises(ValueError, match="baseline"):
+        paired_vs_baseline(df, "unit", "policy", "efficiency_lp", ["m"], 100, 0.95, 0)
+
+
 def test_replay_is_deterministic() -> None:
     rng = np.random.default_rng(3)
     ts = np.sort(rng.integers(0, 10 * 24 * H, 400))

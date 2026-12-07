@@ -1,0 +1,1033 @@
+cycle_ts_ms,income_quartile,open_reports,over_sla_reports,dataset,policy_key,label
+1736726400000,1,3400,1429,real,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,2,1555,730,real,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,3,1017,385,real,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,4,709,281,real,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,1,3305,1396,real,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,2,1463,677,real,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,3,1037,404,real,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,4,709,286,real,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,1,2989,1270,real,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,2,1505,709,real,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,3,1023,387,real,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,4,735,305,real,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,1,2976,1317,real,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,2,1506,737,real,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,3,1041,419,real,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,4,722,308,real,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,1,2894,1278,real,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,2,1582,809,real,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,3,1085,454,real,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,4,694,296,real,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,1,2923,1288,real,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,2,1641,858,real,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,3,1095,477,real,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,4,624,240,real,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,1,3038,1394,real,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,2,1509,778,real,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,3,989,399,real,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,4,660,252,real,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,1,3011,1373,real,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,2,1299,636,real,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,3,1015,417,real,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,4,674,255,real,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,1,2964,1321,real,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,2,1205,558,real,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,3,1049,428,real,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,4,686,256,real,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,1,3105,1358,real,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,2,1294,586,real,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,3,1129,464,real,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,4,523,149,real,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,1,3023,1282,real,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,2,1338,598,real,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,3,1199,496,real,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,4,522,138,real,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,1,3039,1276,real,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,2,1336,550,real,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,3,1228,477,real,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,4,572,157,real,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,1,3029,1247,real,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,2,1386,540,real,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,3,1193,446,real,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,4,602,159,real,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,1,3019,1256,real,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,2,1356,521,real,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,3,1116,385,real,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,4,612,165,real,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,1,2883,1088,real,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,2,1368,505,real,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,3,1161,393,real,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,4,602,146,real,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,1,2895,1045,real,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,2,1491,541,real,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,3,1218,403,real,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,4,597,125,real,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,1,3094,1103,real,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,2,1408,475,real,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,3,1285,449,real,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,4,578,109,real,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,1,3007,973,real,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,2,1488,462,real,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,3,1373,481,real,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,4,621,134,real,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,1,2991,936,real,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,2,1575,495,real,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,3,1386,460,real,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,4,654,150,real,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,1,2856,857,real,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,2,1457,408,real,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,3,1423,473,real,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,4,666,160,real,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,1,2997,891,real,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,2,1354,336,real,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,3,1292,400,real,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,4,685,174,real,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,1,3115,943,real,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,2,1197,229,real,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,3,1379,438,real,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,4,690,166,real,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,1,2952,851,real,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,2,1285,278,real,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,3,1447,462,real,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,4,744,193,real,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,1,3135,914,real,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,2,1383,313,real,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,3,1301,396,real,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,4,785,222,real,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,1,3015,827,real,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,2,1483,340,real,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,3,1356,427,real,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,4,817,244,real,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,1,3080,842,real,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,2,1525,356,real,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,3,1081,302,real,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,4,833,257,real,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,1,2885,716,real,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,2,1520,332,real,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,3,1122,313,real,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,4,855,266,real,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,1,2702,621,real,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,2,1620,376,real,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,3,1131,327,real,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,4,912,293,real,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,1,2619,583,real,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,2,1691,436,real,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,3,923,231,real,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,4,959,318,real,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,1,2615,618,real,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,2,1658,459,real,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,3,960,261,real,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,4,1002,361,real,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,1,2524,606,real,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,2,1663,510,real,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,3,889,233,real,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,4,1014,389,real,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,1,2560,621,real,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,2,1489,446,real,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,3,911,241,real,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,4,883,312,real,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,1,2492,616,real,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,2,1364,407,real,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,3,924,263,real,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,4,888,332,real,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,1,2660,725,real,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,2,1425,464,real,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,3,967,304,real,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,4,637,215,real,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,1,2470,655,real,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,2,1411,460,real,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,3,1022,335,real,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,4,658,240,real,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,1,2516,713,real,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,2,1415,492,real,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,3,1009,361,real,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,4,606,211,real,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,1,2565,775,real,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,2,1398,504,real,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,3,842,262,real,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,4,612,228,real,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,1,2496,712,real,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,2,1370,499,real,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,3,832,252,real,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,4,559,201,real,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,1,2443,725,real,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,2,1208,408,real,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,3,832,256,real,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,4,575,211,real,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,1,2453,762,real,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,2,1212,431,real,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,3,831,264,real,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,4,542,203,real,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,1,2503,788,real,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,2,1225,458,real,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,3,807,233,real,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,4,557,217,real,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,1,2427,771,real,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,2,1272,509,real,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,3,848,246,real,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,4,587,243,real,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,1,2522,806,real,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,2,1298,538,real,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,3,908,279,real,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,4,441,169,real,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,1,3021,1124,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,2,1321,570,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,3,1278,554,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,4,735,296,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,1,2876,1064,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,2,1256,535,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,3,1219,521,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,4,716,293,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,1,2784,1034,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,2,1237,506,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,3,1211,515,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,4,707,293,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,1,2854,1091,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,2,1240,528,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,3,1229,538,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,4,719,317,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,1,2924,1153,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,2,1269,550,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,3,1234,539,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,4,734,339,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,1,2940,1164,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,2,1270,542,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,3,1201,534,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,4,743,331,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,1,2908,1182,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,2,1264,530,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,3,1191,531,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,4,731,306,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,1,2809,1142,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,2,1252,518,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,3,1160,498,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,4,699,280,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,1,2732,1073,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,2,1231,490,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,3,1143,474,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,4,693,267,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,1,2769,1058,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,2,1264,493,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,3,1171,482,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,4,700,256,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,1,2826,1053,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,2,1302,499,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,3,1147,459,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,4,706,264,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,1,2873,1013,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,2,1353,491,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,3,1185,454,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,4,676,242,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,1,2848,953,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,2,1394,484,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,3,1216,457,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,4,683,237,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,1,2821,931,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,2,1353,442,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,3,1197,434,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,4,659,227,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,1,2811,872,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,2,1353,398,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,3,1187,402,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,4,656,214,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,1,2858,842,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,2,1411,407,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,3,1124,368,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,4,689,213,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,1,2919,829,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,2,1458,402,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,3,1168,392,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,4,698,206,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,1,3017,860,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,2,1526,396,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,3,1209,378,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,4,719,203,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,1,3036,831,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,2,1559,398,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,3,1253,374,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,4,711,200,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,1,2922,742,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,2,1539,373,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,3,1248,366,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,4,683,180,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,1,2927,703,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,2,1494,348,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,3,1242,353,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,4,667,180,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,1,2969,712,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,2,1493,329,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,3,1288,368,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,4,695,177,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,1,2917,694,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,2,1489,332,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,3,1280,354,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,4,724,196,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,1,2952,710,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,2,1525,349,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,3,1298,341,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,4,727,195,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,1,2912,647,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,2,1506,342,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,3,1301,348,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,4,726,200,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,1,2873,624,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,2,1492,332,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,3,1244,334,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,4,702,196,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,1,2821,622,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,2,1507,333,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,3,1222,340,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,4,693,184,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,1,2791,629,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,2,1537,352,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,3,1235,361,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,4,729,200,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,1,2723,599,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,2,1536,364,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,3,1232,361,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,4,741,197,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,1,2711,649,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,2,1521,366,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,3,1215,360,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,4,751,203,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,1,2678,668,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,2,1511,386,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,3,1164,331,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,4,755,218,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,1,2575,592,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,2,1482,374,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,3,1128,322,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,4,690,186,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,1,2508,593,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,2,1430,388,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,3,1085,316,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,4,654,181,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,1,2520,629,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,2,1463,433,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,3,1062,319,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,4,649,193,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,1,2554,672,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,2,1482,475,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,3,1039,326,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,4,642,188,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,1,2546,741,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,2,1421,476,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,3,1013,347,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,4,642,191,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,1,2530,765,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,2,1370,456,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,3,930,332,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,4,605,171,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,1,2390,687,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,2,1322,424,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,3,914,319,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,4,587,165,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,1,2364,689,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,2,1284,425,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,3,874,293,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,4,562,153,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,1,2213,622,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,2,1244,408,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,3,892,315,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,4,568,167,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,1,2186,634,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,2,1233,408,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,3,906,316,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,4,574,179,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,1,2240,657,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,2,1153,357,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,3,931,333,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,4,576,187,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,1,2322,688,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,2,1095,345,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,3,900,306,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,4,562,168,real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,1,3103,1182,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,2,1265,527,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,3,1265,519,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,4,745,295,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,1,3030,1133,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,2,1217,502,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,3,1206,485,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,4,712,279,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,1,2923,1109,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,2,1184,478,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,3,1191,469,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,4,704,275,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,1,2970,1156,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,2,1197,510,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,3,1205,492,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,4,704,299,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,1,3042,1214,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,2,1204,506,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,3,1210,498,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,4,718,321,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,1,3065,1235,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,2,1217,507,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,3,1183,494,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,4,727,312,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,1,2988,1213,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,2,1214,482,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,3,1187,485,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,4,717,289,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,1,2865,1128,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,2,1188,452,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,3,1174,475,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,4,691,270,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,1,2799,1076,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,2,1154,427,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,3,1152,445,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,4,663,243,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,1,2856,1094,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,2,1200,428,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,3,1102,419,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,4,683,250,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,1,2882,1088,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,2,1223,412,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,3,1081,407,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,4,679,256,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,1,2910,1051,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,2,1272,411,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,3,1128,415,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,4,685,252,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,1,2887,999,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,2,1313,408,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,3,1154,415,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,4,692,241,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,1,2876,1013,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,2,1285,363,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,3,1137,408,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,4,657,226,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,1,2874,959,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,2,1282,342,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,3,1116,376,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,4,648,214,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,1,2937,945,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,2,1362,361,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,3,1155,380,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,4,667,211,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,1,2997,917,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,2,1384,353,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,3,1176,379,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,4,684,218,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,1,3106,934,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,2,1461,353,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,3,1220,370,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,4,693,215,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,1,3058,885,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,2,1476,345,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,3,1264,366,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,4,701,207,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,1,2981,848,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,2,1457,327,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,3,1219,327,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,4,676,185,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,1,2959,768,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,2,1474,327,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,3,1211,315,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,4,664,177,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,1,3036,791,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,2,1477,324,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,3,1229,313,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,4,690,187,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,1,3095,825,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,2,1473,316,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,3,1220,280,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,4,684,174,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,1,3103,755,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,2,1514,340,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,3,1268,289,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,4,675,162,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,1,3071,739,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,2,1504,334,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,3,1286,303,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,4,668,161,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,1,2985,684,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,2,1466,302,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,3,1247,285,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,4,616,138,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,1,2904,630,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,2,1463,280,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,3,1189,269,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,4,596,121,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,1,2893,637,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,2,1462,289,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,3,1199,294,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,4,622,133,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,1,2851,626,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,2,1475,319,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,3,1109,309,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,4,644,136,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,1,2757,619,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,2,1493,357,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,3,1093,303,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,4,659,137,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,1,2737,632,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,2,1408,367,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,3,1077,301,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,4,655,143,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,1,2702,630,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,2,1376,343,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,3,1053,295,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,4,626,132,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,1,2593,617,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,2,1330,340,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,3,984,259,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,4,598,132,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,1,2657,702,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,2,1347,389,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,3,982,270,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,4,605,144,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,1,2625,713,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,2,1363,420,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,3,960,286,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,4,592,137,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,1,2607,765,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,2,1355,459,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,3,911,276,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,4,588,142,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,1,2570,774,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,2,1321,472,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,3,908,299,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,4,571,141,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,1,2507,749,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,2,1290,443,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,3,884,288,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,4,552,131,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,1,2426,755,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,2,1231,420,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,3,854,277,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,4,536,127,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,1,2436,803,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,2,1138,377,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,3,873,303,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,4,540,143,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,1,2419,796,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,2,1144,386,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,3,892,315,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,4,537,149,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,1,2402,796,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,2,1123,369,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,3,911,327,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,4,505,144,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,1,2387,781,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,2,1122,365,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,3,915,321,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,4,502,135,real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,1,2126,783,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,2,827,192,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,3,1452,441,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,4,1188,295,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,1,2098,791,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,2,842,220,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,3,1424,457,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736740800000,4,1122,306,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,1,2144,861,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,2,815,235,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,3,1261,355,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736755200000,4,1104,323,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,1,2113,885,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,2,819,248,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,3,1244,365,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736769600000,4,1037,326,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,1,2182,964,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,2,768,226,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,3,1067,282,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736784000000,4,1057,372,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,1,2070,929,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,2,784,264,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,3,1107,338,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736798400000,4,1098,420,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,1,2028,938,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,2,828,289,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,3,1066,329,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736812800000,4,1159,464,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,1,2082,996,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,2,791,278,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,3,1018,314,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736827200000,4,1066,416,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,1,1943,886,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,2,824,308,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,3,1046,341,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736841600000,4,1094,445,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,1,1988,943,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,2,802,293,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,3,1022,341,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736856000000,4,942,358,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,1,1861,874,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,2,843,328,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,3,1078,385,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736870400000,4,998,389,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,1,1794,801,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,2,860,332,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,3,1145,433,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736884800000,4,1034,407,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,1,1750,762,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,2,923,348,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,3,1218,473,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736899200000,4,931,325,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,1,1762,778,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,2,893,319,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,3,1284,525,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736913600000,4,810,249,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,1,1692,702,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,2,941,335,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,3,1322,556,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736928000000,4,754,206,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,1,1632,659,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,2,929,313,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,3,1321,564,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736942400000,4,813,228,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,1,1635,634,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,2,1002,336,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,3,1274,521,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736956800000,4,855,242,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,1,1671,619,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,2,985,309,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,3,1293,524,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736971200000,4,893,249,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,1,1776,636,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,2,968,295,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,3,1322,524,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736985600000,4,768,167,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,1,1772,616,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,2,971,287,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,3,1318,491,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737000000000,4,773,163,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,1,1653,532,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,2,1016,304,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,3,1367,510,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737014400000,4,818,181,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,1,1677,529,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,2,954,266,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,3,1407,515,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737028800000,4,867,198,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,1,1718,540,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,2,998,279,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,3,1285,426,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737043200000,4,946,218,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,1,1727,528,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,2,1029,282,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,3,1225,378,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737057600000,4,1022,246,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,1,1748,509,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,2,1079,303,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,3,1305,405,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737072000000,4,915,205,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,1,1790,530,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,2,1129,329,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,3,1144,298,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737086400000,4,964,224,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,1,1722,475,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,2,1111,314,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,3,1204,314,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737100800000,4,998,232,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,1,1659,426,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,2,1170,334,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,3,1194,309,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737115200000,4,1058,249,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,1,1610,354,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,2,1166,345,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,3,1218,319,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737129600000,4,1137,268,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,1,1698,399,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,2,1034,235,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,3,1251,349,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737144000000,4,1203,288,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,1,1710,417,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,2,990,225,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,3,1267,358,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737158400000,4,1202,270,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,1,1656,394,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,2,1030,246,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,3,1318,391,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737172800000,4,1145,249,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,1,1701,438,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,2,1077,271,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,3,1128,276,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737187200000,4,1093,221,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,1,1619,412,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,2,1127,301,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,3,1125,279,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737201600000,4,1126,252,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,1,1600,421,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,2,1078,314,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,3,1172,316,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737216000000,4,1083,264,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,1,1698,490,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,2,1035,296,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,3,1172,325,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737230400000,4,955,217,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,1,1760,561,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,2,973,278,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,3,1174,343,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737244800000,4,916,205,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,1,1732,571,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,2,942,276,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,3,1158,335,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737259200000,4,947,226,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,1,1688,549,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,2,933,282,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,3,1180,358,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737273600000,4,807,168,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,1,1695,570,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,2,949,296,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,3,1039,302,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737288000000,4,793,167,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,1,1622,557,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,2,938,299,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,3,1078,315,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737302400000,4,792,184,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,1,1645,586,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,2,871,277,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,3,1020,300,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737316800000,4,840,215,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,1,1605,563,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,2,886,309,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,3,999,294,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1737331200000,4,883,250,synthetic,efficiency_lp-raw,B. Efficiency-only LP
+1736726400000,1,1868,580,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,2,1110,312,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,3,1323,340,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,4,1189,277,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,1,1841,587,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,2,1086,315,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,3,1297,358,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736740800000,4,1167,287,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,1,1811,601,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,2,1045,302,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,3,1273,378,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736755200000,4,1128,280,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,1,1791,612,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,2,1029,320,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,3,1271,404,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736769600000,4,1085,278,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,1,1776,615,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,2,1007,332,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,3,1267,425,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736784000000,4,1060,304,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,1,1761,635,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,2,987,356,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,3,1251,447,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736798400000,4,1027,305,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,1,1751,650,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,2,983,365,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,3,1247,460,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736812800000,4,1053,323,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,1,1739,657,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,2,974,377,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,3,1210,450,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736827200000,4,1039,327,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,1,1696,629,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,2,958,373,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,3,1168,429,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736841600000,4,1005,320,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,1,1662,636,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,2,936,369,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,3,1163,438,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736856000000,4,991,306,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,1,1643,598,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,2,939,382,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,3,1153,429,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736870400000,4,1011,315,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,1,1633,586,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,2,943,382,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,3,1161,426,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736884800000,4,1013,319,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,1,1631,580,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,2,954,374,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,3,1169,427,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736899200000,4,1015,321,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,1,1600,574,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,2,955,376,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,3,1181,427,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736913600000,4,998,303,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,1,1585,554,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,2,959,374,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,3,1164,405,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736928000000,4,992,294,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,1,1564,522,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,2,963,353,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,3,1158,395,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736942400000,4,993,289,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,1,1584,522,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,2,988,336,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,3,1147,377,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736956800000,4,1001,290,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,1,1629,532,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,2,1000,313,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,3,1144,366,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736971200000,4,1010,292,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,1,1661,528,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,2,1005,301,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,3,1153,342,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736985600000,4,993,286,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,1,1639,499,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,2,993,276,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,3,1169,338,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737000000000,4,989,283,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,1,1612,476,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,2,983,266,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,3,1153,296,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737014400000,4,965,281,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,1,1606,464,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,2,970,236,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,3,1167,303,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737028800000,4,972,272,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,1,1622,454,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,2,957,200,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,3,1154,276,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737043200000,4,1009,261,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,1,1640,427,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,2,963,191,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,3,1163,268,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737057600000,4,1010,227,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,1,1653,404,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,2,989,204,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,3,1191,275,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737072000000,4,978,194,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,1,1652,403,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,2,992,190,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,3,1196,263,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737086400000,4,984,196,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,1,1628,343,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,2,995,183,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,3,1205,263,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737100800000,4,958,158,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,1,1605,300,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,2,995,148,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,3,1206,229,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737115200000,4,966,147,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,1,1610,295,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,2,988,143,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,3,1219,245,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737129600000,4,969,123,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,1,1604,317,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,2,1010,146,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,3,1221,220,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737144000000,4,988,130,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,1,1597,331,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,2,1005,162,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,3,1216,244,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737158400000,4,1004,138,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,1,1587,347,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,2,1004,173,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,3,1210,263,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737172800000,4,1012,135,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,1,1551,356,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,2,1011,183,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,3,1190,271,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737187200000,4,1018,143,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,1,1536,347,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,2,1017,195,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,3,1170,238,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737201600000,4,1017,151,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,1,1534,366,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,2,993,218,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,3,1141,245,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737216000000,4,1008,174,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,1,1548,394,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,2,974,239,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,3,1114,249,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737230400000,4,1026,186,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,1,1542,428,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,2,967,255,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,3,1095,261,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737244800000,4,1013,189,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,1,1526,423,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,2,946,244,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,3,1091,247,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737259200000,4,1014,185,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,1,1494,409,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,2,913,231,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,3,1050,219,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737273600000,4,997,194,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,1,1478,422,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,2,889,219,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,3,1034,239,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737288000000,4,946,200,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,1,1447,446,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,2,881,224,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,3,1009,212,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737302400000,4,927,206,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,1,1428,471,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,2,862,214,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,3,976,206,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737316800000,4,919,221,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,1,1433,471,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,2,840,228,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,3,978,220,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1737331200000,4,888,212,synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1"
+1736726400000,1,1396,215,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,2,1090,313,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,3,1593,548,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736726400000,4,1669,622,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,1,1370,237,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,2,1074,336,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,3,1583,586,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736740800000,4,1662,675,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,1,1329,253,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,2,1061,353,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,3,1554,587,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736755200000,4,1667,706,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,1,1306,263,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,2,1039,364,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,3,1530,603,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736769600000,4,1653,740,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,1,1283,257,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,2,1003,356,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,3,1533,647,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736784000000,4,1660,793,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,1,1273,258,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,2,977,380,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,3,1504,670,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736798400000,4,1649,836,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,1,1263,270,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,2,968,385,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,3,1495,695,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736812800000,4,1674,878,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,1,1246,280,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,2,955,380,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,3,1451,656,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736827200000,4,1652,868,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,1,1208,252,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,2,930,366,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,3,1406,639,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736841600000,4,1612,852,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,1,1174,231,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,2,901,355,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,3,1397,641,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736856000000,4,1602,847,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,1,1138,220,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,2,900,364,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,3,1393,636,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736870400000,4,1600,856,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,1,1153,216,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,2,896,361,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,3,1403,647,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736884800000,4,1588,843,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,1,1156,208,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,2,895,326,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,3,1406,620,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736899200000,4,1575,829,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,1,1133,210,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,2,894,321,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,3,1418,623,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736913600000,4,1556,800,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,1,1115,194,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,2,886,297,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,3,1418,632,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736928000000,4,1560,795,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,1,1108,172,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,2,879,262,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,3,1430,658,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736942400000,4,1583,795,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,1,1110,177,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,2,891,241,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,3,1434,633,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736956800000,4,1556,751,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,1,1144,179,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,2,916,229,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,3,1400,583,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736971200000,4,1567,752,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,1,1190,169,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,2,930,217,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,3,1396,540,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1736985600000,4,1593,755,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,1,1184,153,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,2,922,214,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,3,1388,521,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737000000000,4,1590,739,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,1,1148,128,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,2,924,212,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,3,1370,483,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737014400000,4,1577,738,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,1,1152,116,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,2,918,203,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,3,1393,466,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737028800000,4,1568,713,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,1,1160,101,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,2,906,190,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,3,1375,433,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737043200000,4,1586,693,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,1,1190,105,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,2,905,163,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,3,1386,407,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737057600000,4,1637,706,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,1,1209,111,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,2,915,155,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,3,1393,401,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737072000000,4,1667,740,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,1,1205,107,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,2,919,157,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,3,1419,409,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737086400000,4,1657,723,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,1,1184,101,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,2,921,134,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,3,1414,381,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737100800000,4,1633,676,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,1,1170,80,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,2,940,131,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,3,1425,383,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737115200000,4,1632,649,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,1,1180,85,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,2,936,137,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,3,1439,403,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737129600000,4,1667,673,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,1,1188,92,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,2,955,133,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,3,1465,428,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737144000000,4,1668,659,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,1,1164,99,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,2,935,121,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,3,1466,443,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737158400000,4,1678,682,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,1,1157,89,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,2,937,126,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,3,1462,450,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737172800000,4,1642,653,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,1,1124,84,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,2,939,136,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,3,1442,432,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737187200000,4,1643,664,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,1,1101,81,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,2,943,154,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,3,1425,420,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737201600000,4,1640,682,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,1,1092,80,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,2,907,171,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,3,1394,407,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737216000000,4,1627,674,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,1,1113,90,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,2,893,187,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,3,1396,419,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737230400000,4,1600,627,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,1,1105,102,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,2,873,179,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,3,1381,411,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737244800000,4,1592,612,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,1,1068,101,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,2,860,190,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,3,1368,430,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737259200000,4,1591,618,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,1,1037,108,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,2,830,178,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,3,1340,426,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737273600000,4,1586,609,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,1,1006,109,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,2,807,172,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,3,1318,434,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737288000000,4,1585,618,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,1,974,107,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,2,796,174,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,3,1288,419,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737302400000,4,1584,663,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,1,948,121,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,2,785,170,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,3,1268,419,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737316800000,4,1547,669,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,1,961,121,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,2,765,169,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,3,1241,411,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"
+1737331200000,4,1536,672,synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1"

@@ -1,0 +1,433 @@
+dataset,policy_key,label,family,epsilon,income_quartile,metric,mean,ci_lo,ci_hi,sd,n
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,mean_wait_h,47.24080589097041,46.603588532081204,47.93195879110405,1.1302760982312072,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,p90_wait_h,111.0537184527778,109.70898951652778,112.38005213361112,2.267303517919844,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,sla_fail_share,0.2921851124615354,0.28714880267219306,0.2967492852383219,0.008272874963964465,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,inspection_share,0.3821706995522847,0.3811135868245952,0.38323206193525305,0.0018334730102518072,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,true_unresolved_share,0.7420978889511243,0.7414052736466354,0.7428349524620298,0.0012139583425662067,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,mean_wait_h,43.90730804540539,43.279566443091014,44.62095003104432,1.1568450754358652,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,p90_wait_h,105.41701690555556,103.99570719458335,106.91836616722222,2.481275162921711,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,sla_fail_share,0.26014083321427794,0.25527075804643284,0.26511490148394234,0.008426451145057042,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,inspection_share,0.22569666570221156,0.22514768303078808,0.2262992628899181,0.000975221205805792,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,true_unresolved_share,0.6398272391840611,0.6388694308608578,0.6406979057372075,0.0015631790707123492,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,mean_wait_h,42.00459790132449,41.4292908729478,42.576539819471776,0.9729968450506165,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,p90_wait_h,103.55144285277777,102.10391150979169,104.97640469930555,2.451760988014623,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,sla_fail_share,0.24163099065756238,0.23686054633732834,0.24618870598510556,0.007990001707087442,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,inspection_share,0.2230185933338608,0.22246148224516515,0.22353511842330234,0.0009219299288352734,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,true_unresolved_share,0.5222434777526889,0.5206561180547701,0.5238399861281636,0.0027737675427979918,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,mean_wait_h,39.60724421980518,39.0474168470122,40.19342621168431,0.9840534715629883,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,p90_wait_h,101.13147461666668,99.65631518013892,102.77262616472223,2.6497082581370512,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,sla_fail_share,0.22763441550513833,0.222828845560676,0.23259380089753634,0.008310586693191992,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,inspection_share,0.16911404141164302,0.1679396301680644,0.17021328028986868,0.0019050722613306412,10
+synthetic,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,true_unresolved_share,0.3994390448346189,0.39654300147637767,0.40215040615474895,0.004730163811595978,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,mean_wait_h,63.8075885192521,62.591539545221565,65.04892760242215,2.1119931926736335,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,p90_wait_h,165.63093406111116,162.7388969679862,168.43497313979168,4.822872083733209,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,sla_fail_share,0.3671083410918696,0.35934339925050274,0.3749666814712225,0.013325367263162694,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,inspection_share,0.3817166476783888,0.380616117137719,0.3828242574037953,0.0019061151791460555,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,true_unresolved_share,0.7540864597670696,0.7530293134183548,0.7552075574690287,0.0018660415226368558,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,mean_wait_h,56.42162014336797,55.36901137032246,57.59789549191804,1.9030309099729077,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,p90_wait_h,149.26979302777778,146.75596021944452,152.1813340946528,4.67179753381762,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,sla_fail_share,0.32081031792497544,0.3140348361425429,0.32859527184540566,0.012421028681854672,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,inspection_share,0.22608738765240727,0.22562540692683217,0.2266292690672526,0.0008628505990389935,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,true_unresolved_share,0.6497582574052053,0.6485735506129455,0.650917453048279,0.0019830412856870956,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,mean_wait_h,56.85967617264079,55.84868314075174,57.86633252467251,1.7106270134069421,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,p90_wait_h,153.28534103333334,150.80365570930556,155.72622853590283,4.173203067845482,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,sla_fail_share,0.31870186546736556,0.31185190301322985,0.3249922303631597,0.011246133969855228,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,inspection_share,0.22260770945617597,0.2220833348799764,0.22310735635933127,0.0008846549814124273,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,true_unresolved_share,0.5366460187540852,0.5349198023388922,0.5385541405155945,0.003107392613478611,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,mean_wait_h,49.65638924248117,48.71841044348756,50.59530211199274,1.628289064229757,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,p90_wait_h,136.4547357388889,133.79170692187503,139.20084942562502,4.571815132984015,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,sla_fail_share,0.27820589943707935,0.27219166246592763,0.2839897249618178,0.010155701761557532,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,inspection_share,0.16958825521302792,0.1685454215994631,0.1706321371979781,0.001781392705253519,10
+synthetic,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,true_unresolved_share,0.4031601489964868,0.400647856869349,0.40585026725516143,0.004448268697513413,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,mean_wait_h,55.54897347918542,54.70806192193791,56.41384641600309,1.479149782255873,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,p90_wait_h,140.67531977222222,138.84029050576393,142.57723648958333,3.2693837217785964,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,sla_fail_share,0.3304430883524999,0.32398793872098114,0.3368341530192404,0.010891652188010815,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,inspection_share,0.3830972053448576,0.38212193606769834,0.38406913576292234,0.001679071527944656,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,true_unresolved_share,0.7472025735063693,0.746347684863483,0.7481071826494086,0.0015144721189122906,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,mean_wait_h,52.13575343899898,51.31318614460284,52.99475198582199,1.4072542943733637,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,p90_wait_h,134.19075485000002,132.4059504054167,136.1634855110417,3.1213692040216334,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,sla_fail_share,0.3052377833520983,0.29901955773912386,0.31145410117443956,0.010669762656717973,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,inspection_share,0.22580695942293433,0.22529339105600765,0.22637161753045895,0.0009240886182349654,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,true_unresolved_share,0.6479009599086623,0.646881867557796,0.6487712376829087,0.001609622659607911,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,mean_wait_h,50.278529914747665,49.48393458907494,51.08223410372376,1.3469930386590032,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,p90_wait_h,131.58018232222224,129.72683525597222,133.51906695569446,3.1972583372391044,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,sla_fail_share,0.29523542306853723,0.289050906452652,0.30105335552761453,0.010273721012431347,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,inspection_share,0.22258506458826166,0.22202795864770475,0.22306854176467453,0.0008779324358468563,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,true_unresolved_share,0.5322522252809188,0.5305239273823126,0.5342009242286989,0.0031159020012038866,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,mean_wait_h,48.06778201948687,47.33243803255363,48.81733223691662,1.279042465621619,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,p90_wait_h,129.0715640722222,127.39734381534724,130.78607045395833,2.9219021490017916,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,sla_fail_share,0.2783139151054509,0.27302266024875943,0.28308403278542826,0.00858376879674075,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,inspection_share,0.16851077064394637,0.1674632912625607,0.16956003762714628,0.0017649981487023172,10
+synthetic,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,true_unresolved_share,0.41025607215904714,0.40771010001799207,0.4129217535348998,0.004453076396991978,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,mean_wait_h,54.74087133158125,53.865733677029716,55.577266689971125,1.4919196711808727,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,p90_wait_h,139.01889595833336,136.9075216220139,140.95706628222223,3.412643571225261,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,sla_fail_share,0.3246049510046296,0.318418991994915,0.33093952522519693,0.010703003819713291,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,inspection_share,0.38333603376666264,0.38221975335630903,0.38443504134261247,0.0018842316527972938,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,true_unresolved_share,0.7463217975841526,0.7454618296880253,0.7471641896324653,0.0014458313197944588,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,mean_wait_h,51.96372203626432,51.116429623708086,52.86036117806262,1.4737865223505235,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,p90_wait_h,133.70981129444448,131.73961493965282,135.7454099488889,3.4178992630583402,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,sla_fail_share,0.30392692403842514,0.2980300693274907,0.30994663452843846,0.01015228815371343,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,inspection_share,0.2258530989522236,0.22536770912010876,0.2263888672552886,0.0008789777761318661,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,true_unresolved_share,0.6474588074630874,0.6463525668710126,0.6484284610191497,0.0017619749003403974,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,mean_wait_h,51.37023605338377,50.552318442375416,52.13594769853247,1.3364614857838846,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,p90_wait_h,134.54026897222224,132.73677428527782,136.32650457541666,3.062999061351652,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,sla_fail_share,0.3013353898856248,0.2954069473778916,0.30688338197388604,0.009802210716535094,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,inspection_share,0.22222792872436803,0.22169848523516772,0.2227116851205027,0.0008699077549326833,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,true_unresolved_share,0.5346764512502846,0.5329556026609189,0.5364412828585815,0.003022304577834216,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,mean_wait_h,47.89477773285931,47.119061139985426,48.66459323045786,1.3156624784628086,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,p90_wait_h,128.81316746388887,127.022159120625,130.71020258069444,3.1946143822764554,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,sla_fail_share,0.277746692699686,0.27247992321001946,0.2828825141747621,0.009039587804123167,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,inspection_share,0.1685829385567457,0.16752629478372383,0.16965824494227943,0.0018306505533677482,10
+synthetic,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,true_unresolved_share,0.40962810175525616,0.40711582330422713,0.41214251776722144,0.004225650926241746,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,mean_wait_h,54.53769945006371,53.69228467578828,55.357177293733045,1.4288992560766975,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,p90_wait_h,138.651709175,136.70213400909725,140.60852088458333,3.357027892147115,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,sla_fail_share,0.3246853872380512,0.3183882200229923,0.3305624325120675,0.010161225123781455,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,inspection_share,0.38343643261056715,0.3824030534932001,0.3845166570371986,0.0017793360229796543,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,true_unresolved_share,0.7461289929996942,0.745134459558907,0.7470961807202502,0.001680420767320233,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,mean_wait_h,51.97724386061797,51.1616673452856,52.81590980221285,1.4378808581061162,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,p90_wait_h,133.80627085000003,131.95076763381948,135.83050394256944,3.283678756424723,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,sla_fail_share,0.30530350692889147,0.29908034379389625,0.3113674128608868,0.010487905756619688,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,inspection_share,0.225950830411217,0.2254795365653863,0.22648690161884433,0.0008692835654540822,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,true_unresolved_share,0.6472785021385332,0.6463625071869227,0.6479951186751536,0.0014299627492648493,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,mean_wait_h,52.453358667442124,51.6087021088411,53.232282178519085,1.3613456728170756,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,p90_wait_h,137.12761928333336,135.16340669805555,139.01451347194453,3.245154009641579,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,sla_fail_share,0.30780266144521123,0.3022903036855487,0.3129486412044432,0.008994500003492334,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,inspection_share,0.22200467253188821,0.22148066346050127,0.22247316331769573,0.0008348181342864024,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,true_unresolved_share,0.536570359972975,0.5346502435283061,0.5385350085777485,0.0033614283516630312,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,mean_wait_h,47.939573030419325,47.07322861425559,48.750734822857666,1.4176623633752374,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,p90_wait_h,129.00306664444446,126.99966086402777,131.15904626388888,3.5206340406958696,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,sla_fail_share,0.2768999016628025,0.27032821079907104,0.28280124858305244,0.010558093977770019,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,inspection_share,0.16860806444632756,0.1675848119643917,0.1696388833369954,0.0017394068231235099,10
+synthetic,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,true_unresolved_share,0.40999585836922553,0.407004651931654,0.4128912092719406,0.004905068721386803,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,mean_wait_h,54.57304024575849,53.768817066173504,55.371544256055415,1.3850861903626477,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,p90_wait_h,138.87976033611113,137.1128711138889,140.69150362340278,3.0149454935197944,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,sla_fail_share,0.3247783175239912,0.3185761931792303,0.33037933009345266,0.010071649973861304,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,inspection_share,0.3834297565620861,0.38239760082623403,0.3844709833593835,0.0017965372140458283,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,true_unresolved_share,0.7460952841375559,0.7451594178995675,0.7470375967300391,0.0016013085614969837,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,mean_wait_h,52.114805309908775,51.373326054825846,52.96964536830814,1.3691519067758549,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,p90_wait_h,134.0573779888889,132.4585014240278,136.1008212529861,3.078954201707687,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,sla_fail_share,0.30567979971334547,0.2999048602039438,0.3119915070100306,0.010155977227425157,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,inspection_share,0.22593234586113167,0.22550953152547326,0.22640793729282735,0.0007817130387691094,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,true_unresolved_share,0.6475686112914085,0.6466383225911175,0.6483963825848804,0.0015010999735116882,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,mean_wait_h,53.10970893296307,52.41325518811966,53.77146800687127,1.1677403241995092,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,p90_wait_h,139.09121682222226,137.4641171791667,140.57666298493058,2.6636458958191636,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,sla_fail_share,0.3117346632853987,0.3067206487398348,0.31631897263193504,0.008171245489439738,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,inspection_share,0.22198270550650995,0.22140182737550476,0.22250885453082872,0.0009459800862160772,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,true_unresolved_share,0.5374535179271146,0.5355792111873983,0.5393186813585102,0.0031300207835955633,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,mean_wait_h,47.884352696137995,47.19765130540105,48.576851798083105,1.1826745086288721,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,p90_wait_h,128.8964210388889,127.13190112118058,130.7643787396528,3.0910150678140944,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,sla_fail_share,0.2779273836371511,0.2730834916206977,0.2822791214762016,0.007782164987331958,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,inspection_share,0.16865519207027224,0.1676790230794672,0.16965708476835384,0.0016882380140414116,10
+synthetic,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,true_unresolved_share,0.4095233291153334,0.40677782287627434,0.4123256368197891,0.004692875853617648,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,mean_wait_h,38.93066611086427,38.23454885340052,39.60855323189456,1.1787112653241762,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,p90_wait_h,102.97188028055557,101.37703072111113,104.50487644923611,2.7152073622312702,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,sla_fail_share,0.20982677382697,0.20368990032597264,0.21565551301805067,0.010217703960237624,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,inspection_share,0.4419899400214378,0.44092349478963333,0.4430260052450375,0.0018160810130363903,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,true_unresolved_share,0.6733131287323525,0.6722228712116851,0.6743033897302843,0.0017746569948404291,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,mean_wait_h,49.93399454591362,49.062980386921176,50.80183650737716,1.4716085349696637,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,p90_wait_h,130.10362212222225,128.12567269812502,132.06606695437506,3.3494603544215704,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,sla_fail_share,0.2899221487144509,0.2838540213563862,0.29612753177876633,0.010257731777286018,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,inspection_share,0.2235028001308748,0.222730687590055,0.22432156254463131,0.001346664797451929,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,true_unresolved_share,0.6148189129671764,0.6133841094261182,0.6162229006667043,0.002409161549624897,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,mean_wait_h,63.27265829665364,62.28685345818414,64.27109143347397,1.7152553987588368,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,p90_wait_h,163.38643056666666,161.15357567680556,165.66339855784724,3.831184234375071,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,sla_fail_share,0.36986331494435476,0.3640203453658026,0.37583740724852394,0.010166584293735,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,inspection_share,0.1970919451243194,0.1965233661412011,0.19760111220197293,0.0009118953569329844,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,true_unresolved_share,0.5500780881721629,0.5483704955483821,0.551987541899842,0.0030921251590719004,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,mean_wait_h,75.41393950981009,74.02386087215093,76.78021469947319,2.363534131654961,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,p90_wait_h,194.7105568416667,191.4125642210417,198.11489159020832,5.6276422999031634,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,sla_fail_share,0.41754667378926946,0.41087990020659915,0.42401021498092484,0.011240406534335008,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,inspection_share,0.13741531472336793,0.13653146976887093,0.1382313263238396,0.0014375170554648104,10
+synthetic,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,true_unresolved_share,0.4770412641306428,0.4739131131005793,0.480407181947684,0.005556933360913334,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,mean_wait_h,40.87150356125018,40.100246079776255,41.61505184741849,1.292730608434904,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,p90_wait_h,107.5232798388889,105.83507492486113,109.1391840848611,2.7810757401479997,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,sla_fail_share,0.2261517732048448,0.2196044749965301,0.2322854668513296,0.010834868515155395,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,inspection_share,0.43911444653696047,0.43808308893539133,0.4401430418202728,0.001770485997670644,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,true_unresolved_share,0.6769313456397199,0.6758911865288921,0.6779923334187561,0.0017792708223053682,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,mean_wait_h,49.733457542844185,48.86507458903609,50.62195944972666,1.5194696387781432,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,p90_wait_h,129.19803554722222,127.15981102729168,131.37968487625002,3.5371775586297844,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,sla_fail_share,0.28884527667606613,0.28254575643345714,0.29500355935976436,0.010645895081793668,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,inspection_share,0.22302230223755437,0.22225481252622212,0.22384276089592467,0.0013371976170256958,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,true_unresolved_share,0.6154529133486586,0.6137980952927121,0.6170419942902713,0.002781573382854815,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,mean_wait_h,60.41604255129928,59.4379895674752,61.39371182907225,1.638646189042371,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,p90_wait_h,157.24507441111112,155.23810171333335,159.3992545995139,3.53658796371547,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,sla_fail_share,0.35450724109992116,0.34755498730198503,0.3614328656383966,0.011983990476284219,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,inspection_share,0.19840264514202569,0.1979053435424188,0.1988584482918806,0.0008215053357325165,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,true_unresolved_share,0.5447721709236547,0.543030677211414,0.5467886191158924,0.003162628268360331,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,mean_wait_h,72.17601762297171,70.75302176879069,73.55674953309733,2.437566900256009,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,p90_wait_h,187.89253654722225,184.55040495048618,191.353771020625,5.845351925268777,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,sla_fail_share,0.40506084521666147,0.39833819068269904,0.41167350683721193,0.011598205025082617,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,inspection_share,0.13946060608345937,0.1386648134768757,0.1401870909726039,0.001277780072218384,10
+synthetic,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,true_unresolved_share,0.46949234007645674,0.4658909479700325,0.4730466629890043,0.006005694452350075,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,mean_wait_h,43.49517516350015,42.68589203527858,44.26894035005671,1.3570833205407327,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,p90_wait_h,113.80417144722223,111.89892346715278,115.58369217652779,3.178870208239777,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,sla_fail_share,0.2461024019921476,0.23994483168152997,0.25180641584870633,0.010124076549625577,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,inspection_share,0.4351942068289797,0.4341558616039258,0.43622518713846803,0.0017485244250262748,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,true_unresolved_share,0.6817370076942231,0.6806157297263298,0.6828075058831953,0.0018799616997352232,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,mean_wait_h,49.72071404378839,48.823727412012,50.6521541297415,1.549865960597288,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,p90_wait_h,129.0960961777778,126.82123520166667,131.48567811013888,3.9551028242040327,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,sla_fail_share,0.29038778772086554,0.28457798241955856,0.2961276705469165,0.009809414425516213,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,inspection_share,0.22232050070579987,0.22159554126214148,0.22310255316666422,0.0012579503668086773,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,true_unresolved_share,0.6164985597995991,0.6148466591610089,0.6180510439863999,0.00269740708136444,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,mean_wait_h,57.215816743735175,56.3042493521801,58.125606332355005,1.5529394262860166,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,p90_wait_h,149.1334018694444,147.23518180118054,151.1679569540278,3.317011569912223,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,sla_fail_share,0.3380978122161334,0.33130113790187987,0.34460728731021095,0.011337886935286262,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,inspection_share,0.2003080665764526,0.1997485716044842,0.20081089829608412,0.000903761295358113,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,true_unresolved_share,0.537397926987223,0.5356881930439534,0.539283384838376,0.003105627264625891,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,mean_wait_h,67.76347667259252,66.51150616495006,68.99926968387965,2.1416532761231797,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,p90_wait_h,177.57308341111113,174.42532987013885,180.71198344416666,5.2256101603016445,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,sla_fail_share,0.38675802778959467,0.3802107760725442,0.39327093872478996,0.0109510591811293,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,inspection_share,0.14217722588876786,0.14131554403182786,0.14300561254258815,0.0014372709569539673,10
+synthetic,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,true_unresolved_share,0.45931867419892514,0.4563174245777222,0.4625710204455994,0.005360188585257144,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,mean_wait_h,47.123741250906,46.322555776345474,47.85670148573068,1.304973270612857,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,p90_wait_h,122.22756521111111,120.48525324909724,123.79031282180556,2.843640666298377,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,sla_fail_share,0.2737331865601479,0.2676494344229918,0.27933247528037813,0.009970991800035543,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,inspection_share,0.4281554385300562,0.42695893375562466,0.42927825822644206,0.0019652354731981504,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,true_unresolved_share,0.6901518021524574,0.689106710959946,0.6912325855711254,0.001819529042140341,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,mean_wait_h,49.912420036889046,49.06105105657515,50.74833732849105,1.46566068417625,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,p90_wait_h,129.5159017416667,127.45548067256946,131.54160271944446,3.430558438270504,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,sla_fail_share,0.29090358136758054,0.28477138873174773,0.2965710081917264,0.009889993399197583,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,inspection_share,0.2228894966564904,0.22217909483216564,0.22366959359261243,0.0012926400682661409,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,true_unresolved_share,0.6162858810544249,0.6147590762040939,0.617779611325831,0.0025576895239844775,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,mean_wait_h,54.67725216799234,53.919634727487164,55.401907456721894,1.2516652944476234,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,p90_wait_h,143.27149790277778,141.12531155881948,145.28379921506948,3.5208207425181826,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,sla_fail_share,0.3211876213040358,0.3162976307396854,0.32619000648736773,0.008333612486124041,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,inspection_share,0.20360394934565346,0.20302022649172463,0.204124577798738,0.0009406831722732201,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,true_unresolved_share,0.5283321341887735,0.5268154390227497,0.529944021719993,0.0026544818756869585,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,mean_wait_h,61.4573448456891,60.409610913039074,62.50351156681983,1.7791082405377419,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,p90_wait_h,162.0457926611111,159.62282361055554,164.56849813208333,4.232879916582548,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,sla_fail_share,0.35761698069533765,0.3513534100746901,0.36342384564439817,0.010187627619944668,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,inspection_share,0.14535111546779994,0.14449773855901055,0.14616299525569704,0.0014157994645460535,10
+synthetic,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,true_unresolved_share,0.44470299289283577,0.44222235821772987,0.44730490333641676,0.004315573358422215,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,mean_wait_h,55.53484145526237,54.62392405872286,56.442117939118,1.5442174229557628,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,p90_wait_h,140.81552671388891,138.8911407216667,142.6990885390278,3.2082679786726085,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,sla_fail_share,0.33034789379482044,0.3238544968672783,0.33701296733739805,0.011374129977755705,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,inspection_share,0.3830819545351835,0.38200049095083743,0.384086129542474,0.001734777591158729,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,true_unresolved_share,0.7472657337488575,0.746330146903525,0.7482207042975377,0.0016182983886625954,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,mean_wait_h,52.15794469125956,51.276519627625014,53.02830609210342,1.4830012683209297,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,p90_wait_h,134.2727762138889,132.4536325530556,136.21866840868054,3.1827944607057503,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,sla_fail_share,0.3063311980624307,0.29987897603511965,0.3126375101656431,0.010883720228966698,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,inspection_share,0.22582703101377896,0.22530655002726444,0.22641027317330042,0.0009453197895958522,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,true_unresolved_share,0.6478104797886917,0.6467363073485731,0.6487639147842948,0.0017164439381709314,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,mean_wait_h,50.21582858231238,49.422212453631815,50.990323782305126,1.3475032775778457,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,p90_wait_h,131.4139184027778,129.58627178055556,133.21222666875,3.06289635731574,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,sla_fail_share,0.29462341104301965,0.28860576288456385,0.300096183929364,0.009838177454761319,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,inspection_share,0.22267366778269748,0.22214051109644767,0.2231376002825926,0.0008518344556103731,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,true_unresolved_share,0.5322908195102811,0.5305334227675478,0.5340607227031604,0.002952623788293315,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,mean_wait_h,48.032491059290116,47.23456676570919,48.84608048040476,1.3826500477519044,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,p90_wait_h,129.41094431944447,127.48801614520832,131.44877544416667,3.4130636043725944,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,sla_fail_share,0.2779264989162998,0.2724988452329465,0.2830924609613177,0.008936327517238314,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,inspection_share,0.16841734666834005,0.16737646650167387,0.169459871493779,0.001760870292072183,10
+synthetic,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,true_unresolved_share,0.4104852449561317,0.40760092734018893,0.4136326352949221,0.005208478380886439,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,mean_wait_h,38.89892584587235,38.17941157421163,39.586591214836396,1.1855959058514647,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,p90_wait_h,102.80134557777778,101.18913625277783,104.38445649687502,2.7610324293572703,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,sla_fail_share,0.20932319119156745,0.20323551920554156,0.21532291957035177,0.01028283801220902,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,inspection_share,0.4416671947111498,0.4406204884198214,0.44271779329629374,0.0018005924440790586,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,true_unresolved_share,0.6729517887631175,0.6720330025176781,0.6737875314738854,0.0014944963082811939,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,mean_wait_h,49.86608313992255,49.0095975474978,50.75271885961022,1.4914233751425996,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,p90_wait_h,129.96159016388893,127.93316923638892,132.11505314236112,3.5472251919116773,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,sla_fail_share,0.28934093080476375,0.2833046762977237,0.29544857511607103,0.01027518560710306,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,inspection_share,0.22284193450681378,0.22204351934649783,0.22366324407134167,0.0013741952928415936,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,true_unresolved_share,0.6152989191606915,0.6137799089385307,0.6167480139661082,0.002519570327518955,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,mean_wait_h,63.13599297341369,62.12133466526701,64.18543893211296,1.7343439040044166,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,p90_wait_h,163.36292198055554,161.13122975291668,165.59950931423612,3.778378586578605,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,sla_fail_share,0.3690633257172959,0.36284903216387004,0.37527292416513935,0.010588535113627789,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,inspection_share,0.1967344269766392,0.1962058791383125,0.19719136480480018,0.0008569185354433828,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,true_unresolved_share,0.5507421511390123,0.5491041615846896,0.5526270226593154,0.0029815282870410847,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,mean_wait_h,75.21225710713256,73.82368616928814,76.5766706536318,2.3425828272352804,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,p90_wait_h,194.622399625,191.49457857298614,197.8265725267361,5.481102139255536,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,sla_fail_share,0.41713181490021317,0.41034030150472234,0.4238309776630159,0.011376193854628076,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,inspection_share,0.13875644380539723,0.13789099721222495,0.13956587074270546,0.001443604560388264,10
+synthetic,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,true_unresolved_share,0.4765116737830416,0.47325466484960704,0.47988617002525286,0.005699019865751284,10
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,mean_wait_h,33.00271041172545,15.302797301471072,51.51400127691385,28.14309151393043,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,p90_wait_h,65.63558333333333,33.98551388888889,97.64652482638884,49.34351368088476,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,sla_fail_share,0.15865407710801518,0.04126668993803997,0.30593674539989424,0.22403193916861655,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,1,inspection_share,0.43685232750445824,0.43162408956911025,0.4415672245295861,0.007680848494408994,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,mean_wait_h,33.431684751343596,15.472278538639422,51.89448206013829,28.508678229570204,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,p90_wait_h,66.03534722222221,34.54557638888889,97.67215373263889,49.38901958501286,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,sla_fail_share,0.16141696231222322,0.03941677863621095,0.32215566589957284,0.2299661834797493,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,2,inspection_share,0.2436426599108914,0.2406145390859199,0.24666428104161825,0.004680195352756778,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,mean_wait_h,33.81786357043059,15.64286756056629,53.46770096602427,28.916650009378348,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,p90_wait_h,66.63509027777778,35.48714565972225,99.04262152777778,50.18512876741097,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,sla_fail_share,0.16426731446783563,0.04361952517396644,0.3278085512835771,0.23037653324601387,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,3,inspection_share,0.20178848696323648,0.19845093301094574,0.20476286409747357,0.004915122220330433,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,mean_wait_h,35.03149637475815,15.783720533306765,55.3573841581304,30.83337886272928,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,p90_wait_h,67.49170138888888,34.736202517361114,101.10729331597221,51.44905805397898,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,sla_fail_share,0.1798215669545012,0.04781959953792838,0.3536473307498396,0.2524851102488842,8
+real,fcfs-raw,A. FCFS (no optimisation),fcfs,,4,inspection_share,0.11771652562141392,0.11332399880925055,0.12398777670080811,0.008253677170143343,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,mean_wait_h,35.529159084609276,16.532010452876968,55.985954319866025,30.785813289770136,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,p90_wait_h,76.6136875,38.631480468750034,114.77708680555557,58.99949386011107,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,sla_fail_share,0.18352647251419407,0.05520338350881483,0.32915518247895886,0.22122231387833183,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,1,inspection_share,0.4358730839121459,0.4305957664107535,0.44088559969674446,0.008026190894930906,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,mean_wait_h,34.98124223802078,16.18917749931827,54.64913559722408,30.032587492410457,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,p90_wait_h,76.50097569444445,39.31719713541667,114.68019618055553,59.047074049487435,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,sla_fail_share,0.17631145448610952,0.04663597518135043,0.31907468316925486,0.2121688244921193,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,2,inspection_share,0.2442567095372411,0.24159263198049125,0.24701668910926136,0.004211010433571834,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,mean_wait_h,36.79399318220758,16.77955581180676,57.601219143464434,31.823241999542223,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,p90_wait_h,80.60728125,41.562682118055584,120.25377022569442,61.96267802794272,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,sla_fail_share,0.19052352746573994,0.06136773357624464,0.3389176597348439,0.22178094313543203,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,3,inspection_share,0.2020675710002392,0.19791060543257058,0.20597880568173124,0.006294926032951267,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,mean_wait_h,36.61754461009971,17.24476207346683,58.519224797103575,32.069797493425106,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,p90_wait_h,78.58359375000002,39.585108506944465,117.64498611111114,60.863488119465586,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,sla_fail_share,0.1915226721995714,0.06128879937255836,0.3489186821314991,0.22707416312853868,8
+real,efficiency_lp-raw,B. Efficiency-only LP,efficiency_lp,,4,inspection_share,0.11780263555037379,0.11323628109376477,0.1241791880625417,0.008461504113727997,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,mean_wait_h,34.66867787211615,16.283690269777953,54.25784549432534,29.54831169598937,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,p90_wait_h,74.05586458333333,38.75038133680558,109.94819635416665,56.03801486319081,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,sla_fail_share,0.17708421687119597,0.05233975966667492,0.32045634252694716,0.2120137965958627,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,1,inspection_share,0.43627802701285157,0.43125445080665564,0.4408084080747477,0.007544638630950555,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,mean_wait_h,34.72731313585413,16.270135288305934,54.61003656073234,29.651182514024352,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,p90_wait_h,73.75553472222222,38.31248958333333,109.25481979166666,55.6125955229746,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,sla_fail_share,0.17501404037591434,0.04930444210045538,0.3238816945485774,0.21533377618353788,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,2,inspection_share,0.24347703334684578,0.24029692017617435,0.2466506814757265,0.0049007441093262254,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,mean_wait_h,34.8716056451085,15.796675527971843,54.4901872217025,29.97276371022062,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,p90_wait_h,73.47672916666667,37.78080555555555,109.37286701388884,56.20822923548425,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,sla_fail_share,0.17712318643295508,0.04653797794298926,0.32440490759662377,0.21969231279839352,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,3,inspection_share,0.20222173300600071,0.19879666264595924,0.20506695020546314,0.004864040076695818,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,mean_wait_h,35.83115767291291,16.288970990027007,56.569397079027425,31.33640099930927,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,p90_wait_h,74.50985069444445,38.20010225694446,111.46336805555556,57.28959151694816,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,sla_fail_share,0.18856825044217,0.03781470006011664,0.3452335212387113,0.23354268491611538,8
+real,fair_lp-raw-e0,"C. Fair LP, observed demand ε=0",fair_lp_raw,0.0,4,inspection_share,0.11802320663430188,0.11363735103878789,0.12411280534237545,0.008188728045415499,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,mean_wait_h,34.234327213437844,16.031815584688427,53.44980751522974,29.13948373295118,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,p90_wait_h,72.91610069444444,36.55619791666666,108.80149644097222,55.13709128577309,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,sla_fail_share,0.1738075599572459,0.038969944010128356,0.31261340765299994,0.2100602078451416,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,1,inspection_share,0.43742742453105427,0.4319159809055272,0.44249047769447925,0.008189463831494189,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,mean_wait_h,35.05656352064433,16.399243202636328,55.037230834596095,30.08424511948526,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,p90_wait_h,74.31900347222222,39.44373958333333,110.60290624999999,56.44293519707344,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,sla_fail_share,0.17778002945232313,0.050369465783909745,0.32334529490457276,0.21767820777324967,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,2,inspection_share,0.24358555622168274,0.24037680377923956,0.24681947917823308,0.005051983235970855,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,mean_wait_h,35.79819308684966,16.739514152609296,56.432085481837746,30.735851655916917,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,p90_wait_h,75.61870833333333,38.84351484375003,112.11820407986113,57.29646292076501,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,sla_fail_share,0.18402687896496356,0.04733767252291443,0.3332035821484449,0.22296418021464756,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,3,inspection_share,0.20120547935293448,0.19782409648144908,0.20416032877238566,0.00495320422798006,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,mean_wait_h,35.9936441942306,16.261070727793133,56.70237412718942,31.683165992856267,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,p90_wait_h,74.34549652777778,37.1473203993056,110.79504166666669,57.514000295483314,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,sla_fail_share,0.1886249414177977,0.053874141523076846,0.34499377153051636,0.23315348271684722,8
+real,fair_lp-raw-e0.1,"C. Fair LP, observed demand ε=0.1",fair_lp_raw,0.1,4,inspection_share,0.11778153989432855,0.11331552896791185,0.12382159244422332,0.00833261607106692,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,mean_wait_h,33.69587109544169,15.828420081039967,52.68105887840973,28.725532037801884,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,p90_wait_h,71.89213541666668,37.85956145833335,106.09964583333333,54.23285531831187,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,sla_fail_share,0.16962892457094156,0.04751619014465331,0.3114091571465777,0.2090173409027567,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,1,inspection_share,0.43830461477452237,0.4325969020830168,0.4437391323308336,0.008587063061894069,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,mean_wait_h,35.02182977765722,16.21503465289733,54.61840605230999,29.97330886990734,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,p90_wait_h,74.51810069444446,38.4865506076389,110.4265009548611,56.739853128530086,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,sla_fail_share,0.1770261515053252,0.05062552175400631,0.32396166771979273,0.2156080723138179,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,2,inspection_share,0.2434355613375534,0.2401768006839443,0.24671566017296764,0.005052618474464397,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,mean_wait_h,36.45726231546066,16.770592920062214,57.68184064890355,31.213718430326,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,p90_wait_h,77.49321527777778,40.002642361111114,115.55803020833334,59.26215222620664,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,sla_fail_share,0.1878292413767511,0.0462322431106362,0.33949334090860284,0.22328100742822504,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,3,inspection_share,0.20062159662071258,0.19702915130282966,0.20392974626598576,0.005348551376411461,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,mean_wait_h,36.421555157887326,16.64590915254199,58.16873176084584,32.17884245154379,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,p90_wait_h,75.21308333333333,38.73280859375002,112.72306519097222,58.19035045776099,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,sla_fail_share,0.19248479311575872,0.055791538313438985,0.35246886130276645,0.2359454947985639,8
+real,fair_lp-raw-e0.25,"C. Fair LP, observed demand ε=0.25",fair_lp_raw,0.25,4,inspection_share,0.11763822726721165,0.11321886839768483,0.12365042683562011,0.008244494504198466,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,mean_wait_h,33.83906020547741,16.084451632910184,53.068042317612154,28.89390971439349,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,p90_wait_h,71.96997916666668,37.51353645833334,106.80316666666667,54.31970369508445,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,sla_fail_share,0.17064113160931835,0.04892073719370246,0.31328810928425366,0.20973681667680144,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,1,inspection_share,0.4382803044330069,0.4327324537264043,0.4434197526398597,0.008403175244935505,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,mean_wait_h,34.932969791740504,16.240762887678354,54.54995720017418,29.855001146774296,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,p90_wait_h,74.75565972222222,38.84260416666667,111.48875694444445,56.55048028686202,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,sla_fail_share,0.17804800613687016,0.051254736051786515,0.3252244495498705,0.216532459274623,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,2,inspection_share,0.2436340113568797,0.24042971919508496,0.24682496761364386,0.004997236935689503,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,mean_wait_h,36.99575368857513,17.203499541740687,58.14238472722147,32.02895959394795,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,p90_wait_h,78.11171527777778,39.778689930555565,116.8595798611111,59.65797662312355,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,sla_fail_share,0.194271730672734,0.057768522188282434,0.35284085081116934,0.23337200909249223,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,3,inspection_share,0.20050970904735688,0.19700115187783349,0.203798784633562,0.005286012276881409,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,mean_wait_h,36.45254096163887,16.74305769753644,58.09676150722042,32.23288056063562,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,p90_wait_h,74.988125,38.10567526041669,112.68680885416663,57.90897439052536,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,sla_fail_share,0.19333369823816715,0.05109234092886608,0.3557823669270427,0.23887541514136518,8
+real,fair_lp-raw-e0.5,"C. Fair LP, observed demand ε=0.5",fair_lp_raw,0.5,4,inspection_share,0.1175759751627565,0.11312864767976884,0.12369980559915457,0.008410056170871793,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,mean_wait_h,36.01178114974998,16.77698693119778,56.31053714331898,30.693522496790763,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,p90_wait_h,76.3383576388889,40.36706015625005,113.45305208333333,57.18931895999953,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,sla_fail_share,0.18887601623552303,0.057648667380976695,0.334944798873116,0.22101119551567075,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,1,inspection_share,0.4320040075758094,0.42730149502576686,0.4360746553216428,0.006797753894372029,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,mean_wait_h,33.91496169395893,15.943246532501211,53.10844299523728,28.877880823962936,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,p90_wait_h,72.71299305555556,37.16279583333341,107.75396527777778,54.595392279514265,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,sla_fail_share,0.16857618027386784,0.04763834174880426,0.3086080364384586,0.20778781936165855,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,2,inspection_share,0.24441874656305856,0.24159132042756265,0.24720011753846977,0.0043171384340929585,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,mean_wait_h,33.51967074629691,15.82879991761737,52.64200347123362,28.73677617672046,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,p90_wait_h,70.94471527777779,36.79751067708334,105.49523142361112,54.1475209186001,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,sla_fail_share,0.16516119472410223,0.04669198888598145,0.30634079682376425,0.20901300094363914,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,3,inspection_share,0.20423918617473713,0.20103981586844627,0.20699592644710915,0.004618909120012459,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,mean_wait_h,33.94890599652337,15.421201610070614,53.34689714174506,29.593284970076365,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,p90_wait_h,70.56254861111111,36.27895486111112,105.97227083333331,54.30842463083717,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,sla_fail_share,0.17401526696113573,0.05171613168368032,0.3233427858839499,0.21730911511813525,8
+real,fair_lp-corrected-e0,"D. Fair LP, corrected demand ε=0",fair_lp_corrected,0.0,4,inspection_share,0.11933805968639485,0.11474399511568345,0.12542449723085075,0.008199555302828924,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,mean_wait_h,34.8792595269621,16.4293469039162,54.0851636857621,29.681877580028992,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,p90_wait_h,74.19250000000001,37.73734722222222,110.29802881944443,55.75199413101631,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,sla_fail_share,0.179764960390528,0.05192304836528582,0.3308563709507157,0.21494756242611346,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,1,inspection_share,0.4345399245747585,0.42942368412057874,0.43942695601189247,0.007704595390515469,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,mean_wait_h,34.444288571560136,16.277621644454115,54.09217939508581,29.5692646039572,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,p90_wait_h,73.20599652777778,38.13855208333333,108.795625,55.844905809546155,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,sla_fail_share,0.17242437584182044,0.05031320113004735,0.31816766706254584,0.2129977193628474,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,2,inspection_share,0.24377056242161382,0.24071177040073524,0.24686978870191037,0.004755465298425197,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,mean_wait_h,34.93646451927215,15.971864691990934,55.098052244832715,30.002947724876854,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,p90_wait_h,73.41846875,38.032895833333335,108.67406909722223,55.90114366282916,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,sla_fail_share,0.17860642880745103,0.048804680266481396,0.3289649989686271,0.22008966572506367,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,3,inspection_share,0.20293180931010857,0.1997470645426375,0.20578164356396844,0.004678601339100479,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,mean_wait_h,34.86358569504985,15.7083193505288,55.41533593285624,30.571099840495062,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,p90_wait_h,72.88761458333335,36.98351388888891,109.92838836805554,56.32690114802971,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,sla_fail_share,0.18167684395198622,0.0382497431186264,0.3339785185190299,0.22655553884921273,8
+real,fair_lp-corrected-e0.1,"D. Fair LP, corrected demand ε=0.1",fair_lp_corrected,0.1,4,inspection_share,0.1187577036935191,0.1140658323196021,0.12495597963947028,0.008371630531170253,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,mean_wait_h,34.07279307408923,15.920008568119007,53.04252224201962,28.961549751189466,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,p90_wait_h,72.76359027777778,38.38775243055556,107.61854861111112,54.7815014971409,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,sla_fail_share,0.1720180312271757,0.04531159691190167,0.31200405153412386,0.20687051387997085,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,1,inspection_share,0.436343265046394,0.43051465133809,0.4417628493309573,0.008728522925143055,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,mean_wait_h,34.59854810682458,16.26315337551146,54.49373990255759,29.656923487509896,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,p90_wait_h,73.57563194444445,37.353118055555555,110.26206770833329,55.899677807963414,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,sla_fail_share,0.17496271787377943,0.04380121814413649,0.31971947205604717,0.21415830766124766,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,2,inspection_share,0.2436133677122549,0.24036427834337537,0.24689564887588897,0.004995393570405365,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,mean_wait_h,36.02272616896775,16.433811470145454,56.33233402978614,31.09156102146249,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,p90_wait_h,76.54537152777779,38.772906250000005,115.01755060763887,58.989833690345165,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,sla_fail_share,0.1837368424252592,0.053793738408618924,0.33392338730637766,0.22458895789766406,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,3,inspection_share,0.20174454989537163,0.19836084816553354,0.20503515509436918,0.005194049351361564,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,mean_wait_h,35.85528823069401,15.975894641910749,56.83199971475389,31.76429089053947,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,p90_wait_h,73.89556597222223,36.85162881944447,111.19131944444445,57.24305126801549,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,sla_fail_share,0.18922283190725758,0.046038553147797784,0.3501471427038446,0.23526239937190468,8
+real,fair_lp-corrected-e0.25,"D. Fair LP, corrected demand ε=0.25",fair_lp_corrected,0.25,4,inspection_share,0.11829881734597951,0.11394807293175031,0.12412765778318728,0.008037170157682655,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,mean_wait_h,33.743373727772415,15.641382777389522,52.47049266564057,28.723482770820123,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,p90_wait_h,72.42666319444444,37.130861111111116,108.17899999999999,54.646686428729296,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,sla_fail_share,0.16867450014525243,0.04837193716934636,0.3086708964480883,0.20739249410754043,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,1,inspection_share,0.43767157068794604,0.43161930020787165,0.44347084446563373,0.009174926152995025,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,mean_wait_h,34.747901990018164,16.138522839400387,54.577160041379045,29.959744087971146,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,p90_wait_h,73.71965277777778,38.2948185763889,109.899703125,56.377201126353114,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,sla_fail_share,0.17582147821760927,0.04475399248008316,0.3238214304777193,0.21802639193240025,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,2,inspection_share,0.24308166221883545,0.23980009829946278,0.24636934462101828,0.005044072399498197,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,mean_wait_h,36.411097805199745,16.711438142869504,57.29732361951743,31.24561253653466,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,p90_wait_h,77.6270763888889,40.0206857638889,116.33628993055552,59.073930431782806,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,sla_fail_share,0.19009036646806177,0.06019576029982418,0.34059118814238165,0.2249223254836648,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,3,inspection_share,0.20141170342765966,0.19785023854380146,0.20478536688183813,0.005348619578548566,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,mean_wait_h,36.05591158363998,15.880793474570195,57.262878596030035,31.915744932017507,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,p90_wait_h,74.25944097222222,36.534059027777786,111.77094201388888,57.42575836192044,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,sla_fail_share,0.19205684350316968,0.04348308194446848,0.34907473412729867,0.23569062430692925,8
+real,fair_lp-corrected-e0.5,"D. Fair LP, corrected demand ε=0.5",fair_lp_corrected,0.5,4,inspection_share,0.11783506366555882,0.11344260765020357,0.1238911395633377,0.008120724010295009,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,mean_wait_h,34.750945052294966,16.201770157023088,54.38927589474094,29.81000340335142,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,p90_wait_h,74.10589583333334,38.152538194444446,110.12004513888888,56.21024881086111,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,sla_fail_share,0.17682479820836913,0.04575155321738409,0.32220153802917134,0.2138792413989578,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,1,inspection_share,0.4364660902872386,0.43131123741282834,0.4410849040559287,0.007588337368042264,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,mean_wait_h,34.584645990946164,16.359913177048014,53.673628430487554,29.521244652542883,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,p90_wait_h,73.46033680555557,37.99814409722223,108.51211111111112,55.71515046013725,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,sla_fail_share,0.17236520213648082,0.041789055796947444,0.3151210411907073,0.21278111235153405,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,2,inspection_share,0.24337604446752187,0.2402465623199236,0.24660565280379843,0.004919176639806894,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,mean_wait_h,34.77483959708083,15.847285945585474,53.971009266146964,29.815166933468035,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,p90_wait_h,73.25617708333334,37.239598524305585,108.89560069444445,55.81865203413688,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,sla_fail_share,0.17616094199858412,0.04732022522695272,0.32307595167550124,0.21717213295283383,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,3,inspection_share,0.2021549692013782,0.19875374254317127,0.20501540074596544,0.004817008768280044,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,mean_wait_h,35.68747969964156,16.035428805165452,56.51014107893316,31.189505783887526,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,p90_wait_h,74.30821180555556,38.834256944444455,110.53100486111109,57.18316778958583,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,sla_fail_share,0.18793083719114012,0.05760512513623795,0.34397908798260357,0.23058353504428794,8
+real,maxmin_lp-raw,"Max-min LP, observed",maxmin_lp_raw,,4,inspection_share,0.11800289604386136,0.1136115353104853,0.12394707970283034,0.008201794635255038,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,mean_wait_h,35.92754744850775,16.82763269163734,56.613953384177606,30.685471656268383,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,p90_wait_h,76.89554166666667,41.085756510416715,113.97580460069442,57.83584655672068,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,sla_fail_share,0.18900411790470142,0.056883077477000006,0.33798686075030276,0.2204441347699928,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,1,inspection_share,0.4322933707995277,0.427575107844394,0.43646877439925924,0.007013161638760296,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,mean_wait_h,33.89094299486419,15.717055441231738,53.049683223299176,28.89828812149672,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,p90_wait_h,71.87157291666666,37.18190269097223,106.36580555555555,54.278729304290415,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,sla_fail_share,0.167799866214893,0.04713980889133043,0.31092259667746863,0.21006016546479933,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,2,inspection_share,0.24444434050160674,0.24161618351051498,0.2471667161433397,0.00430120795734152,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,mean_wait_h,33.59110638044779,15.849887274700118,53.17528440980909,28.901138623049636,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,p90_wait_h,70.78005555555556,36.376354166666665,105.32939236111112,54.10275516962555,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,sla_fail_share,0.1658786499024487,0.041854864524935254,0.3061250111394674,0.2111796070296307,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,3,inspection_share,0.20392425179404583,0.20068033202738902,0.2065861781602392,0.004563400447430487,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,mean_wait_h,34.13110180878532,15.301975875737401,54.632595851594935,29.91101047154533,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,p90_wait_h,70.64221527777778,36.25632986111111,105.80441796874999,54.44542094434613,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,sla_fail_share,0.17484111881496614,0.027804812133629123,0.32138685517820886,0.22220072037433536,8
+real,maxmin_lp-corrected,"Max-min LP, corrected",maxmin_lp_corrected,,4,inspection_share,0.11933803690481978,0.1147092999675462,0.12528369230995107,0.008216722562662447,8

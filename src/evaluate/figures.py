@@ -46,7 +46,7 @@ def _err(df: pd.DataFrame, scale: float = 1.0) -> np.ndarray:
 
 
 def _save(fig: plt.Figure, name: str) -> None:
-    fig.savefig(data_path("figures", name), dpi=300)
+    fig.savefig(data_path("figures", name), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -69,20 +69,24 @@ def price_of_fairness(summary: pd.DataFrame) -> None:
             order = np.argsort(x["epsilon"].fillna(-1).to_numpy())
             x, y = x.iloc[order], y.iloc[order]
             line = fam.startswith("fair_lp")
-            ax.errorbar(x["mean"] * 100, y["mean"] * 100, xerr=_err(x, 100), yerr=_err(y, 100),
-                        fmt="-o" if line else ("s" if not fam.startswith("maxmin") else "D"), color=color,
-                        ms=7 if line else 8, mec="white", mew=1, elinewidth=1, capsize=0, label=label, lw=2)
-            if line:  # label the curve ends; C below its points, D above, so labels do not collide
-                dy = 5 if fam.endswith("corrected") else -12
+            xs, ys = x["mean"] * 100, y["mean"] * 100
+            # CIs drawn faint so overlapping policies stay readable; markers and curves on top
+            ax.errorbar(xs, ys, xerr=_err(x, 100), yerr=_err(y, 100), fmt="none", ecolor=color, alpha=0.35,
+                        elinewidth=1, capsize=0)
+            ax.plot(xs, ys, "-o" if line else ("s" if not fam.startswith("maxmin") else "D"), color=color,
+                    ms=7 if line else 8, mec="white", mew=1, label=label, lw=2 if line else 0)
+            if fam == "fair_lp_corrected":  # label only the D curve ends to avoid collisions
                 for (_, xi), (_, yi) in zip(x.iloc[[0, -1]].iterrows(), y.iloc[[0, -1]].iterrows(), strict=True):
-                    ax.annotate(f"ε={xi['epsilon']:g}", (xi["mean"] * 100, yi["mean"] * 100), xytext=(6, dy),
+                    ax.annotate(f"ε={xi['epsilon']:g}", (xi["mean"] * 100, yi["mean"] * 100), xytext=(6, 5),
                                 textcoords="offset points", fontsize=7.5, color=INK_2)
         ax.axhline(0, color=INK_2, lw=0.7, ls=":")
         ax.set_xlabel(fair_metric[ds][1] + "  ← fairer")
         ax.set_ylabel("Mean wait vs B (%)  (below 0 = shorter waits)")
         ax.set_title(DATASET_TITLE[ds])
         ax.grid(axis="x", visible=True)
-    axes[0].legend(fontsize=8, loc="best")
+    axes[0].legend(fontsize=8, loc="lower left")
+    fig.text(0.01, -0.02, "Faint lines: 95% bootstrap CIs over units. Curves join ε = 0, 0.1, 0.25, 0.5 "
+             "(labelled ends: D only).", fontsize=7.5, color=INK_2)
     fig.suptitle("Price of fairness: what each policy costs in waiting time for the equity it buys",
                  x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()

@@ -75,6 +75,8 @@ def paired_vs_baseline(df: pd.DataFrame, unit: str, policy: str, baseline: str, 
     """
     rng = np.random.default_rng(seed)
     base = df[df[policy] == baseline].set_index(unit)
+    if base.empty:
+        raise ValueError(f"baseline {baseline!r} not found in column {policy!r}")
     rows = []
     for pol, g in df[df[policy] != baseline].groupby(policy, sort=False):
         g = g.set_index(unit)
