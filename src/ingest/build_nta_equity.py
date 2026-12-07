@@ -11,7 +11,7 @@ Steps
 5. Spatially join complaints (lat/lon) to NTA polygons.
 
 Outputs (data/processed): ``nta_equity.parquet``, ``nta_boundaries.geojson``,
-``heat_311_nta.parquet``; figure ``reports/figures/nta_income_quartiles.png``.
+``heat_311_nta.parquet``; figure ``figures/nta_income_quartiles.png``.
 
     uv run python -m ingest.build_nta_equity
 """
