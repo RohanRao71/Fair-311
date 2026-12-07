@@ -24,9 +24,26 @@ data/raw, data/processed   (gitignored)
 ## Quick start
 ```bash
 cp .env.example .env        # add CENSUS_API_KEY and SOCRATA_APP_TOKEN
-make setup                  # uv sync + gradle build
-make ingest equity          # download complaints, build NTA equity table
-make test
+make setup                  # uv sync + Java launcher (Gradle provisions Java 21)
+make ingest equity          # download complaints, build NTA equity table + quartile map
+make estimate validate      # under-reporting estimates + semi-synthetic validation
+make test                   # pytest + JUnit (TopologyTestDriver)
+make experiments            # policy comparison (in-process backend)
 ```
-Streaming (needs Docker): `make kafka-up seed` then, in separate terminals,
-`make streams`, `make dispatch`, `make replay`.
+Notebook: `notebooks/01_motivation.ipynb`.
+
+## Streaming demo (needs Docker)
+```bash
+make kafka-up export seed                       # broker, topics, replay files, nta-equity
+make streams RUN_ID=demo                        # terminal 1: Kafka Streams BacklogApp
+make dispatch RUN_ID=demo                       # terminal 2: Python LP service
+make replay RUN_ID=demo SPEEDUP=3600            # terminal 3: 1 simulated hour per second
+make experiments BACKEND=kafka                  # full sweep through Kafka (topics reset per run)
+```
+
+## Documentation
+- [docs/schemas.md](docs/schemas.md): Kafka topic JSON schemas
+- [docs/topology.md](docs/topology.md): Kafka Streams topology and timing semantics
+- [docs/estimator.md](docs/estimator.md): under-reporting estimator and its validation
+- [docs/formulation.md](docs/formulation.md): dispatch LP formulation
+- [docs/experiments.md](docs/experiments.md): policy comparison results

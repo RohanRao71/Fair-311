@@ -1,0 +1,13 @@
+,Q1 (lowest income),Q2,Q3,Q4 (highest income)
+renter_households,682098.0,547098.0,469976.0,541312.0
+complaints_per_1k_rh,170.546,112.351,109.755,51.554
+incidents_per_1k_rh,67.35,48.147,47.825,24.744
+reports_per_incident,2.532,2.334,2.295,2.084
+median_h,36.671,40.05,38.955,44.025
+p90_h,77.26,81.699,80.441,89.555
+median_h_excl_dup,35.614,39.694,39.043,44.61
+p90_h_excl_dup,77.653,82.958,81.982,91.65
+share_no_access,0.165,0.202,0.209,0.282
+share_condition_corrected,0.39,0.275,0.274,0.245
+share_no_access_or_corrected,0.554,0.477,0.484,0.527
+share_violation_issued,0.082,0.096,0.094,0.082

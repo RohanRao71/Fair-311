@@ -64,11 +64,20 @@ stream:
 estimate:
   # incident = chain of reports from the same building with gaps <= this many days
   incident_gap_days: 3
-  # NTAs with fewer observed incidents shrink toward their quartile mean
+  # partial pooling: each NTA's report-count histogram is augmented with this many
+  # pseudo-incidents drawn from its income quartile's histogram
   shrinkage_prior_incidents: 30
+  max_reports_per_incident: 30   # counts above are censored to this value
+  min_mu: 0.05                   # lower bound on mean reports per incident
+  nb_k_bounds: [0.05, 50.0]      # search range for the NB dispersion (shape) parameter
+  # estimator used for "corrected" demand: raw | quartile_normalised | zt_poisson | zt_negbin.
+  # zt_negbin degenerates on real data (k hits its lower bound), see docs/estimator.md
+  method_for_dispatch:
+    real: zt_poisson
+    synthetic: zt_negbin
 
 dispatch:
-  inspectors: 30            # K
+  inspectors: 35            # K (calibrated: FCFS median wait 37.8h on 2024-25 = observed HPD median 37h)
   capacity_per_inspector: 4 # C inspections per inspector per cycle
   demand_source: corrected  # raw | corrected
   policy: fair_lp           # fcfs | efficiency_lp | fair_lp | maxmin_lp
@@ -79,12 +88,23 @@ dispatch:
 
 synthetic:
   seed: 7
-  # reporting probability per incident by income quartile (Q1 = lowest income)
+  season: "2024-25"           # real season whose timing / NTA structure is reused
+  n_replicates: 20
+  # P(incident gets >= 1 report) by income quartile (Q1 = lowest income)
   report_prob_by_quartile: [0.35, 0.5, 0.65, 0.8]
-  # given an incident is reported, extra reports ~ Poisson(repeat_mean_by_quartile)
-  repeat_mean_by_quartile: [0.8, 1.0, 1.2, 1.4]
+  nta_logit_noise_sd: 0.3     # NTA-level heterogeneity around the quartile reporting prob
+  # reporting process used to generate reports per incident:
+  #   poisson: N ~ Poisson(mu),  mu = -ln(1 - p)
+  #   negbin:  N ~ NB(mu, k),    mu solved so that P(N >= 1) = p
+  #   hurdle:  reported w.p. p, then 1 + Poisson(repeat_mean) reports (misspecified for both models)
+  scenarios: [poisson, negbin, hurdle]
+  scenario_for_dispatch: negbin
+  negbin_k: 1.5
+  repeat_mean_by_quartile: [1.2, 1.2, 1.2, 1.2]
   incident_duration_days_mean: 7.0
+  first_report_delay_hours_mean: 6.0
 
 experiments:
   season: "2024-25"
   epsilons: [0.0, 0.1, 0.25, 0.5]
+  highlight_epsilon: 0.1

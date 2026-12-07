@@ -46,3 +46,10 @@ tasks.test {
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:all", "-Xlint:-serial"))
 }
+
+// Prints the Java 21 toolchain home so scripts can launch the installed app with it
+// (the system JDK may be older): JAVA_HOME=$(./gradlew -q printJavaHome)
+tasks.register("printJavaHome") {
+    val launcher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    doLast { println(launcher.get().metadata.installationPath.asFile.absolutePath) }
+}

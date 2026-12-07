@@ -25,10 +25,20 @@ under-report, so dispatch driven by raw complaint counts under-serves them.
    fairness-constrained assignment LP every cycle.
 4. Inspector assignments (`assignments`) flow back into the stream and close backlog.
 
+## Experiment backends
+- `evaluate.run_experiments --backend kafka` runs the real stack (Docker Kafka + Java + Python service).
+- `--backend inprocess` uses `src/evaluate/simulator.py`, a Python mirror of the Java topology in
+  lockstep mode. `tests/test_simulator.py` and `BacklogAppTest.java` share one scenario with
+  identical expected values. **Any change to backlog semantics must be made on both sides.**
+
 ## Research framing
 - Fairness unit: NTAs grouped into income quartiles (Q1 = lowest income).
 - Contribution: combining under-reporting correction with online fair dispatch.
 - Validate the correction on semi-synthetic data with known reporting rates.
+- Findings so far (see notebooks/01_motivation.ipynb, docs/estimator.md): raw data shows
+  low-income NTAs report *more* per renter household (3.3x Q4) and close *faster*. ZT-NegBin is
+  not identified on real data (heavy-tailed repeat counts), so dispatch uses ZT-Poisson on real
+  data. Capacity (35 inspectors x 4 per 4h cycle) is calibrated so FCFS reproduces HPD's 37h median wait.
 
 ## Style
 - Typed, modular Python (`src/{common,ingest,estimate,optimize,evaluate}`), managed with `uv`.
