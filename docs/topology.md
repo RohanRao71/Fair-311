@@ -73,14 +73,42 @@ flowchart TD
   so runs are reproducible. Without lockstep, the replay speed-up decides how far
   assignments lag.
 * All topics have one partition, so one task owns all NTAs and one snapshot covers the city.
+* **Several loops on one stream** (`replay --run-ids R1,R2 --lockstep`): each run has its own
+  BacklogApp (`application.id` per run) consuming the same `complaint-events`; the replayer
+  waits for the assignments of *every* listed run before the next cycle. The dashboard uses this
+  for its side-by-side mode.
+
+### Late and out-of-order events
+
+Tested in `BacklogTopologyTest`:
+
+* A **late report** (event time before the last emitted boundary) is added to the backlog with
+  its own event time, so its age in the next snapshot is measured from when it was reported.
+  It does not move stream time back and already-emitted snapshots are never revised or re-emitted.
+* A report with the **same timestamp as a boundary**, arriving after that boundary's TICK,
+  belongs to the next cycle (as in the simulator: `ts >= boundary` triggers the cycle first).
+* A **late assignment** (for an earlier cycle) still closes the oldest open incidents when it
+  arrives; a **duplicate TICK** emits nothing.
+* The arrival windows are sliding windows over event time, pruned at each snapshot; they
+  never prune open backlog.
 
 ### Resetting between experiment runs
 
-`evaluate.kafka_runner` deletes and recreates `complaint-events`, `dispatch-requests`,
-`assignments` and `backlog-log` (`common.kafka_admin reset`). It starts BacklogApp with a
-fresh `application.id` (`fair311-backlog-<run_id>`) and `--reset`, which calls
-`KafkaStreams.cleanUp()` on a new state directory. `nta-equity` is kept: it is static and
-compacted.
+`common.kafka_admin reset` is called by `evaluate.kafka_runner` and by the dashboard's
+`KafkaEngine`. It:
+- deletes and recreates `complaint-events`, `dispatch-requests`, `assignments` and `backlog-log`;
+- deletes every BacklogApp's Kafka Streams **internal topics** (`fair311-backlog-<run_id>-…-changelog`);
+- deletes every BacklogApp's **consumer group**.
+
+BacklogApp is then started with `--reset`, which calls `KafkaStreams.cleanUp()` on a new state
+directory. `nta-equity` is kept: it is static and compacted.
+
+Wiping the local state directory is **not enough**. On start-up, Kafka Streams restores its state
+store from the changelog topic. A second run that reused a `run_id` would therefore begin with the
+previous run's backlog. The integration test caught this when it ran twice in a row.
+
+A killed BacklogApp stays a group member until its session times out (45 s), so `reset` retries
+the group deletion for up to 90 s.
 
 ### Python mirror
 
