@@ -26,7 +26,7 @@ import org.apache.kafka.common.serialization.StringSerializer;
  * with the Kafka record timestamp set to the event time.
  *
  * <pre>
- * replay FILE.jsonl --run-id R [--speedup 3600] [--cycle-hours 4] [--lockstep]
+ * replay FILE.jsonl --run-id R [--run-ids R1,R2] [--speedup 3600] [--cycle-hours 4] [--lockstep]
  *        [--lockstep-timeout-s 300] [--bootstrap localhost:9092]
  * </pre>
  *
@@ -37,20 +37,24 @@ import org.apache.kafka.common.serialization.StringSerializer;
  *   <li>{@code --lockstep}: after each TICK, wait until the dispatch service has published the
  *       assignment for that cycle. This makes the closed loop deterministic: every snapshot
  *       sees all earlier assignments and no later complaints.</li>
+ *   <li>{@code --run-ids R1,R2}: several closed loops (e.g. two policies side by side, each with
+ *       its own BacklogApp) share one complaint stream; lockstep waits for every listed run.</li>
  * </ul>
  */
 public final class ComplaintReplayer {
     private final KafkaProducer<String, ComplaintEvent> producer;
     private final KafkaConsumer<String, Assignment> assignments; // null unless lockstep
     private final String runId;
+    private final java.util.Set<String> runIds;
     private final long cycleMs;
     private final double speedup;
     private final Duration lockstepTimeout;
-    private long latestAssignedCycle = Long.MIN_VALUE;
+    private final java.util.Map<String, Long> latestAssignedCycle = new java.util.HashMap<>();
 
     ComplaintReplayer(CliArgs cli) {
         String bootstrap = cli.get("bootstrap", "localhost:9092");
         this.runId = cli.get("run-id", "default");
+        this.runIds = java.util.Set.of(cli.get("run-ids", runId).split(","));
         this.cycleMs = Duration.ofHours(cli.getLong("cycle-hours", 4)).toMillis();
         this.speedup = cli.getDouble("speedup", 0);
         this.lockstepTimeout = Duration.ofSeconds(cli.getLong("lockstep-timeout-s", 300));
@@ -133,14 +137,14 @@ public final class ComplaintReplayer {
 
     private void awaitAssignment(long cycleId) throws InterruptedException {
         long deadline = System.currentTimeMillis() + lockstepTimeout.toMillis();
-        while (latestAssignedCycle < cycleId) {
+        while (!runIds.stream().allMatch(r -> latestAssignedCycle.getOrDefault(r, Long.MIN_VALUE) >= cycleId)) {
             if (System.currentTimeMillis() > deadline) {
                 throw new IllegalStateException("timed out waiting for assignment of cycle " + cycleId);
             }
             for (ConsumerRecord<String, Assignment> rec : assignments.poll(Duration.ofMillis(200))) {
                 Assignment a = rec.value();
-                if (a != null && runId.equals(a.runId())) {
-                    latestAssignedCycle = Math.max(latestAssignedCycle, a.cycleId());
+                if (a != null && runIds.contains(a.runId())) {
+                    latestAssignedCycle.merge(a.runId(), a.cycleId(), Math::max);
                 }
             }
         }
