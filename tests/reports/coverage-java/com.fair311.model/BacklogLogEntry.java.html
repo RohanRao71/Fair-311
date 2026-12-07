@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BacklogLogEntry.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.model</a> &gt; <span class="el_source">BacklogLogEntry.java</span></div><h1>BacklogLogEntry.java</h1><pre class="source lang-java linenums">package com.fair311.model;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import java.util.List;
+
+/** Value of {@code backlog-log}: either a cycle SNAPSHOT or an incident RESOLUTION. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+<span class="fc" id="L8">public record BacklogLogEntry(</span>
+        Type type,
+        String runId,
+        long cycleId,
+        long tsMs,
+        DispatchRequest snapshot,
+        String ntaCode,
+        String incidentKey,
+        List&lt;Long&gt; reportTsMs) {
+
+<span class="fc" id="L18">    public enum Type { SNAPSHOT, RESOLUTION }</span>
+
+    public static BacklogLogEntry snapshot(DispatchRequest req) {
+<span class="fc" id="L21">        return new BacklogLogEntry(Type.SNAPSHOT, req.runId(), req.cycleId(), req.cycleTsMs(), req,</span>
+                null, null, null);
+    }
+
+    public static BacklogLogEntry resolution(String runId, long cycleId, long tsMs, String ntaCode,
+                                             String incidentKey, List&lt;Long&gt; reportTsMs) {
+<span class="fc" id="L27">        return new BacklogLogEntry(Type.RESOLUTION, runId, cycleId, tsMs, null, ntaCode, incidentKey,</span>
+<span class="fc" id="L28">                List.copyOf(reportTsMs));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

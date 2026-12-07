@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fair311.serde.JsonContractTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-07T18:30:18.465Z" hostname="LOQ" time="0.021">
+  <properties/>
+  <testcase name="parsesPythonExportedComplaint()" classname="com.fair311.serde.JsonContractTest" time="0.001"/>
+  <testcase name="parsesPythonAssignment()" classname="com.fair311.serde.JsonContractTest" time="0.008"/>
+  <testcase name="parsesPythonExportedEquityWithNullQuartile()" classname="com.fair311.serde.JsonContractTest" time="0.002"/>
+  <testcase name="writesSnakeCaseDispatchRequestAndOmitsNullLogFields()" classname="com.fair311.serde.JsonContractTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

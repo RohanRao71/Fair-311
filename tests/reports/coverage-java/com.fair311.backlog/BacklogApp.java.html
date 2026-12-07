@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BacklogApp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.backlog</a> &gt; <span class="el_source">BacklogApp.java</span></div><h1>BacklogApp.java</h1><pre class="source lang-java linenums">package com.fair311.backlog;
+
+import com.fair311.CliArgs;
+import com.fair311.Topics;
+import com.fair311.model.Assignment;
+import com.fair311.model.BacklogLogEntry;
+import com.fair311.model.ComplaintEvent;
+import com.fair311.model.DispatchRequest;
+import com.fair311.model.NtaEquity;
+import com.fair311.serde.JsonSerde;
+import java.time.Duration;
+import java.util.Map;
+import java.util.Properties;
+import java.util.concurrent.CountDownLatch;
+import org.apache.kafka.common.serialization.Serdes;
+import org.apache.kafka.streams.KafkaStreams;
+import org.apache.kafka.streams.StreamsBuilder;
+import org.apache.kafka.streams.StreamsConfig;
+import org.apache.kafka.streams.Topology;
+import org.apache.kafka.streams.kstream.Branched;
+import org.apache.kafka.streams.kstream.Consumed;
+import org.apache.kafka.streams.kstream.GlobalKTable;
+import org.apache.kafka.streams.kstream.KStream;
+import org.apache.kafka.streams.kstream.Materialized;
+import org.apache.kafka.streams.kstream.Named;
+import org.apache.kafka.streams.kstream.Produced;
+import org.apache.kafka.streams.state.Stores;
+
+/**
+ * Kafka Streams application keeping per-NTA backlog state and emitting dispatch requests.
+ *
+ * &lt;pre&gt;
+ * backlog --run-id R [--bootstrap localhost:9092] [--cycle-hours 4] [--state-dir DIR] [--reset]
+ * &lt;/pre&gt;
+ * See docs/topology.md.
+ */
+public final class BacklogApp {
+    public static final String BACKLOG_STORE = &quot;backlog-store&quot;;
+    public static final String EQUITY_STORE = &quot;nta-equity-store&quot;;
+
+    private BacklogApp() {}
+
+    public static Topology buildTopology(String runId, Duration cycle) {
+<span class="fc" id="L44">        StreamsBuilder builder = new StreamsBuilder();</span>
+
+<span class="fc" id="L46">        GlobalKTable&lt;String, NtaEquity&gt; equity = builder.globalTable(Topics.NTA_EQUITY,</span>
+<span class="fc" id="L47">                Consumed.with(Serdes.String(), JsonSerde.of(NtaEquity.class)), Materialized.as(EQUITY_STORE));</span>
+
+<span class="fc" id="L49">        builder.addStateStore(Stores.keyValueStoreBuilder(</span>
+<span class="fc" id="L50">                Stores.persistentKeyValueStore(BACKLOG_STORE), Serdes.String(), JsonSerde.of(NtaState.class)));</span>
+
+<span class="fc" id="L52">        Map&lt;String, KStream&lt;String, ComplaintEvent&gt;&gt; events = builder</span>
+<span class="fc" id="L53">                .stream(Topics.COMPLAINT_EVENTS, Consumed.with(Serdes.String(), JsonSerde.of(ComplaintEvent.class)))</span>
+<span class="fc" id="L54">                .split(Named.as(&quot;event-&quot;))</span>
+<span class="fc" id="L55">                .branch((k, v) -&gt; v.isReport(), Branched.as(&quot;report&quot;))</span>
+<span class="fc" id="L56">                .defaultBranch(Branched.as(&quot;control&quot;));</span>
+
+<span class="fc" id="L58">        KStream&lt;String, BacklogInput&gt; reports = events.get(&quot;event-report&quot;)</span>
+<span class="fc" id="L59">                .leftJoin(equity, (k, v) -&gt; v.ntaCode(), BacklogInput::report);</span>
+<span class="fc" id="L60">        KStream&lt;String, BacklogInput&gt; control = events.get(&quot;event-control&quot;).mapValues(BacklogInput::control);</span>
+<span class="fc" id="L61">        KStream&lt;String, BacklogInput&gt; assignments = builder</span>
+<span class="fc" id="L62">                .stream(Topics.ASSIGNMENTS, Consumed.with(Serdes.String(), JsonSerde.of(Assignment.class)))</span>
+<span class="fc" id="L63">                .mapValues(BacklogInput::assigned);</span>
+
+<span class="fc" id="L65">        KStream&lt;String, BacklogLogEntry&gt; log = reports.merge(control).merge(assignments)</span>
+<span class="fc" id="L66">                .process(() -&gt; new BacklogProcessor(runId, cycle), Named.as(&quot;backlog&quot;), BACKLOG_STORE);</span>
+
+<span class="fc" id="L68">        log.to(Topics.BACKLOG_LOG, Produced.with(Serdes.String(), JsonSerde.of(BacklogLogEntry.class)));</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        log.filter((k, v) -&gt; v.type() == BacklogLogEntry.Type.SNAPSHOT)</span>
+<span class="fc" id="L70">                .mapValues(BacklogLogEntry::snapshot)</span>
+<span class="fc" id="L71">                .to(Topics.DISPATCH_REQUESTS, Produced.with(Serdes.String(), JsonSerde.of(DispatchRequest.class)));</span>
+<span class="fc" id="L72">        return builder.build();</span>
+    }
+
+    public static Properties properties(String runId, String bootstrap, String stateDir) {
+<span class="nc" id="L76">        Properties p = new Properties();</span>
+<span class="nc" id="L77">        p.put(StreamsConfig.APPLICATION_ID_CONFIG, &quot;fair311-backlog-&quot; + runId);</span>
+<span class="nc" id="L78">        p.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrap);</span>
+<span class="nc" id="L79">        p.put(StreamsConfig.STATE_DIR_CONFIG, stateDir);</span>
+<span class="nc" id="L80">        p.put(StreamsConfig.STATESTORE_CACHE_MAX_BYTES_CONFIG, 0);</span>
+<span class="nc" id="L81">        p.put(StreamsConfig.COMMIT_INTERVAL_MS_CONFIG, 100);</span>
+<span class="nc" id="L82">        p.put(StreamsConfig.producerPrefix(&quot;max.request.size&quot;), 10 * 1024 * 1024);</span>
+<span class="nc" id="L83">        return p;</span>
+    }
+
+    public static void run(String[] args) throws InterruptedException {
+<span class="nc" id="L87">        CliArgs cli = new CliArgs(args);</span>
+<span class="nc" id="L88">        String runId = cli.get(&quot;run-id&quot;, &quot;default&quot;);</span>
+<span class="nc" id="L89">        Duration cycle = Duration.ofHours(cli.getLong(&quot;cycle-hours&quot;, 4));</span>
+<span class="nc" id="L90">        Properties props = properties(runId, cli.get(&quot;bootstrap&quot;, &quot;localhost:9092&quot;),</span>
+<span class="nc" id="L91">                cli.get(&quot;state-dir&quot;, System.getProperty(&quot;java.io.tmpdir&quot;) + &quot;/kafka-streams&quot;));</span>
+
+<span class="nc" id="L93">        KafkaStreams streams = new KafkaStreams(buildTopology(runId, cycle), props);</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        if (cli.flag(&quot;reset&quot;)) {</span>
+<span class="nc" id="L95">            streams.cleanUp(); // wipe local state stores for a fresh experiment run</span>
+        }
+<span class="nc" id="L97">        CountDownLatch done = new CountDownLatch(1);</span>
+<span class="nc" id="L98">        Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {</span>
+<span class="nc" id="L99">            streams.close(Duration.ofSeconds(10));</span>
+<span class="nc" id="L100">            done.countDown();</span>
+<span class="nc" id="L101">        }));</span>
+<span class="nc" id="L102">        streams.start();</span>
+<span class="nc" id="L103">        System.out.println(&quot;BacklogApp running, run_id=&quot; + runId + &quot;, cycle=&quot; + cycle);</span>
+<span class="nc" id="L104">        done.await();</span>
+<span class="nc" id="L105">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

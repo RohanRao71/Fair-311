@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComplaintReplayer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.replay</a> &gt; <span class="el_source">ComplaintReplayer.java</span></div><h1>ComplaintReplayer.java</h1><pre class="source lang-java linenums">package com.fair311.replay;
+
+import com.fair311.CliArgs;
+import com.fair311.Topics;
+import com.fair311.model.Assignment;
+import com.fair311.model.ComplaintEvent;
+import com.fair311.serde.JsonSerde;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Properties;
+import java.util.UUID;
+import org.apache.kafka.clients.consumer.ConsumerConfig;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.clients.producer.KafkaProducer;
+import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.StringDeserializer;
+import org.apache.kafka.common.serialization.StringSerializer;
+
+/**
+ * Replays complaints to {@code complaint-events} in {@code created_date} order, keyed by NTA,
+ * with the Kafka record timestamp set to the event time.
+ *
+ * &lt;pre&gt;
+ * replay FILE.jsonl --run-id R [--run-ids R1,R2] [--speedup 3600] [--cycle-hours 4] [--lockstep]
+ *        [--lockstep-timeout-s 300] [--bootstrap localhost:9092]
+ * &lt;/pre&gt;
+ *
+ * &lt;ul&gt;
+ *   &lt;li&gt;{@code --speedup S}: S simulated seconds per wall-clock second; 0 = as fast as possible.&lt;/li&gt;
+ *   &lt;li&gt;A TICK is published at every cycle boundary so Kafka Streams' event-time punctuator
+ *       fires on schedule even when no complaints arrive.&lt;/li&gt;
+ *   &lt;li&gt;{@code --lockstep}: after each TICK, wait until the dispatch service has published the
+ *       assignment for that cycle. This makes the closed loop deterministic: every snapshot
+ *       sees all earlier assignments and no later complaints.&lt;/li&gt;
+ *   &lt;li&gt;{@code --run-ids R1,R2}: several closed loops (e.g. two policies side by side, each with
+ *       its own BacklogApp) share one complaint stream; lockstep waits for every listed run.&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+public final class ComplaintReplayer {
+    private final KafkaProducer&lt;String, ComplaintEvent&gt; producer;
+    private final KafkaConsumer&lt;String, Assignment&gt; assignments; // null unless lockstep
+    private final String runId;
+    private final java.util.Set&lt;String&gt; runIds;
+    private final long cycleMs;
+    private final double speedup;
+    private final Duration lockstepTimeout;
+<span class="nc" id="L52">    private final java.util.Map&lt;String, Long&gt; latestAssignedCycle = new java.util.HashMap&lt;&gt;();</span>
+
+<span class="nc" id="L54">    ComplaintReplayer(CliArgs cli) {</span>
+<span class="nc" id="L55">        String bootstrap = cli.get(&quot;bootstrap&quot;, &quot;localhost:9092&quot;);</span>
+<span class="nc" id="L56">        this.runId = cli.get(&quot;run-id&quot;, &quot;default&quot;);</span>
+<span class="nc" id="L57">        this.runIds = java.util.Set.of(cli.get(&quot;run-ids&quot;, runId).split(&quot;,&quot;));</span>
+<span class="nc" id="L58">        this.cycleMs = Duration.ofHours(cli.getLong(&quot;cycle-hours&quot;, 4)).toMillis();</span>
+<span class="nc" id="L59">        this.speedup = cli.getDouble(&quot;speedup&quot;, 0);</span>
+<span class="nc" id="L60">        this.lockstepTimeout = Duration.ofSeconds(cli.getLong(&quot;lockstep-timeout-s&quot;, 300));</span>
+
+<span class="nc" id="L62">        Properties p = new Properties();</span>
+<span class="nc" id="L63">        p.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrap);</span>
+<span class="nc" id="L64">        p.put(ProducerConfig.ACKS_CONFIG, &quot;all&quot;);</span>
+<span class="nc" id="L65">        p.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);</span>
+<span class="nc" id="L66">        p.put(ProducerConfig.LINGER_MS_CONFIG, 5);</span>
+<span class="nc" id="L67">        this.producer = new KafkaProducer&lt;&gt;(p, new StringSerializer(), JsonSerde.of(ComplaintEvent.class).serializer());</span>
+
+<span class="nc bnc" id="L69" title="All 2 branches missed.">        if (cli.flag(&quot;lockstep&quot;)) {</span>
+<span class="nc" id="L70">            Properties c = new Properties();</span>
+<span class="nc" id="L71">            c.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrap);</span>
+<span class="nc" id="L72">            c.put(ConsumerConfig.GROUP_ID_CONFIG, &quot;fair311-replayer-&quot; + runId + &quot;-&quot; + UUID.randomUUID());</span>
+<span class="nc" id="L73">            c.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);</span>
+<span class="nc" id="L74">            this.assignments = new KafkaConsumer&lt;&gt;(c, new StringDeserializer(),</span>
+<span class="nc" id="L75">                    JsonSerde.of(Assignment.class).deserializer());</span>
+<span class="nc" id="L76">            TopicPartition tp = new TopicPartition(Topics.ASSIGNMENTS, 0);</span>
+<span class="nc" id="L77">            assignments.assign(List.of(tp));</span>
+<span class="nc" id="L78">            assignments.seekToEnd(List.of(tp));</span>
+<span class="nc" id="L79">            assignments.position(tp); // force the lazy seek now, before any TICK is sent</span>
+<span class="nc" id="L80">        } else {</span>
+<span class="nc" id="L81">            this.assignments = null;</span>
+        }
+<span class="nc" id="L83">    }</span>
+
+    public static void run(String[] args) throws Exception {
+<span class="nc" id="L86">        CliArgs cli = new CliArgs(args);</span>
+<span class="nc" id="L87">        List&lt;ComplaintEvent&gt; events = JsonLines.read(Path.of(cli.positional(0)), ComplaintEvent.class).stream()</span>
+<span class="nc" id="L88">                .filter(ComplaintEvent::isReport)</span>
+<span class="nc" id="L89">                .sorted(Comparator.comparingLong(ComplaintEvent::tsMs)) // stable: ties keep file order</span>
+<span class="nc" id="L90">                .toList();</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">        if (events.isEmpty()) {</span>
+<span class="nc" id="L92">            System.err.println(&quot;no REPORT events in input&quot;);</span>
+<span class="nc" id="L93">            return;</span>
+        }
+<span class="nc" id="L95">        ComplaintReplayer r = new ComplaintReplayer(cli);</span>
+        try {
+<span class="nc" id="L97">            r.replay(events);</span>
+        } finally {
+<span class="nc" id="L99">            r.close();</span>
+        }
+<span class="nc" id="L101">    }</span>
+
+    void replay(List&lt;ComplaintEvent&gt; events) throws InterruptedException {
+<span class="nc" id="L104">        long nextBoundary = Math.floorDiv(events.getFirst().tsMs(), cycleMs) * cycleMs;</span>
+<span class="nc" id="L105">        long prevTs = events.getFirst().tsMs();</span>
+<span class="nc" id="L106">        long sent = 0;</span>
+<span class="nc" id="L107">        long wallStart = System.currentTimeMillis();</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">        for (ComplaintEvent e : events) {</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">            while (e.tsMs() &gt;= nextBoundary) {</span>
+<span class="nc" id="L110">                tick(nextBoundary);</span>
+<span class="nc" id="L111">                nextBoundary += cycleMs;</span>
+            }
+<span class="nc" id="L113">            pace(e.tsMs() - prevTs);</span>
+<span class="nc" id="L114">            prevTs = e.tsMs();</span>
+<span class="nc" id="L115">            producer.send(new ProducerRecord&lt;&gt;(Topics.COMPLAINT_EVENTS, null, e.tsMs(), e.ntaCode(), e));</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">            if (++sent % 50_000 == 0) {</span>
+<span class="nc" id="L117">                System.out.printf(&quot;replayed %,d / %,d%n&quot;, sent, events.size());</span>
+            }
+<span class="nc" id="L119">        }</span>
+<span class="nc" id="L120">        tick(nextBoundary); // final snapshot covering the last complaints</span>
+<span class="nc" id="L121">        long endTs = nextBoundary;</span>
+<span class="nc" id="L122">        producer.send(new ProducerRecord&lt;&gt;(Topics.COMPLAINT_EVENTS, null, endTs, ComplaintEvent.TICK_KEY,</span>
+<span class="nc" id="L123">                ComplaintEvent.end(endTs)));</span>
+<span class="nc" id="L124">        producer.flush();</span>
+<span class="nc" id="L125">        System.out.printf(&quot;replay done: %,d complaints in %.1fs%n&quot;, sent,</span>
+<span class="nc" id="L126">                (System.currentTimeMillis() - wallStart) / 1000.0);</span>
+<span class="nc" id="L127">    }</span>
+
+    private void tick(long boundary) throws InterruptedException {
+<span class="nc" id="L130">        producer.send(new ProducerRecord&lt;&gt;(Topics.COMPLAINT_EVENTS, null, boundary, ComplaintEvent.TICK_KEY,</span>
+<span class="nc" id="L131">                ComplaintEvent.tick(boundary)));</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        if (assignments != null) {</span>
+<span class="nc" id="L133">            producer.flush();</span>
+<span class="nc" id="L134">            awaitAssignment(boundary / cycleMs);</span>
+        }
+<span class="nc" id="L136">    }</span>
+
+    private void awaitAssignment(long cycleId) throws InterruptedException {
+<span class="nc" id="L139">        long deadline = System.currentTimeMillis() + lockstepTimeout.toMillis();</span>
+<span class="nc bnc" id="L140" title="All 4 branches missed.">        while (!runIds.stream().allMatch(r -&gt; latestAssignedCycle.getOrDefault(r, Long.MIN_VALUE) &gt;= cycleId)) {</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">            if (System.currentTimeMillis() &gt; deadline) {</span>
+<span class="nc" id="L142">                throw new IllegalStateException(&quot;timed out waiting for assignment of cycle &quot; + cycleId);</span>
+            }
+<span class="nc bnc" id="L144" title="All 2 branches missed.">            for (ConsumerRecord&lt;String, Assignment&gt; rec : assignments.poll(Duration.ofMillis(200))) {</span>
+<span class="nc" id="L145">                Assignment a = rec.value();</span>
+<span class="nc bnc" id="L146" title="All 4 branches missed.">                if (a != null &amp;&amp; runIds.contains(a.runId())) {</span>
+<span class="nc" id="L147">                    latestAssignedCycle.merge(a.runId(), a.cycleId(), Math::max);</span>
+                }
+<span class="nc" id="L149">            }</span>
+        }
+<span class="nc" id="L151">    }</span>
+
+    private void pace(long eventGapMs) throws InterruptedException {
+<span class="nc bnc" id="L154" title="All 4 branches missed.">        if (speedup &gt; 0 &amp;&amp; eventGapMs &gt; 0) {</span>
+<span class="nc" id="L155">            long sleep = (long) (eventGapMs / speedup);</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">            if (sleep &gt; 0) {</span>
+<span class="nc" id="L157">                Thread.sleep(sleep);</span>
+            }
+        }
+<span class="nc" id="L160">    }</span>
+
+    private void close() {
+<span class="nc" id="L163">        producer.close(Duration.ofSeconds(10));</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">        if (assignments != null) {</span>
+<span class="nc" id="L165">            assignments.close();</span>
+        }
+<span class="nc" id="L167">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

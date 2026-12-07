@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BacklogInput.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.backlog</a> &gt; <span class="el_source">BacklogInput.java</span></div><h1>BacklogInput.java</h1><pre class="source lang-java linenums">package com.fair311.backlog;
+
+import com.fair311.model.Assignment;
+import com.fair311.model.ComplaintEvent;
+import com.fair311.model.NtaEquity;
+
+/** Union of the three inputs merged into the backlog processor (never serialised). */
+public sealed interface BacklogInput {
+<span class="fc" id="L9">    record Report(ComplaintEvent event, NtaEquity equity) implements BacklogInput {}</span>
+
+<span class="fc" id="L11">    record Control(ComplaintEvent event) implements BacklogInput {}</span>
+
+<span class="fc" id="L13">    record Assigned(Assignment assignment) implements BacklogInput {}</span>
+
+    static BacklogInput report(ComplaintEvent e, NtaEquity eq) {
+<span class="fc" id="L16">        return new Report(e, eq);</span>
+    }
+
+    static BacklogInput control(ComplaintEvent e) {
+<span class="fc" id="L20">        return new Control(e);</span>
+    }
+
+    static BacklogInput assigned(Assignment a) {
+<span class="fc" id="L24">        return new Assigned(a);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fair311.backlog.BacklogAppTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-07T18:30:06.926Z" hostname="LOQ" time="4.236">
+  <properties/>
+  <testcase name="assignmentClosesOldestIncidentAndLogsResolution()" classname="com.fair311.backlog.BacklogAppTest" time="2.381"/>
+  <testcase name="emitsSnapshotAtEveryBoundaryIncludingEmptyOnes()" classname="com.fair311.backlog.BacklogAppTest" time="0.488"/>
+  <testcase name="snapshotGroupsRepeatReportsIntoIncidentsAndJoinsEquity()" classname="com.fair311.backlog.BacklogAppTest" time="0.481"/>
+  <testcase name="unknownNtaHasNullQuartileAndOldArrivalsArePruned()" classname="com.fair311.backlog.BacklogAppTest" time="0.358"/>
+  <testcase name="ignoresAssignmentsOfOtherRuns()" classname="com.fair311.backlog.BacklogAppTest" time="0.523"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[[Test worker] WARN org.apache.kafka.streams.processor.internals.StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [C:\Users\raoro\AppData\Local\Temp\junit-16040180485805156336]
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-16040180485805156336
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-16040180485805156336\test
+[Test worker] INFO org.apache.kafka.streams.state.internals.RocksDBTimestampedStore - Opening store nta-equity-store in regular mode
+[Test worker] INFO org.apache.kafka.streams.processor.internals.GlobalStateManagerImpl - topology-test-driver Restoring state for global store nta-equity-store
+[Test worker] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition nta-equity-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.ProcessorStateManager - topology-test-driver State store backlog-store did not find checkpoint offset, hence would default to the starting offset at changelog test-backlog-store-changelog-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Initialized
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Restored and ready to run
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Suspended from RUNNING
+[Test worker] INFO org.apache.kafka.streams.processor.internals.RecordCollectorImpl - topology-test-driver Closing record collector clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Closed clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StateDirectory - stream-thread [Test worker] Deleting task directory 0_0 for 0_0 as user calling cleanup.
+[Test worker] WARN org.apache.kafka.streams.processor.internals.StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [C:\Users\raoro\AppData\Local\Temp\junit-18134207696133531144]
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-18134207696133531144
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-18134207696133531144\test
+[Test worker] INFO org.apache.kafka.streams.state.internals.RocksDBTimestampedStore - Opening store nta-equity-store in regular mode
+[Test worker] INFO org.apache.kafka.streams.processor.internals.GlobalStateManagerImpl - topology-test-driver Restoring state for global store nta-equity-store
+[Test worker] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition nta-equity-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.ProcessorStateManager - topology-test-driver State store backlog-store did not find checkpoint offset, hence would default to the starting offset at changelog test-backlog-store-changelog-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Initialized
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Restored and ready to run
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Suspended from RUNNING
+[Test worker] INFO org.apache.kafka.streams.processor.internals.RecordCollectorImpl - topology-test-driver Closing record collector clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Closed clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StateDirectory - stream-thread [Test worker] Deleting task directory 0_0 for 0_0 as user calling cleanup.
+[Test worker] WARN org.apache.kafka.streams.processor.internals.StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [C:\Users\raoro\AppData\Local\Temp\junit-845816618945344365]
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-845816618945344365
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-845816618945344365\test
+[Test worker] INFO org.apache.kafka.streams.state.internals.RocksDBTimestampedStore - Opening store nta-equity-store in regular mode
+[Test worker] INFO org.apache.kafka.streams.processor.internals.GlobalStateManagerImpl - topology-test-driver Restoring state for global store nta-equity-store
+[Test worker] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition nta-equity-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.ProcessorStateManager - topology-test-driver State store backlog-store did not find checkpoint offset, hence would default to the starting offset at changelog test-backlog-store-changelog-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Initialized
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Restored and ready to run
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Suspended from RUNNING
+[Test worker] INFO org.apache.kafka.streams.processor.internals.RecordCollectorImpl - topology-test-driver Closing record collector clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Closed clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StateDirectory - stream-thread [Test worker] Deleting task directory 0_0 for 0_0 as user calling cleanup.
+[Test worker] WARN org.apache.kafka.streams.processor.internals.StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [C:\Users\raoro\AppData\Local\Temp\junit-1237326275869800168]
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-1237326275869800168
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-1237326275869800168\test
+[Test worker] INFO org.apache.kafka.streams.state.internals.RocksDBTimestampedStore - Opening store nta-equity-store in regular mode
+[Test worker] INFO org.apache.kafka.streams.processor.internals.GlobalStateManagerImpl - topology-test-driver Restoring state for global store nta-equity-store
+[Test worker] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition nta-equity-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.ProcessorStateManager - topology-test-driver State store backlog-store did not find checkpoint offset, hence would default to the starting offset at changelog test-backlog-store-changelog-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Initialized
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Restored and ready to run
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Suspended from RUNNING
+[Test worker] INFO org.apache.kafka.streams.processor.internals.RecordCollectorImpl - topology-test-driver Closing record collector clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Closed clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StateDirectory - stream-thread [Test worker] Deleting task directory 0_0 for 0_0 as user calling cleanup.
+[Test worker] WARN org.apache.kafka.streams.processor.internals.StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [C:\Users\raoro\AppData\Local\Temp\junit-3974038435738533616]
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-3974038435738533616
+[Test worker] ERROR org.apache.kafka.streams.processor.internals.StateDirectory - Failed to change permissions for the directory C:\Users\raoro\AppData\Local\Temp\junit-3974038435738533616\test
+[Test worker] INFO org.apache.kafka.streams.state.internals.RocksDBTimestampedStore - Opening store nta-equity-store in regular mode
+[Test worker] INFO org.apache.kafka.streams.processor.internals.GlobalStateManagerImpl - topology-test-driver Restoring state for global store nta-equity-store
+[Test worker] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition nta-equity-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.ProcessorStateManager - topology-test-driver State store backlog-store did not find checkpoint offset, hence would default to the starting offset at changelog test-backlog-store-changelog-0
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Initialized
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Restored and ready to run
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Suspended from RUNNING
+[Test worker] INFO org.apache.kafka.streams.processor.internals.RecordCollectorImpl - topology-test-driver Closing record collector clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StreamTask - stream-thread [Test worker] task [0_0] Closed clean
+[Test worker] INFO org.apache.kafka.streams.processor.internals.StateDirectory - stream-thread [Test worker] Deleting task directory 0_0 for 0_0 as user calling cleanup.
+]]></system-err>
+</testsuite>
