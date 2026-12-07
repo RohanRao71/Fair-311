@@ -54,7 +54,7 @@ API keys (free): a **US Census API key** ([sign up](https://api.census.gov/data/
 git clone https://github.com/RohanRao71/Fair-311.git
 cd Fair-311
 
-# 2. secrets: copy the template and fill in CENSUS_API_KEY and SOCRATA_APP_TOKEN
+# 2. secrets (optional): copy the template and fill in CENSUS_API_KEY and SOCRATA_APP_TOKEN
 Copy-Item .env.example .env          # Linux/macOS: cp .env.example .env
 notepad .env                         # Linux/macOS: $EDITOR .env
 
@@ -85,7 +85,8 @@ On Linux/macOS every step also has a `make` target (`make setup`, `make kafka-up
 
 ## How to run (in order)
 
-Run from the repository root. Steps 1–3 need the API keys and take a while; their outputs are in
+Run from the repository root. Steps 1–3 download public data and take a while (the API keys are
+optional: without them NYC Open Data throttles harder and ACS comes from keyless summary files); their outputs are in
 `data/` (gitignored). **The committed `results/` and `results/demo/` mean you can skip straight to
 step 9 or 10 to present.**
 
@@ -94,13 +95,15 @@ step 9 or 10 to present.**
 | 1 | `uv run python -m ingest.download_311` | Downloads 311 HEAT/HOT WATER complaints (HPD) for the 2023-24 and 2024-25 heating seasons from NYC Open Data | `Total rows: …` per season, missing-value shares, `wrote …heat_311.parquet` | Raw complaint table is in `data/processed/` |
 | 2 | `uv run python -m ingest.build_nta_equity` | Downloads NTA boundaries + ACS income/tenure, builds income quartiles, joins complaints to NTAs | `NTA quartile summary:` table and `complaints with NTA: 99.x%` | Equity table, NTA map and `figures/nta_income_quartiles.png` exist |
 | 3 | `uv run python -m estimate.underreporting` then `uv run python -m estimate.validate` | Estimates per-NTA reporting rates; validates the estimators on semi-synthetic data | Per-quartile estimates per season; a bias/error table per scenario | `results/estimator_validation.csv`, `figures/estimator_validation.png` |
+| 3b | `uv run python -m estimate.building_size` | Real-data check: re-fits reporting rates within building-size bands (PLUTO units) | a per-quartile table of raw, per-band and size-standardised reporting probabilities | `results/building_size_check.csv` |
 | 4 | `uv run python -m ingest.export_for_stream --dataset real` | Writes the replay files for Java (complaints JSONL, equity JSONL, reporting rates) | file paths and `280,396 reports` | Inputs for the stream are ready |
 | 5 | `docker compose up -d kafka` then `uv run python -m common.kafka_admin create` | Starts the single-node Kafka broker and creates the 5 topics | `Container fair311-kafka Started`, `created complaint-events` … | Broker on `localhost:9092` |
 | 6 | `stream-java\build\install\fair311-stream\bin\fair311-stream.bat seed data\processed\nta_equity.jsonl` | Publishes the NTA equity table to the compacted `nta-equity` topic | `seeded 262 NTAs to nta-equity` | Kafka Streams can join complaints to quartiles |
 | 7 | Terminal A: `stream-java\build\install\fair311-stream\bin\fair311-stream.bat backlog --run-id demo` | Starts the Kafka Streams app (per-NTA backlog, 4-hour snapshots) | `BacklogApp running, run_id=demo, cycle=PT4H` | Waiting for complaints |
 | 7 | Terminal B: `uv run python -m optimize.service --run-id demo --p-report data\processed\p_report_real.json` | Starts the Python LP dispatch service (fair LP, corrected demand, ε = 0.1 by default) | `dispatch service up: DispatchParams(...)` | Answers every dispatch request with an assignment |
 | 7 | Terminal C: `stream-java\build\install\fair311-stream\bin\fair311-stream.bat replay data\processed\complaints_replay_real.jsonl --run-id demo --speedup 3600` | Replays the season in event-time order (1 simulated hour per second) | periodic `replayed n / total` lines, then `replay done: … complaints in …s` | The closed loop is running through Kafka |
-| 8 | `uv run python -m evaluate.run_experiments` | Replicated study: every policy on 8 real 4-week windows and 10 semi-synthetic seeds, plus sensitivity; bootstrap CIs, Wilcoxon tests, figures | progress lines `[k/450 …]`, then the main tables; ~1 hour on 3 workers (`--quick`: ~6 min) | `results/*.csv`, `results/summary.json`, `results/tables.md`, `figures/*.png` |
+| 8 | `uv run python -m evaluate.run_experiments` | Replicated study: every policy (A–E) on 8 real 4-week windows and 10 semi-synthetic seeds, plus sensitivity and robustness variants; bootstrap CIs, Wilcoxon tests, figures | progress lines `[k/N …]`, then the main tables; a few hours on 3 workers (`--quick`: ~10 min) | `results/*.csv`, `results/summary.json`, `results/tables.md`, `figures/*.png` |
+| 8b | `uv run python -m evaluate.feedback` | Feedback-loop study: consecutive semi-synthetic seasons in which reporting responds to service | per-chain progress lines, then a last-season table | `results/feedback_*.csv`, `figures/feedback_loop.png` |
 | 9 | `uv run python -m dashboard.traces` | Precomputes the offline demo: the demo week under every policy | `real D. Fair LP, corrected demand ε=0.1  43 frames` … | `results/demo/` (already committed) |
 | 10 | `uv run python -m dashboard.app` | Starts the dashboard backend and serves the built frontend on http://localhost:8000; uses Kafka live if a broker answers, else offline playback | `Uvicorn running on http://127.0.0.1:8000` | Open the URL in a browser |
 | 10b | `uv run python -m dashboard.app --offline` | **Offline demo mode**: never touches Kafka or Docker, plays `results/demo` | same as above; badge shows *OFFLINE playback* | The safe fallback for the presentation |
@@ -145,7 +148,7 @@ stop it and run `uv run python -m dashboard.app --offline`: every screen works t
 | `failed to connect to the docker API … dockerDesktopLinuxEngine` / `Cannot connect to the Docker daemon` | Docker Desktop is not running | Start Docker Desktop, wait for "Engine running", then `docker compose up -d kafka`. Or present with `uv run python -m dashboard.app --offline` |
 | `Bind for 0.0.0.0:9092 failed: port is already allocated` | Another Kafka (or an old container) holds port 9092 | `docker ps` → `docker stop <id>`; on Windows find the process with `netstat -ano \| findstr :9092` and `Stop-Process -Id <pid>`. Or change the port mapping in `docker-compose.yml` **and** `stream.bootstrap_servers` in `config.yaml` |
 | Dashboard badge says *offline mode* although Docker runs | Broker not ready, or the Java launcher is not built | `uv run python -m common.kafka_admin wait`; build with `cd stream-java; .\gradlew.bat installDist` |
-| `RuntimeError: CENSUS_API_KEY is not set; add it to .env` (or `SOCRATA_APP_TOKEN`) | `.env` missing or empty | `Copy-Item .env.example .env` and paste the keys (no quotes). Only steps 1–2 need them |
+| `HTTP 503` during step 1 | NYC Open Data throttles clients without an app token | Wait: the download retries with back-off, caches every finished week in `data/raw/heat_311_chunks/` and resumes from there when re-run. A `SOCRATA_APP_TOKEN` in `.env` makes it much faster |
 | `UnsupportedClassVersionError` / `class file version 65.0` when starting a Java command | The launcher is running on Java 17 | Set `$env:JAVA_HOME = (stream-java\gradlew.bat -p stream-java -q printJavaHome)` in that window |
 | `Address already in use` on port 8000 | Another dashboard instance | `uv run python -m dashboard.app --port 8001` |
 | Blank page at http://localhost:8000 | Frontend not built | `cd frontend; npm install; npm run build` |

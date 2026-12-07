@@ -14,6 +14,7 @@ import functools
 import json
 import logging
 import os
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -117,6 +118,7 @@ def run_policy(run: RunData, params: DispatchParams, run_id: str, timeout_s: int
         stop.set()
         svc_thread.join(timeout=10)
         stop_process(streams)
+        shutil.rmtree(state_dir, ignore_errors=True)
 
     sim_log = SimLog(assignments=sorted(assignments, key=lambda a: a["cycle_id"]))
     for e in entries:

@@ -67,8 +67,11 @@ def test_corrected_demand_shifts_service_to_underreporting_nta() -> None:
 
 def test_proactive_inspections_used_when_reported_backlog_is_exhausted() -> None:
     req = request(nta("A", 1, [24.0] * 2), nta("B", 4, [72.0] * 2))
-    sol = solve(req, params("efficiency_lp", cap=10, demand="corrected"))  # efficiency forces raw demand
+    sol = solve(req, params("efficiency_lp", cap=10, demand="corrected"))  # no p_report: nothing hidden
     assert sol.proactive == {}
+    # ablation policy E: efficiency LP on corrected demand also searches for hidden incidents
+    sol = solve(req, params("efficiency_lp", cap=10, demand="corrected"), p_report={"A": 0.25, "B": 1.0})
+    assert sol.reactive == {"A": 2, "B": 2} and sol.proactive.get("A", 0) == 6
     p = DispatchParams(policy="fair_lp", demand_source="corrected", epsilon=0.5, capacity=10,
                        proactive_hit_rate=0.5)
     sol = solve(req, p, p_report={"A": 0.25, "B": 1.0})  # hidden_A = 6

@@ -18,26 +18,42 @@ log = logging.getLogger(__name__)
 
 
 def season_where(complaint_type: str, agency: str, start: str, end: str) -> str:
-    """SoQL filter for one heating season, ``created_date`` in ``[start, end)``."""
+    """SoQL filter for ``created_date`` in ``[start, end)``."""
     return (
         f"complaint_type = '{complaint_type}' AND agency = '{agency}' "
         f"AND created_date >= '{start}T00:00:00' AND created_date < '{end}T00:00:00'"
     )
 
 
+def date_chunks(start: str, end: str, days: int) -> list[tuple[str, str]]:
+    """``[start, end)`` cut into consecutive ``days``-long pieces (the last one may be shorter)."""
+    edges = list(pd.date_range(start, end, freq=f"{days}D", inclusive="left").strftime("%Y-%m-%d")) + [end]
+    return list(zip(edges[:-1], edges[1:], strict=True))
+
+
 def download_season(client: SocrataClient, name: str, start: str, end: str) -> pd.DataFrame:
     cfg = load_config()
     c = cfg["complaints"]
-    where = season_where(c["complaint_type"], c["agency"], start, end)
     pages: list[pd.DataFrame] = []
-    for page in client.iter_rows(
-        cfg["socrata"]["datasets"]["complaints_311"],
-        select=c["columns"],
-        where=where,
-        order="unique_key",  # stable order for offset paging
-    ):
-        pages.append(pd.DataFrame.from_records(page))
-        log.info("season %s: %d rows so far", name, sum(len(p) for p in pages))
+    cache = data_path("raw", "heat_311_chunks")
+    cache.mkdir(parents=True, exist_ok=True)
+    # one query per chunk: a whole season sorted by unique_key is too slow for the server (HTTP 503).
+    # Finished chunks are cached, so an interrupted download resumes where it stopped.
+    for lo, hi in date_chunks(start, end, cfg["socrata"]["chunk_days"]):
+        path = cache / f"{lo}_{hi}.parquet"
+        if path.exists():
+            pages.append(pd.read_parquet(path))
+            continue
+        chunk = [pd.DataFrame.from_records(page) for page in client.iter_rows(
+            cfg["socrata"]["datasets"]["complaints_311"],
+            select=c["columns"],
+            where=season_where(c["complaint_type"], c["agency"], lo, hi),
+            order="unique_key",  # stable order for offset paging
+        )]
+        df = pd.concat(chunk, ignore_index=True) if chunk else pd.DataFrame(columns=c["columns"])
+        df.astype("string").to_parquet(path, index=False)
+        pages.append(df)
+        log.info("season %s: %d rows up to %s", name, sum(len(p) for p in pages), hi)
     df = pd.concat(pages, ignore_index=True) if pages else pd.DataFrame(columns=c["columns"])
     df["season"] = name
     return df

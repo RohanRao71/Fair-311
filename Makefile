@@ -12,7 +12,7 @@ BACKEND ?= inprocess
 
 .PHONY: setup java-dist frontend-install ingest equity estimate validate export test test-py test-java \
         test-kafka test-report lint kafka-up kafka-down topics reset seed replay streams dispatch \
-        experiments experiments-quick traces frontend dashboard dashboard-offline frontend-dev clean
+        experiments experiments-quick feedback building-size traces frontend dashboard dashboard-offline frontend-dev clean
 
 setup: java-dist frontend-install
 	uv sync
@@ -92,6 +92,12 @@ experiments:  # replicated study + sensitivity -> results/, figures/ (~1 h on 3 
 
 experiments-quick:  # 2 windows / 2 seeds smoke test (~6 min)
 	$(PY) evaluate.run_experiments --quick --only main
+
+feedback:  # feedback-loop study (consecutive seasons; reporting responds to service)
+	$(PY) evaluate.feedback
+
+building-size:  # real-data check of the estimator against building size (PLUTO)
+	$(PY) estimate.building_size
 
 # ---- dashboard --------------------------------------------------------------
 traces:  # precompute offline demo traces -> results/demo/

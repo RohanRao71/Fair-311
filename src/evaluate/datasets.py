@@ -16,7 +16,7 @@ import pandas as pd
 
 from common.config import data_path, load_config
 from common.incidents import building_key
-from estimate.synthetic import generate, onset_pool_from_reports
+from estimate.synthetic import SyntheticData, generate, onset_pool_from_reports
 from estimate.underreporting import estimate, incident_counts
 
 
@@ -128,7 +128,14 @@ def synthetic(cfg: dict[str, Any] | None = None, replicate: int = 0) -> RunData:
     base = scfg["seed"] * 1_000_003
     train = generate(real_counts, pool, bounds, scenario, base + 2 * replicate, cfg)
     test = generate(real_counts, pool, bounds, scenario, base + 2 * replicate + 1, cfg)
-    est = estimate(incident_counts(train.reports, real_counts.meta, cfg, already_grouped=True),
+    return synthetic_run(test, train, real_counts.meta, equity, bounds, cfg)
+
+
+def synthetic_run(test: SyntheticData, train: SyntheticData, meta: pd.DataFrame, equity: pd.DataFrame,
+                  bounds: tuple[pd.Timestamp, pd.Timestamp], cfg: dict[str, Any],
+                  name: str = "synthetic") -> RunData:
+    """RunData for evaluation season ``test``, with reporting rates estimated on season ``train``."""
+    est = estimate(incident_counts(train.reports, meta, cfg, already_grouped=True),
                    cfg["estimate"]["method_for_dispatch"]["synthetic"], cfg)
     truth = test.incidents.copy()
     truth["onset_ms"] = to_ms(truth["onset"])
@@ -136,5 +143,5 @@ def synthetic(cfg: dict[str, Any] | None = None, replicate: int = 0) -> RunData:
     start_ms, end_ms = (int(to_ms(pd.Series([b])).iloc[0]) for b in bounds)
     truth = truth[(truth["onset_ms"] >= start_ms) & (truth["onset_ms"] < end_ms)].reset_index(drop=True)
     reports = test.reports.assign(income_quartile=test.reports["income_quartile"].astype(np.int64))
-    return RunData("synthetic", _finish(reports), equity,
+    return RunData(name, _finish(reports), equity,
                    dict(zip(est["nta_code"], est["p_report"], strict=True)), start_ms, end_ms, truth)

@@ -10,12 +10,14 @@ paths:
 socrata:
   domain: data.cityofnewyork.us
   page_size: 50000
+  chunk_days: 7       # complaints are downloaded one week at a time
   timeout_s: 120
-  max_retries: 5
+  max_retries: 10      # anonymous clients get frequent HTTP 503s; back off up to 60 s
   datasets:
     complaints_311: erm2-nwe9
     nta_boundaries: 9nt8-h7nd
     tract_nta_equivalency: hm78-6dwm
+    pluto: 64uk-42ks              # MapPLUTO tax lots (residential units per BBL)
 
 complaints:
   complaint_type: HEAT/HOT WATER
@@ -45,6 +47,8 @@ census:
     median_income: B19013_001E
     households: B25003_001E
     renter_households: B25003_003E
+  # keyless fallback when CENSUS_API_KEY is unset (same estimates as the API)
+  summary_file_url: "https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/5YRData/acsdt5y{year}-{table}.dat"
 
 equity:
   n_quartiles: 4
@@ -76,6 +80,11 @@ estimate:
   method_for_dispatch:
     real: zt_poisson
     synthetic: zt_negbin
+  # real-data diagnostic (estimate.building_size): ZT-Poisson per income quartile within these
+  # residential-unit bands (lower edges; the last band is open-ended)
+  building_size:
+    bands: [1, 6, 20, 50, 100]
+    batch: 300                     # BBLs per PLUTO request
 
 dispatch:
   inspectors: 35            # K (calibrated: FCFS median wait 37.8h on 2024-25 = observed HPD median 37h)
@@ -122,5 +131,27 @@ experiments:
     inspectors: [25, 30, 35, 40, 45]  # at the default cycle length
     cycle_hours: [2, 4, 8]            # at the default inspector count; capacity scales with hours
     synthetic_seeds: 5
+  # semi-synthetic variants: does the result survive other assumptions? (B, C, D, E at one epsilon)
+  robustness:
+    epsilon: 0.1
+    synthetic_seeds: 5
+    gradients:                        # P(problem is reported at all), Q1..Q4 (main study: 0.35..0.80)
+      none: [0.65, 0.65, 0.65, 0.65]
+      mild: [0.5, 0.6, 0.7, 0.8]
+      strong: [0.2, 0.4, 0.6, 0.8]
+      reversed: [0.8, 0.65, 0.5, 0.35]  # low-income areas report more, as the real NYC data suggest
+    hit_rates: [0.1, 0.25, 0.75]      # proactive hit rate (main study: dispatch.proactive_hit_rate)
+    scenarios: [hurdle]               # reporting process the estimator does not assume
+  # consecutive semi-synthetic seasons where each NTA's reporting probability responds to the service
+  # it got: logit p' = logit p - beta * (failure share - tolerance), failures = reports past SLA or never
+  # served (see src/evaluate/feedback.py)
+  feedback:
+    epsilon: 0.1
+    seeds: 6
+    seasons: 5
+    beta: 2.0
+    tolerance: 0.1
+    p_min: 0.05
+    p_max: 0.95
   # one replayed week shown in the time-series figure and played back by the dashboard
   demo: {start: "2025-01-13", days: 7, warmup_days: 7}

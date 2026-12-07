@@ -10,7 +10,10 @@ under-report, so dispatch driven by raw complaint counts under-serves them.
 - 2020 NTA boundaries — Socrata `9nt8-h7nd`.
 - 2020 census tract → NTA equivalency — Socrata `hm78-6dwm`.
 - US Census ACS 2020–2024 5-year: median household income (B19013) and tenure (B25003) by tract.
+- MapPLUTO — Socrata `64uk-42ks` (residential units per BBL, for the building-size check).
 - Secrets live in `.env` (never commit): `CENSUS_API_KEY`, `SOCRATA_APP_TOKEN`. See `.env.example`.
+  Both are optional: ACS falls back to keyless summary files, and the 311 download is chunked by
+  week, cached in `data/raw/heat_311_chunks/` and resumable under throttling.
 
 ## Architecture
 - **Python**: ingest, under-reporting estimation, LP optimizer, evaluation.
@@ -40,7 +43,11 @@ under-report, so dispatch driven by raw complaint counts under-serves them.
 - `evaluate.run_experiments` (in-process by default): 8 fixed 4-week real windows (7-day warm-up and
   drain, metrics only on reports inside the window) + 10 semi-synthetic seeds; policies A FCFS,
   B efficiency LP (**the baseline**), C fair LP observed, D fair LP corrected, ε ∈ {0,0.1,0.25,0.5},
-  plus max-min. Bootstrap CIs, paired Wilcoxon vs B with Holm. Sensitivity: inspectors and cycle hours.
+  E efficiency LP corrected (ablation: proactive search without fairness), plus max-min. Bootstrap
+  CIs, paired Wilcoxon vs B with Holm. Sensitivity: inspectors and cycle hours. Robustness
+  (`--only robustness`): reporting gradients incl. reversed, proactive hit rates, hurdle reporting.
+- `evaluate.feedback`: consecutive semi-synthetic seasons in which each NTA's reporting probability
+  responds to its SLA failures (feedback loop).
 - Outputs: `results/*.csv|json|tables.md`, `figures/*.png` (300 dpi); interpretation in
   `results/RESULTS.md`. `--quick` for a smoke run, `--plot-only` to redraw figures.
 - Never claim to beat HPD's real operations: compare only with the efficiency-only baseline.

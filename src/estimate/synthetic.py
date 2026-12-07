@@ -16,6 +16,7 @@ relative problem rates, and the season's timing (cold snaps). Ground truth is sy
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -56,6 +57,13 @@ def _sample_reports(rng: np.random.Generator, scenario: Scenario, p: np.ndarray,
     raise ValueError(f"unknown scenario {scenario!r}")
 
 
+def reporting_probabilities(meta: pd.DataFrame, scfg: dict[str, Any]) -> np.ndarray:
+    """Step 3: per-NTA reporting probability (rows of ``meta``), from the fixed config seed only."""
+    p_q = np.asarray(scfg["report_prob_by_quartile"], dtype=float)[meta["income_quartile"].to_numpy(dtype=int) - 1]
+    p_rng = np.random.default_rng(scfg["seed"])
+    return 1 / (1 + np.exp(-(_logit(p_q) + p_rng.normal(0, scfg["nta_logit_noise_sd"], len(meta)))))
+
+
 def generate(
     real_counts: IncidentCounts,
     onset_pool: dict[int, np.ndarray],
@@ -63,11 +71,14 @@ def generate(
     scenario: Scenario,
     seed: int,
     cfg: dict[str, Any] | None = None,
+    p_report: Mapping[str, float] | None = None,
 ) -> SyntheticData:
     """Generate one semi-synthetic season.
 
     ``onset_pool[q]`` holds real report timestamps (int64 ns) of quartile ``q`` used to
-    resample incident onsets; ``season`` is ``[start, end)``.
+    resample incident onsets; ``season`` is ``[start, end)``. ``p_report`` (NTA -> probability)
+    replaces the reporting probabilities of step 3 without changing the true incidents; the
+    feedback-loop study uses it to let reporting respond to past service.
     """
     cfg = cfg or load_config()
     scfg, gap_days = cfg["synthetic"], cfg["estimate"]["incident_gap_days"]
@@ -81,8 +92,9 @@ def generate(
     n_inc = rng.poisson(true_rate * meta["renter_households"].to_numpy())
     # NTA reporting probabilities depend only on the fixed config seed, so different
     # replicates (e.g. an estimation season and an evaluation season) share the same truth.
-    p_rng = np.random.default_rng(scfg["seed"])
-    p_nta = 1 / (1 + np.exp(-(_logit(p_q) + p_rng.normal(0, scfg["nta_logit_noise_sd"], len(meta)))))
+    p_nta = reporting_probabilities(meta, scfg)
+    if p_report is not None:
+        p_nta = meta["nta_code"].map(p_report).fillna(pd.Series(p_nta)).to_numpy(dtype=float)
 
     nta_idx = np.repeat(np.arange(len(meta)), n_inc)
     inc_q = q[nta_idx]

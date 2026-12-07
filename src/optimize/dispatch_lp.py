@@ -58,7 +58,7 @@ class DispatchParams:
         base.update(overrides)
         if base["policy"] not in ("fair_lp",):
             base["epsilon"] = None
-        if base["policy"] in ("fcfs", "efficiency_lp"):
+        if base["policy"] == "fcfs":  # FCFS has no LP, so no proactive inspections
             base["demand_source"] = "raw"
         return DispatchParams(**base)
 

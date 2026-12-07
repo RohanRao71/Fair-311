@@ -76,7 +76,8 @@ def explain(request: Message, assignment: Message, baseline: Message | None, lab
     gap = coverage_gap(quartile_service(request, assignment, sla_hours))
     gap_txt = "n/a" if gap is None else f"{gap:.2f}"
     head = f"{total} inspections" + (f" ({proactive} proactive)" if proactive else "")
-    if baseline is None or assignment.get("policy") == "efficiency_lp":
+    is_baseline = assignment.get("policy") == "efficiency_lp" and assignment.get("demand_source") == "raw"
+    if baseline is None or is_baseline:
         return f"{label}: {head} to the most urgent backlog; coverage gap {gap_txt}.", []
 
     moves: list[Move] = []

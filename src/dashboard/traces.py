@@ -64,7 +64,7 @@ def trace(run: RunData, spec: PolicySpec, cfg: dict[str, Any]) -> list[dict[str,
     def policy(req: dict[str, Any]) -> dict[str, Any]:
         a = dispatch(req, params, p_report)
         if req["cycle_ts_ms"] >= start:  # warm-up cycles shape the backlog but are not shown
-            b = None if spec.policy == "efficiency_lp" else dispatch(req, base)
+            b = None if spec.family == "efficiency_lp" else dispatch(req, base)
             frames.append(builder.add(req, a, b))
         return a
 

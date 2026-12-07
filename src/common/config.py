@@ -30,10 +30,10 @@ def data_path(kind: str, name: str = "") -> Path:
     return base / name if name else base
 
 
-def secret(name: str) -> str:
-    """Read a secret from the environment (populated from ``.env``)."""
+def secret(name: str, required: bool = True) -> str:
+    """Read a secret from the environment (populated from ``.env``); "" if absent and optional."""
     load_config()
     value = os.environ.get(name, "").strip()
-    if not value:
+    if not value and required:
         raise RuntimeError(f"{name} is not set; add it to .env (see .env.example)")
     return value

@@ -1,12 +1,13 @@
 import type { Options, SessionStatus } from "../api";
 
-export type Family = "fcfs-raw" | "efficiency_lp-raw" | "fair_lp-raw" | "fair_lp-corrected";
+export type Family = "fcfs-raw" | "efficiency_lp-raw" | "fair_lp-raw" | "fair_lp-corrected" | "efficiency_lp-corrected";
 
 export const FAMILIES: { value: Family; label: string }[] = [
   { value: "fcfs-raw", label: "A. FCFS (no optimisation)" },
   { value: "efficiency_lp-raw", label: "B. Efficiency-only (current practice)" },
   { value: "fair_lp-raw", label: "C. Fair, observed demand" },
   { value: "fair_lp-corrected", label: "D. Fair + under-reporting correction" },
+  { value: "efficiency_lp-corrected", label: "E. Correction without fairness (ablation)" },
 ];
 
 export function policyKey(family: Family, eps: number): string {

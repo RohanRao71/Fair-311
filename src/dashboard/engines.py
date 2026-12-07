@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import shutil
 import threading
 import time
 import uuid
@@ -128,6 +129,7 @@ class KafkaEngine(Engine):
     def __init__(self, state: SessionState) -> None:
         super().__init__(state)
         self.procs: list[Any] = []
+        self.state_dirs: list[str] = []
 
     def run(self) -> None:  # noqa: C901 - linear orchestration, kept in one place on purpose
         import subprocess
@@ -169,6 +171,7 @@ class KafkaEngine(Engine):
         subprocess.run([*launcher(), "seed", str(paths["equity"])], check=True, env=env, capture_output=True)
         for run_id in sides:
             state_dir = tempfile.mkdtemp(prefix="fair311-dash-")
+            self.state_dirs.append(state_dir)
             self.procs.append(subprocess.Popen(
                 [*launcher(), "backlog", "--run-id", run_id, "--reset", "--cycle-hours", str(setting.cycle_hours),
                  "--state-dir", state_dir], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
@@ -182,6 +185,7 @@ class KafkaEngine(Engine):
             [*launcher(), "replay", str(paths["complaints"]), "--run-id", next(iter(sides)), "--run-ids",
              ",".join(sides), "--lockstep", "--speedup", "0", "--cycle-hours", str(setting.cycle_hours),
              "--lockstep-timeout-s", "86400"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        streams_apps = list(self.procs)
         self.procs.append(replayer)
 
         pending: dict[int, dict[str, dict[str, Any]]] = {}  # cycle -> run_id -> request
@@ -190,6 +194,9 @@ class KafkaEngine(Engine):
             while not self._stop.is_set():
                 msg = consumer.poll(0.2)
                 if msg is None or msg.error() or msg.value() is None:
+                    if any(p.poll() is not None for p in streams_apps):
+                        # its side would never send another request and the replay would hang
+                        raise RuntimeError("a Kafka Streams BacklogApp exited before the replay finished")
                     if replayer.poll() is not None and not pending:
                         break  # replay finished and every request answered
                     continue
@@ -212,13 +219,15 @@ class KafkaEngine(Engine):
                     producer.produce(topics["assignments"], key=run_id.encode(), value=json.dumps(a).encode(),
                                      timestamp=int(r["cycle_ts_ms"]))
                     if visible:
-                        b = None if side["spec"].policy == "efficiency_lp" else dispatch(r, base)
+                        b = None if side["spec"].family == "efficiency_lp" else dispatch(r, base)
                         self.state.frames[side["key"]].append(side["builder"].add(r, a, b))
                 producer.flush()
         finally:
             consumer.close()
             for p in self.procs:
                 stop_process(p)
+            for d in self.state_dirs:
+                shutil.rmtree(d, ignore_errors=True)
 
     def stop(self) -> None:
         super().stop()

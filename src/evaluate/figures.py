@@ -24,6 +24,7 @@ FAMILY_STYLE: dict[str, tuple[str, str]] = {  # family -> (legend label, colour)
     "efficiency_lp": ("B. Efficiency-only LP", CATEGORICAL[1]),
     "fair_lp_raw": ("C. Fair LP, observed demand", CATEGORICAL[2]),
     "fair_lp_corrected": ("D. Fair LP, corrected demand", CATEGORICAL[3]),
+    "efficiency_lp_corrected": ("E. Efficiency LP, corrected demand", CATEGORICAL[6]),
     "maxmin_lp_raw": ("Max-min LP, observed", CATEGORICAL[4]),
     "maxmin_lp_corrected": ("Max-min LP, corrected", CATEGORICAL[5]),
 }
@@ -200,16 +201,19 @@ def ablation(summary: pd.DataFrame) -> None:
             label, color = FAMILY_STYLE[fam]
             ax.plot(f["epsilon"], f["mean"] * 100, "-o", color=color, mec="white", mew=1, label=label)
             ax.fill_between(f["epsilon"], f["ci_lo"] * 100, f["ci_hi"] * 100, color=color, alpha=0.15, lw=0)
-        b = s[s["family"] == "efficiency_lp"]
-        if not b.empty:
-            label, color = FAMILY_STYLE["efficiency_lp"]
-            ax.axhline(b["mean"].iloc[0] * 100, color=color, ls="--", lw=1.5, label=label)
+        for fam, ls in (("efficiency_lp", "--"), ("efficiency_lp_corrected", "-.")):
+            b = s[s["family"] == fam]
+            if b.empty:
+                continue
+            label, color = FAMILY_STYLE[fam]
+            ax.axhline(b["mean"].iloc[0] * 100, color=color, ls=ls, lw=1.5, label=label)
             ax.axhspan(b["ci_lo"].iloc[0] * 100, b["ci_hi"].iloc[0] * 100, color=color, alpha=0.08, lw=0)
         ax.set_xlabel("Fairness slack ε (0 = strict)")
         ax.set_ylabel(ylabel)
         ax.set_title("Real" if ds == "real" else "Semi-synthetic")
     axes[0].legend(fontsize=8, loc="best")
-    fig.suptitle("Ablation: under-reporting correction on (D) vs off (C); bands = 95% CI", x=0.01, ha="left",
+    fig.suptitle("Ablation: correction on (D) vs off (C), and correction without fairness (E); bands = 95% CI",
+                 x=0.01, ha="left",
                  fontweight="bold")
     fig.tight_layout()
     _save(fig, "value_of_correction.png")
@@ -220,7 +224,8 @@ def sensitivity(summary: pd.DataFrame, cfg: dict[str, Any]) -> None:
     set_style()
     base_k, base_h = int(cfg["dispatch"]["inspectors"]), int(cfg["stream"]["cycle_hours"])
     e = cfg["experiments"]["sensitivity"]["epsilon"]
-    s = summary[summary["family"].isin(["efficiency_lp", "fair_lp_raw", "fair_lp_corrected"])]
+    fams = ["efficiency_lp", "fair_lp_raw", "fair_lp_corrected", "efficiency_lp_corrected"]
+    s = summary[summary["family"].isin(fams) & summary["study"].isin(["main", "sensitivity"])]
     s = s[s["epsilon"].isna() | (s["epsilon"] == e)]
     rows = [("real", "sla_fail_share_worst_q", "Worst-quartile SLA failures (%)"),
             ("synthetic", "true_unresolved_share_worst_q", "Worst-quartile unresolved (%)")]
@@ -231,7 +236,7 @@ def sensitivity(summary: pd.DataFrame, cfg: dict[str, Any]) -> None:
         for c, (xcol, xlabel, fixcol, fixval) in enumerate(cols):
             ax = axes[r][c]
             d = s[(s["dataset"] == ds) & (s["metric"] == metric) & (s[fixcol] == fixval)]
-            for fam in ("efficiency_lp", "fair_lp_raw", "fair_lp_corrected"):
+            for fam in ("efficiency_lp", "fair_lp_raw", "fair_lp_corrected", "efficiency_lp_corrected"):
                 f = d[d["family"] == fam].sort_values(xcol)
                 if f.empty:
                     continue
@@ -248,6 +253,78 @@ def sensitivity(summary: pd.DataFrame, cfg: dict[str, Any]) -> None:
     _save(fig, "sensitivity.png")
 
 
+# --------------------------------------------------------------------------- 7. robustness
+def robustness(tests: pd.DataFrame, cfg: dict[str, Any]) -> None:
+    """Paired difference vs B in worst-quartile true problems unresolved, per robustness variant."""
+    t = tests[(tests["study"] == "robustness") & (tests["metric"] == "true_unresolved_share_worst_q")]
+    if t.empty:
+        return
+    set_style()
+    rob = cfg["experiments"]["robustness"]
+    base_p = cfg["synthetic"]["report_prob_by_quartile"]
+    grad = {f"gradient:{k}": v for k, v in rob["gradients"].items()} | {"default": base_p}
+    grad_order = sorted(grad, key=lambda v: grad[v][0] - grad[v][-1], reverse=True)  # reversed ... strong
+    grad_names = [f"{v.split(':')[-1] if v != 'default' else 'main'}\nQ1 {grad[v][0]:.2f} → Q4 {grad[v][-1]:.2f}"
+                  for v in grad_order]
+    grad_order += [f"scenario:{sc}" for sc in rob["scenarios"]]
+    grad_names += [f"{sc}\n(misspecified)" for sc in rob["scenarios"]]
+    hits = sorted([*rob["hit_rates"], cfg["dispatch"]["proactive_hit_rate"]])
+    hit_order = ["default" if h == cfg["dispatch"]["proactive_hit_rate"] else f"hit:{h:g}" for h in hits]
+    panels = [(grad_order, grad_names, "Reporting gradient and process"),
+              (hit_order, [f"{h:g}" for h in hits], "Proactive hit rate η")]
+    fams = [("fair_lp_raw", f"fair_lp-raw-e{rob['epsilon']:g}"), ("fair_lp_corrected",
+             f"fair_lp-corrected-e{rob['epsilon']:g}"), ("efficiency_lp_corrected", "efficiency_lp-corrected")]
+    fig, axes = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [1.6, 1]})
+    for ax, (order, names, title) in zip(axes, panels, strict=True):
+        xs = np.arange(len(order))
+        for j, (fam, key) in enumerate(fams):
+            d = t[t["policy_key"] == key].set_index("variant").reindex(order)
+            label, color = FAMILY_STYLE[fam]
+            off = (j - 1) * 0.22
+            ax.bar(xs + off, d["diff_mean"] * 100, width=0.22, color=color, edgecolor="white", label=label)
+            err = np.vstack([(d["diff_mean"] - d["diff_ci_lo"]) * 100, (d["diff_ci_hi"] - d["diff_mean"]) * 100])
+            ax.errorbar(xs + off, d["diff_mean"] * 100, yerr=err, fmt="none", ecolor=INK, elinewidth=1, capsize=2)
+        ax.axhline(0, color=INK_2, lw=0.8)
+        ax.set_xticks(xs, names, fontsize=8)
+        ax.set_title(title)
+        ax.set_ylabel("Worst-quartile true problems unresolved,\ndifference vs B (pp; below 0 = better)")
+    axes[0].legend(fontsize=8, loc="lower left")
+    fig.suptitle(f"Robustness (semi-synthetic, {rob['synthetic_seeds']} seeds; whiskers: 95% CI of the paired "
+                 "difference)", x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout()
+    _save(fig, "robustness.png")
+
+
+# --------------------------------------------------------------------------- 8. feedback loop
+def feedback_loop(fsum: pd.DataFrame, cfg: dict[str, Any]) -> None:
+    """Reporting and outcomes over consecutive seasons when reporting responds to service."""
+    set_style()
+    fb = cfg["experiments"]["feedback"]
+    panels = [("p_report_true", 1, "Q1 (lowest income): true P(problem reported)"),
+              ("p_report_true", 4, "Q4 (highest income): true P(problem reported)"),
+              ("true_unresolved_share_worst_q", 0, "Worst-quartile true problems unresolved (%)"),
+              ("true_unresolved_share_gap", 0, "Best-worst gap in unresolved true problems (pp)")]
+    fig, axes = plt.subplots(1, 4, figsize=(17, 4.3))
+    for ax, (metric, q, title) in zip(axes, panels, strict=True):
+        scale = 1 if metric == "p_report_true" else 100
+        d = fsum[(fsum["metric"] == metric) & (fsum["income_quartile"] == q)]
+        for fam, (label, color) in FAMILY_STYLE.items():
+            f = d[d["family"] == fam].sort_values("season")
+            if f.empty:
+                continue
+            ax.plot(f["season"] + 1, f["mean"] * scale, "-o", color=color, mec="white", mew=1, label=label)
+            ax.fill_between(f["season"] + 1, f["ci_lo"] * scale, f["ci_hi"] * scale, color=color, alpha=0.15, lw=0)
+        ax.set_xlabel("Season")
+        ax.set_title(title, fontsize=9.5)
+        ax.set_xticks(sorted(d["season"].unique() + 1))
+    axes[0].legend(fontsize=7.5, loc="best")
+    fig.suptitle(f"Feedback loop: reporting falls where reports wait past the SLA (β = {fb['beta']:g}, tolerated "
+                 f"failure share {fb['tolerance']:g}); {fb['seeds']} seeds, bands = 95% CI",
+                 x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout()
+    _save(fig, "feedback_loop.png")
+
+
 def draw_all(res: dict[str, pd.DataFrame], quarts: pd.DataFrame, nmap: pd.DataFrame, series: pd.DataFrame,
              cfg: dict[str, Any]) -> None:
     del quarts  # per-quartile CIs come from res["quartile_summary"]
@@ -259,3 +336,4 @@ def draw_all(res: dict[str, pd.DataFrame], quarts: pd.DataFrame, nmap: pd.DataFr
     ablation(res["summary"])
     if (res["summary"]["study"] == "sensitivity").any():
         sensitivity(res["summary"], cfg)
+    robustness(res["paired_tests"], cfg)

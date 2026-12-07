@@ -47,6 +47,17 @@ def test_waits_sla_and_gaps_hand_computed() -> None:
     assert m.run["utilisation"] == pytest.approx(2 / (1 * 2))
 
 
+def test_never_served_report_is_an_sla_failure_even_if_censored_early() -> None:
+    # A1 reported 10h before the end and never served: censored wait 10h < 72h, still a failure
+    r = run([(190 * H, "A", "A1"), (0, "B", "B1")])
+    log = SimLog(assignments=[{"cycle_ts_ms": 0, "allocations": []}],
+                 resolutions=[resolution("B1", "B", 5, [0])])
+    m = compute(r, log, capacity=1, hit_rate=0.5, sla_hours=72)
+    q = m.quartile.set_index("income_quartile")
+    assert q.loc[1, "sla_fail_share"] == pytest.approx(1.0)
+    assert q.loc[4, "sla_fail_share"] == pytest.approx(0.0)
+
+
 def test_metric_window_counts_only_measured_reports() -> None:
     r = run([(0, "A", "A1"), (30 * H, "A", "A2"), (90 * H, "B", "B1")])
     w = window(r, 24 * H, 48 * H, warmup_ms=24 * H, drain_ms=24 * H)

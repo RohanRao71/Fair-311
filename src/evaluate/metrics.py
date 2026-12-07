@@ -112,7 +112,7 @@ def _spread(s: pd.Series, prefix: str, row: dict[str, Any], higher_is_worse: boo
 def compute(run: RunData, log: SimLog, capacity: int, hit_rate: float, seed: int = 0,
             sla_hours: float = 72.0) -> RunMetrics:
     w = report_waits(run, log)
-    w["failed"] = w["wait_h"] > sla_hours
+    w["failed"] = (w["wait_h"] > sla_hours) | ~w["resolved"]  # never served counts as a failure
     wq = w[w["income_quartile"].notna()].astype({"income_quartile": int})
     g = wq.groupby("income_quartile")
     nta_wait = wq.groupby(["income_quartile", "nta_code"])["wait_h"].mean()

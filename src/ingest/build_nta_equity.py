@@ -49,17 +49,16 @@ def load_equivalency(client: SocrataClient) -> pd.DataFrame:
     return pd.DataFrame(rows).rename(columns={"ntacode": "nta_code"})
 
 
-def load_acs_tracts() -> pd.DataFrame:
-    c = load_config()["census"]
-    var = c["variables"]
+def _acs_from_api(c: dict, key: str) -> pd.DataFrame:
+    """Tract rows from the Census Data API (needs a key); columns geoid + API variable codes."""
     url = f"https://api.census.gov/data/{c['year']}/{c['dataset']}"
     frames = []
     for county in c["county_fips"]:
         params = {
-            "get": ",".join(var.values()),
+            "get": ",".join(c["variables"].values()),
             "for": "tract:*",
             "in": [f"state:{c['state_fips']}", f"county:{county}"],
-            "key": secret("CENSUS_API_KEY"),
+            "key": key,
         }
         resp = requests.get(url, params=params, timeout=120)
         resp.raise_for_status()
@@ -67,6 +66,39 @@ def load_acs_tracts() -> pd.DataFrame:
         frames.append(pd.DataFrame(rows, columns=header))
     df = pd.concat(frames, ignore_index=True)
     df["geoid"] = df["state"] + df["county"] + df["tract"]
+    return df
+
+
+def _acs_from_summary_files(c: dict) -> pd.DataFrame:
+    """Same rows from the keyless table-based ACS summary files (one pipe-separated file per table).
+
+    API code ``B19013_001E`` is column ``B19013_E001`` of table file ``b19013``.
+    """
+    prefixes = tuple(f"1400000US{c['state_fips']}{county}" for county in c["county_fips"])
+    tables: dict[str, list[str]] = {}
+    for code in c["variables"].values():
+        tables.setdefault(code.split("_")[0], []).append(code)
+    df: pd.DataFrame | None = None
+    for table, codes in tables.items():
+        url = c["summary_file_url"].format(year=c["year"], table=table.lower())
+        log.info("downloading %s", url)
+        resp = requests.get(url, timeout=300)
+        resp.raise_for_status()
+        t = pd.read_csv(io.StringIO(resp.text), sep="|", dtype=str)
+        t = t[t["GEO_ID"].str.startswith(prefixes)]
+        cols = {f"{code.split('_')[0]}_E{code.split('_')[1][:-1]}": code for code in codes}
+        t = t[["GEO_ID", *cols]].rename(columns=cols)
+        df = t if df is None else df.merge(t, on="GEO_ID", how="outer", validate="one_to_one")
+    assert df is not None
+    df["geoid"] = df.pop("GEO_ID").str.removeprefix("1400000US")
+    return df
+
+
+def load_acs_tracts() -> pd.DataFrame:
+    c = load_config()["census"]
+    var = c["variables"]
+    key = secret("CENSUS_API_KEY", required=False)
+    df = _acs_from_api(c, key) if key else _acs_from_summary_files(c)
     out = pd.DataFrame({"geoid": df["geoid"]})
     for name, code in var.items():
         v = pd.to_numeric(df[code], errors="coerce")

@@ -22,7 +22,9 @@ class SocrataClient:
         self.timeout: int = cfg["timeout_s"]
         self.max_retries: int = cfg["max_retries"]
         self.session = requests.Session()
-        self.session.headers["X-App-Token"] = secret("SOCRATA_APP_TOKEN")
+        token = secret("SOCRATA_APP_TOKEN", required=False)
+        if token:  # optional: without it Socrata throttles more but still answers
+            self.session.headers["X-App-Token"] = token
 
     def _get(self, url: str, params: dict[str, Any]) -> requests.Response:
         for attempt in range(1, self.max_retries + 1):
@@ -35,7 +37,7 @@ class SocrataClient:
             except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as exc:
                 if attempt == self.max_retries:
                     raise
-                wait = 2**attempt
+                wait = min(2**attempt, 60)
                 log.warning("request failed (%s); retry %d in %ds", exc, attempt, wait)
                 time.sleep(wait)
         raise AssertionError("unreachable")
