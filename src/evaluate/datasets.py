@@ -8,7 +8,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 import numpy as np
@@ -29,6 +29,16 @@ class RunData:
     season_start_ms: int
     season_end_ms: int
     truth: pd.DataFrame | None = None  # synthetic incidents (incident_key, onset/end, n_reports, ...)
+    # metrics only count reports / true incidents starting in [metric_start_ms, metric_end_ms);
+    # None = the whole replay (see :func:`window`)
+    metric_start_ms: int | None = None
+    metric_end_ms: int | None = None
+
+    @property
+    def metric_bounds(self) -> tuple[int, int]:
+        lo = self.season_start_ms if self.metric_start_ms is None else self.metric_start_ms
+        hi = self.season_end_ms if self.metric_end_ms is None else self.metric_end_ms
+        return lo, hi
 
     @property
     def equity_map(self) -> dict[str, tuple[int | None, float | None]]:
@@ -39,6 +49,33 @@ class RunData:
     def events(self) -> list[tuple[int, str, str]]:
         r = self.reports
         return list(zip(r["ts_ms"].tolist(), r["nta_code"].tolist(), r["incident_key"].tolist(), strict=True))
+
+
+def window(run: RunData, start_ms: int, end_ms: int, warmup_ms: int = 0, drain_ms: int = 0,
+           name: str | None = None) -> RunData:
+    """Cut a fixed replay period out of a season.
+
+    The replay covers ``[start - warmup, end + drain)`` so the backlog is realistic when the
+    measured period starts and reports near its end still get a chance to be served; metrics only
+    count reports (and true incidents) created in ``[start, end)``.
+    """
+    lo, hi = start_ms - warmup_ms, end_ms + drain_ms
+    rep = run.reports[(run.reports["ts_ms"] >= lo) & (run.reports["ts_ms"] < hi)].reset_index(drop=True)
+    truth = None
+    if run.truth is not None:
+        t = run.truth
+        truth = t[(t["onset_ms"] >= lo) & (t["onset_ms"] < hi)].reset_index(drop=True)
+    return replace(run, name=name or run.name, reports=rep, truth=truth, season_start_ms=lo, season_end_ms=hi,
+                   metric_start_ms=start_ms, metric_end_ms=end_ms)
+
+
+def fixed_windows(run: RunData, n: int, length_days: int) -> list[tuple[int, int]]:
+    """``n`` consecutive non-overlapping windows of ``length_days`` from the season start."""
+    step = length_days * 86_400_000
+    out = [(run.season_start_ms + i * step, run.season_start_ms + (i + 1) * step) for i in range(n)]
+    if out and out[-1][1] > run.season_end_ms:
+        raise ValueError(f"{n} windows of {length_days} days do not fit in the season")
+    return out
 
 
 def to_ms(s: pd.Series) -> pd.Series:
