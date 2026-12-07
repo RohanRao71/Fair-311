@@ -19,7 +19,7 @@ EXCLUDED = "#e7e7e7"
 def set_style() -> None:
     mpl.rcParams.update({
         "figure.dpi": 110,
-        "savefig.dpi": 200,
+        "savefig.dpi": 300,
         "savefig.bbox": "tight",
         "font.size": 10,
         "axes.titlesize": 11,

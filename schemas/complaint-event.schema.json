@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fair311.example/schemas/complaint-event.schema.json",
+  "title": "ComplaintEvent",
+  "description": "Topic complaint-events: one record per 311 report, plus a TICK at every cycle boundary and a final END.",
+  "type": "object",
+  "required": [
+    "event_type",
+    "ts_ms"
+  ],
+  "properties": {
+    "event_type": {
+      "enum": [
+        "REPORT",
+        "TICK",
+        "END"
+      ]
+    },
+    "ts_ms": {
+      "type": "integer",
+      "description": "created_date (REPORT) or boundary time (TICK/END), epoch ms of NYC local wall-clock time read as UTC"
+    },
+    "unique_key": {
+      "type": "string"
+    },
+    "nta_code": {
+      "type": "string",
+      "description": "2020 NTA code, e.g. BX0101"
+    },
+    "incident_key": {
+      "type": "string",
+      "description": "building identifier; reports with the same key in an NTA are one open incident"
+    },
+    "borough": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "longitude": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "REPORT"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "unique_key",
+          "nta_code",
+          "incident_key"
+        ]
+      }
+    }
+  ]
+}

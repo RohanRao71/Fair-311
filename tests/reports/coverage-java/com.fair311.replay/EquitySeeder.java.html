@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EquitySeeder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.replay</a> &gt; <span class="el_source">EquitySeeder.java</span></div><h1>EquitySeeder.java</h1><pre class="source lang-java linenums">package com.fair311.replay;
+
+import com.fair311.CliArgs;
+import com.fair311.Topics;
+import com.fair311.model.NtaEquity;
+import com.fair311.serde.JsonSerde;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Properties;
+import org.apache.kafka.clients.producer.KafkaProducer;
+import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.serialization.StringSerializer;
+
+/**
+ * Publishes the NTA equity table to the compacted {@code nta-equity} topic, keyed by NTA code.
+ *
+ * &lt;pre&gt;seed data/processed/nta_equity.jsonl [--bootstrap localhost:9092]&lt;/pre&gt;
+ */
+public final class EquitySeeder {
+    private EquitySeeder() {}
+
+    public static void run(String[] args) throws Exception {
+<span class="nc" id="L24">        CliArgs cli = new CliArgs(args);</span>
+<span class="nc" id="L25">        List&lt;NtaEquity&gt; rows = JsonLines.read(Path.of(cli.positional(0)), NtaEquity.class);</span>
+<span class="nc" id="L26">        Properties p = new Properties();</span>
+<span class="nc" id="L27">        p.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, cli.get(&quot;bootstrap&quot;, &quot;localhost:9092&quot;));</span>
+<span class="nc" id="L28">        p.put(ProducerConfig.ACKS_CONFIG, &quot;all&quot;);</span>
+<span class="nc" id="L29">        try (var producer = new KafkaProducer&lt;&gt;(p, new StringSerializer(),</span>
+<span class="nc" id="L30">                JsonSerde.of(NtaEquity.class).serializer())) {</span>
+<span class="nc bnc" id="L31" title="All 2 branches missed.">            for (NtaEquity e : rows) {</span>
+<span class="nc" id="L32">                producer.send(new ProducerRecord&lt;&gt;(Topics.NTA_EQUITY, e.ntaCode(), e));</span>
+<span class="nc" id="L33">            }</span>
+<span class="nc" id="L34">            producer.flush();</span>
+        }
+<span class="nc" id="L36">        System.out.printf(&quot;seeded %d NTAs to %s%n&quot;, rows.size(), Topics.NTA_EQUITY);</span>
+<span class="nc" id="L37">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

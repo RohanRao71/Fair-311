@@ -3,8 +3,9 @@
 paths:
   raw: data/raw
   processed: data/processed
-  figures: reports/figures
-  runs: reports/runs
+  figures: figures          # all PNG figures (300 dpi)
+  results: results          # experiment CSV / JSON, RESULTS.md, dashboard demo traces
+  runs: results/runs
 
 socrata:
   domain: data.cityofnewyork.us
@@ -108,3 +109,18 @@ experiments:
   season: "2024-25"
   epsilons: [0.0, 0.1, 0.25, 0.5]
   highlight_epsilon: 0.1
+  # a report is a service failure if it waits longer than this (or is never served)
+  sla_hours: 72
+  # replication units: fixed real-data periods and independent semi-synthetic seeds
+  real_windows: {n: 8, days: 28, warmup_days: 7, drain_days: 7}
+  synthetic_seeds: 10
+  bootstrap: {n_resamples: 10000, level: 0.95, seed: 11}
+  baseline: efficiency_lp            # paired tests compare every policy with this one
+  workers: 3                         # parallel processes; each needs ~1.3 GB RAM (0 = CPU count - 2)
+  sensitivity:
+    epsilon: 0.1
+    inspectors: [25, 30, 35, 40, 45]  # at the default cycle length
+    cycle_hours: [2, 4, 8]            # at the default inspector count; capacity scales with hours
+    synthetic_seeds: 5
+  # one replayed week shown in the time-series figure and played back by the dashboard
+  demo: {start: "2025-01-13", days: 7, warmup_days: 7}

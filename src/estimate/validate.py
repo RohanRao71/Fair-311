@@ -9,8 +9,8 @@ Metrics (per quartile, averaged over replicates):
 * ``nta_mape``    = mean over NTAs of |est - true| / true
 * ``p_bias``      = mean over NTAs of (p_hat - p_true)
 
-Outputs: ``reports/estimator_validation.csv`` and
-``reports/figures/estimator_validation.png``.
+Outputs: ``results/estimator_validation.csv`` and
+``figures/estimator_validation.png``.
 
     uv run python -m estimate.validate
 """
@@ -105,7 +105,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     res = run()
-    out_dir = data_path("figures").parent
+    out_dir = data_path("results")
     res.to_csv(out_dir / "estimator_validation_raw.csv", index=False)
     summary = summarise(res)
     summary.to_csv(out_dir / "estimator_validation.csv")

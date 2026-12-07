@@ -4,159 +4,93 @@ Python and Java communicate **only** through these topics. All values are UTF-8 
 all keys are UTF-8 strings. All topics have **1 partition** (single-node research
 setup; the per-cycle snapshot covers every NTA, so one task must own all state).
 
+**The machine-readable contracts are the JSON Schemas (draft 2020-12) in [`schemas/`](../schemas).**
+They are the single source of truth: both sides validate against them in their tests
+(`tests/test_contracts.py` with `jsonschema`; `SchemaContractTest` and
+`BacklogTopologyTest.everyOutputRecordMatchesItsJsonSchema` with networknt). When you change a
+message, change the schema first, then both sides, and keep the fixtures in the two test files identical.
+
 **Clock convention.** Timestamps are epoch milliseconds of NYC *local wall-clock*
 time interpreted as UTC (`ts_ms`). This keeps cycle boundaries aligned with local
 midnight and avoids DST gaps. The Kafka record timestamp equals the event's `ts_ms`.
 
-| Topic | Key | Producer | Consumer | Cleanup |
-|---|---|---|---|---|
-| `complaint-events` | `nta_code` (`"__tick__"` for ticks) | Java `ComplaintReplayer` | Java `BacklogApp` | delete |
-| `nta-equity` | `nta_code` | Java `EquitySeeder` | Java `BacklogApp` (GlobalKTable) | **compact** |
-| `dispatch-requests` | `run_id` | Java `BacklogApp` | Python `optimize.service` | delete |
-| `assignments` | `run_id` | Python `optimize.service` | Java `BacklogApp`, Java `ComplaintReplayer` (lockstep) | delete |
-| `backlog-log` | `run_id` | Java `BacklogApp` | Python `evaluate` | delete |
+**Absent fields** are omitted, never written as `null`, unless the schema allows `null`
+(e.g. `income_quartile` of a non-residential NTA).
+
+| Topic | Schema | Key | Producer | Consumer | Cleanup |
+|---|---|---|---|---|---|
+| `complaint-events` | [complaint-event](../schemas/complaint-event.schema.json) | `nta_code` (`"__tick__"` for ticks) | Java `ComplaintReplayer` | Java `BacklogApp` | delete |
+| `nta-equity` | [nta-equity](../schemas/nta-equity.schema.json) | `nta_code` | Java `EquitySeeder` | Java `BacklogApp` (GlobalKTable) | **compact** |
+| `dispatch-requests` | [dispatch-request](../schemas/dispatch-request.schema.json) | `run_id` | Java `BacklogApp` | Python `optimize.service`, dashboard | delete |
+| `assignments` | [assignment](../schemas/assignment.schema.json) | `run_id` | Python `optimize.service`, dashboard | Java `BacklogApp`, Java `ComplaintReplayer` (lockstep) | delete |
+| `backlog-log` | [backlog-log](../schemas/backlog-log.schema.json) | `run_id` | Java `BacklogApp` | Python `evaluate` | delete |
 
 ---
 
 ## `complaint-events`
 
-One record per 311 report, plus a `TICK` at every cycle boundary so stream time
-advances deterministically even when no complaints arrive.
+One record per 311 report, plus a `TICK` at every cycle boundary so stream time advances
+deterministically even when no complaints arrive, and a final `END`.
 
 ```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ComplaintEvent",
-  "type": "object",
-  "required": ["event_type", "ts_ms"],
-  "properties": {
-    "event_type":   {"enum": ["REPORT", "TICK", "END"]},
-    "ts_ms":        {"type": "integer", "description": "created_date (REPORT) or boundary time (TICK)"},
-    "unique_key":   {"type": "string"},
-    "nta_code":     {"type": "string", "description": "2020 NTA code, e.g. BX0101"},
-    "incident_key": {"type": "string", "description": "building identifier (BBL, else normalised address); reports with the same key in an NTA are one open incident"},
-    "borough":      {"type": "string"},
-    "latitude":     {"type": ["number", "null"]},
-    "longitude":    {"type": ["number", "null"]}
-  },
-  "allOf": [{
-    "if": {"properties": {"event_type": {"const": "REPORT"}}},
-    "then": {"required": ["unique_key", "nta_code", "incident_key"]}
-  }]
-}
+{"event_type": "REPORT", "ts_ms": 1727743495000, "unique_key": "62626908",
+ "nta_code": "MN1002", "incident_key": "1019400003"}
+{"event_type": "TICK", "ts_ms": 1727755200000}
 ```
+
+`incident_key` identifies the building (BBL, else normalised address): reports with the same key
+in an NTA are one open incident. `REPORT` requires `unique_key`, `nta_code` and `incident_key`.
 
 ## `nta-equity` (compacted)
 
 ```json
-{
-  "title": "NtaEquity",
-  "type": "object",
-  "required": ["nta_code", "nta_name", "borough", "households", "renter_households"],
-  "properties": {
-    "nta_code":          {"type": "string"},
-    "nta_name":          {"type": "string"},
-    "borough":           {"type": "string"},
-    "households":        {"type": "number"},
-    "renter_households": {"type": "number"},
-    "median_income":     {"type": ["number", "null"], "description": "household-weighted mean of tract median incomes (USD)"},
-    "income_quartile":   {"type": ["integer", "null"], "minimum": 1, "maximum": 4, "description": "1 = lowest income; null for non-residential NTAs"}
-  }
-}
+{"nta_code": "BK0101", "nta_name": "Greenpoint", "borough": "Brooklyn", "households": 19771,
+ "renter_households": 16214, "median_income": 129172.29, "income_quartile": 4}
 ```
+
+`income_quartile` is 1 (lowest income) to 4, or `null` for non-residential NTAs; `median_income` is
+the household-weighted mean of tract median incomes (USD).
 
 ## `dispatch-requests`
 
-Emitted by `BacklogApp` every `cycle_hours` of event time. Lists every NTA with open
-backlog, enriched with equity data.
+Emitted by `BacklogApp` every `cycle_hours` of event time. Lists every NTA with open backlog
+(`open_incidents >= 1`), enriched with equity data.
 
 ```json
-{
-  "title": "DispatchRequest",
-  "type": "object",
-  "required": ["run_id", "cycle_id", "cycle_ts_ms", "ntas"],
-  "properties": {
-    "run_id":      {"type": "string"},
-    "cycle_id":    {"type": "integer", "description": "cycle_ts_ms / (cycle_hours * 3600000)"},
-    "cycle_ts_ms": {"type": "integer"},
-    "ntas": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["nta_code", "open_incidents", "open_reports", "oldest_open_age_h", "open_incident_ages_h", "arrivals_24h", "arrivals_7d"],
-        "properties": {
-          "nta_code":             {"type": "string"},
-          "income_quartile":      {"type": ["integer", "null"]},
-          "renter_households":    {"type": ["number", "null"]},
-          "open_incidents":       {"type": "integer"},
-          "open_reports":         {"type": "integer"},
-          "oldest_open_age_h":    {"type": "number"},
-          "open_incident_ages_h": {"type": "array", "items": {"type": "number"}, "description": "age of each open incident (since its first report), oldest first"},
-          "arrivals_24h":         {"type": "integer", "description": "reports in the last 24h of event time"},
-          "arrivals_7d":          {"type": "integer", "description": "reports in the last 7 days of event time"}
-        }
-      }
-    }
-  }
-}
+{"run_id": "r1", "cycle_id": 120102, "cycle_ts_ms": 1736726400000, "ntas": [
+  {"nta_code": "BX0101", "income_quartile": 1, "renter_households": 1000.0, "open_incidents": 2,
+   "open_reports": 3, "oldest_open_age_h": 3.0, "open_incident_ages_h": [3.0, 1.0],
+   "arrivals_24h": 3, "arrivals_7d": 3}]}
 ```
+
+`cycle_id = cycle_ts_ms / (cycle_hours * 3600000)`; `open_incident_ages_h` is the age of each open
+incident since its first report, oldest first; `arrivals_*` count reports in the last 24 h / 7 days
+of event time.
 
 ## `assignments`
 
-Produced by the Python dispatch service in reply to each `dispatch-requests` record.
-`reactive` inspections close the oldest open incidents of the NTA; `proactive`
-inspections search for unreported incidents (only evaluated on semi-synthetic data).
+Produced by the dispatch service in reply to each `dispatch-requests` record. `reactive`
+inspections close the oldest open incidents of the NTA; `proactive` inspections search for
+unreported incidents (only evaluated on semi-synthetic data).
 
 ```json
-{
-  "title": "Assignment",
-  "type": "object",
-  "required": ["run_id", "cycle_id", "cycle_ts_ms", "policy", "capacity", "allocations"],
-  "properties": {
-    "run_id":        {"type": "string"},
-    "cycle_id":      {"type": "integer"},
-    "cycle_ts_ms":   {"type": "integer"},
-    "policy":        {"enum": ["fcfs", "efficiency_lp", "fair_lp", "maxmin_lp"]},
-    "demand_source": {"enum": ["raw", "corrected"]},
-    "epsilon":       {"type": ["number", "null"]},
-    "capacity":      {"type": "integer", "description": "K * C inspections available this cycle"},
-    "solver_status": {"type": "string"},
-    "objective":     {"type": ["number", "null"]},
-    "allocations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["nta_code", "reactive", "proactive"],
-        "properties": {
-          "nta_code":  {"type": "string"},
-          "reactive":  {"type": "integer", "minimum": 0},
-          "proactive": {"type": "integer", "minimum": 0}
-        }
-      }
-    }
-  }
-}
+{"run_id": "r1", "cycle_id": 120102, "cycle_ts_ms": 1736726400000, "policy": "fair_lp",
+ "demand_source": "corrected", "epsilon": 0.1, "capacity": 140, "solver_status": "optimal",
+ "objective": 3.25, "allocations": [{"nta_code": "BX0101", "reactive": 2, "proactive": 0}]}
 ```
+
+`policy` is one of `fcfs`, `efficiency_lp`, `fair_lp`, `maxmin_lp`; allocations are non-negative.
 
 ## `backlog-log`
 
-Evaluation log written by `BacklogApp`: one `SNAPSHOT` per cycle (same payload as the
-dispatch request) and one `RESOLUTION` per incident closed by an assignment.
+Evaluation log written by `BacklogApp`: one `SNAPSHOT` per cycle (same payload as the dispatch
+request, in `snapshot`) and one `RESOLUTION` per incident closed by an assignment (`nta_code`,
+`incident_key`, `report_ts_ms` = created times of the reports closed).
 
 ```json
-{
-  "title": "BacklogLogEntry",
-  "type": "object",
-  "required": ["type", "run_id", "cycle_id", "ts_ms"],
-  "properties": {
-    "type":     {"enum": ["SNAPSHOT", "RESOLUTION"]},
-    "run_id":   {"type": "string"},
-    "cycle_id": {"type": "integer"},
-    "ts_ms":    {"type": "integer"},
-    "snapshot": {"$ref": "#/$defs/DispatchRequest", "description": "present when type = SNAPSHOT"},
-    "nta_code":      {"type": "string"},
-    "incident_key":  {"type": "string"},
-    "report_ts_ms":  {"type": "array", "items": {"type": "integer"}, "description": "created times of the reports closed (RESOLUTION)"}
-  }
-}
+{"type": "RESOLUTION", "run_id": "r1", "cycle_id": 7, "ts_ms": 100, "nta_code": "BX0101",
+ "incident_key": "A", "report_ts_ms": [1, 2]}
 ```
+
+The schema embeds the dispatch-request schema in `$defs.DispatchRequest`; a test on each side
+checks that the copy equals `dispatch-request.schema.json`.

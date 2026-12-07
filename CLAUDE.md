@@ -16,7 +16,12 @@ under-report, so dispatch driven by raw complaint counts under-serves them.
 - **Python**: ingest, under-reporting estimation, LP optimizer, evaluation.
 - **Java 21 + Kafka Streams** (`stream-java/`, package `com.fair311`): streaming layer (course requirement).
 - Python and Java communicate **only through Kafka topics carrying JSON messages**.
-  Message contracts are in `docs/schemas.md`; keep both sides in sync when changing them.
+  Message contracts are the JSON Schemas in `schemas/` (explained in `docs/schemas.md`). Both sides
+  validate against them in tests; change the schema first, then both sides.
+- **Dashboard**: FastAPI backend (`src/dashboard`) + React/TS/Vite/Leaflet frontend (`frontend/`).
+  `KafkaEngine` makes the backend the dispatch service and drives the Java replayer in lockstep
+  (`--run-ids` for side-by-side); `OfflineEngine` plays precomputed traces in `results/demo/`
+  (`dashboard.traces`) and needs no Kafka. The backend falls back to offline when no broker answers.
 
 ## Pipeline
 1. Java replayer streams complaints (`complaint-events`) in event-time order.
@@ -31,6 +36,15 @@ under-report, so dispatch driven by raw complaint counts under-serves them.
   lockstep mode. `tests/test_simulator.py` and `BacklogAppTest.java` share one scenario with
   identical expected values. **Any change to backlog semantics must be made on both sides.**
 
+## Replicated study
+- `evaluate.run_experiments` (in-process by default): 8 fixed 4-week real windows (7-day warm-up and
+  drain, metrics only on reports inside the window) + 10 semi-synthetic seeds; policies A FCFS,
+  B efficiency LP (**the baseline**), C fair LP observed, D fair LP corrected, ε ∈ {0,0.1,0.25,0.5},
+  plus max-min. Bootstrap CIs, paired Wilcoxon vs B with Holm. Sensitivity: inspectors and cycle hours.
+- Outputs: `results/*.csv|json|tables.md`, `figures/*.png` (300 dpi); interpretation in
+  `results/RESULTS.md`. `--quick` for a smoke run, `--plot-only` to redraw figures.
+- Never claim to beat HPD's real operations: compare only with the efficiency-only baseline.
+
 ## Research framing
 - Fairness unit: NTAs grouped into income quartiles (Q1 = lowest income).
 - Contribution: combining under-reporting correction with online fair dispatch.
@@ -44,5 +58,23 @@ under-report, so dispatch driven by raw complaint counts under-serves them.
 - Typed, modular Python (`src/{common,ingest,estimate,optimize,evaluate}`), managed with `uv`.
 - Idiomatic Java 21, Gradle.
 - All tunable parameters in `config.yaml` (no magic numbers in code).
-- Data in `data/raw` and `data/processed` (gitignored). Figures in `reports/figures`.
-- Run Python modules as `uv run python -m <package>.<module>`.
+- Data in `data/raw` and `data/processed` (gitignored). Figures in `figures/`, tables in `results/`
+  (`results/runs/` is gitignored scratch).
+- Run Python modules as `uv run python -m <package>.<module>`. The repo is developed on Windows without
+  `make`: the README gives PowerShell equivalents of every Makefile target. Java commands need
+  `JAVA_HOME` set to Gradle's Java 21 toolchain (`gradlew -q printJavaHome`).
+
+## Folder structure
+```
+config.yaml  schemas/  src/{common,ingest,estimate,optimize,evaluate,dashboard}  frontend/
+stream-java/  tests/ (+ tests/reports/)  tools/test_report.py  results/ (+ results/demo/)
+figures/  docs/ (+ Overview, Architecture, Results, Paper_guide, TEST_REPORT.md, screenshots/)  notebooks/  data/{raw,processed}
+```
+
+## Commands
+- Tests: `uv run pytest` (markers: `slow`, `data`, `kafka`; the Kafka test skips without a broker),
+  `stream-java/gradlew test`. Full report: `uv run python tools/test_report.py` → `docs/TEST_REPORT.md`.
+- Lint: `uv run ruff check src tests tools`, `uv run mypy src`, `cd frontend && npm run typecheck`.
+- Study: `uv run python -m evaluate.run_experiments [--quick] [--only main|sensitivity] [--plot-only]`.
+- Dashboard: `cd frontend && npm run build`, then `uv run python -m dashboard.app [--offline]` (port 8000);
+  regenerate offline traces with `uv run python -m dashboard.traces`.

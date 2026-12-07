@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComplaintEvent.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.model</a> &gt; <span class="el_source">ComplaintEvent.java</span></div><h1>ComplaintEvent.java</h1><pre class="source lang-java linenums">package com.fair311.model;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+/**
+ * Value of {@code complaint-events}; see schemas/complaint-event.schema.json. Absent fields are
+ * omitted rather than written as null (TICK/END carry only event_type and ts_ms).
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+<span class="fc" id="L10">public record ComplaintEvent(</span>
+        EventType eventType,
+        long tsMs,
+        String uniqueKey,
+        String ntaCode,
+        String incidentKey,
+        String borough,
+        Double latitude,
+        Double longitude) {
+
+<span class="fc" id="L20">    public enum EventType { REPORT, TICK, END }</span>
+
+    public static final String TICK_KEY = &quot;__tick__&quot;;
+
+    public static ComplaintEvent tick(long tsMs) {
+<span class="fc" id="L25">        return new ComplaintEvent(EventType.TICK, tsMs, null, null, null, null, null, null);</span>
+    }
+
+    public static ComplaintEvent end(long tsMs) {
+<span class="fc" id="L29">        return new ComplaintEvent(EventType.END, tsMs, null, null, null, null, null, null);</span>
+    }
+
+    public boolean isReport() {
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        return eventType == EventType.REPORT;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

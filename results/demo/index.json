@@ -1,0 +1,107 @@
+{
+  "datasets": {
+    "real": {
+      "frames": 43,
+      "reports": 30599
+    },
+    "synthetic": {
+      "frames": 43,
+      "reports": 24688
+    }
+  },
+  "policies": [
+    {
+      "key": "fcfs-raw",
+      "label": "A. FCFS (no optimisation)",
+      "letter": "A",
+      "policy": "fcfs",
+      "demand": "raw",
+      "epsilon": null
+    },
+    {
+      "key": "efficiency_lp-raw",
+      "label": "B. Efficiency-only LP",
+      "letter": "B",
+      "policy": "efficiency_lp",
+      "demand": "raw",
+      "epsilon": null
+    },
+    {
+      "key": "fair_lp-raw-e0",
+      "label": "C. Fair LP, observed demand ε=0",
+      "letter": "C",
+      "policy": "fair_lp",
+      "demand": "raw",
+      "epsilon": 0.0
+    },
+    {
+      "key": "fair_lp-raw-e0.1",
+      "label": "C. Fair LP, observed demand ε=0.1",
+      "letter": "C",
+      "policy": "fair_lp",
+      "demand": "raw",
+      "epsilon": 0.1
+    },
+    {
+      "key": "fair_lp-raw-e0.25",
+      "label": "C. Fair LP, observed demand ε=0.25",
+      "letter": "C",
+      "policy": "fair_lp",
+      "demand": "raw",
+      "epsilon": 0.25
+    },
+    {
+      "key": "fair_lp-raw-e0.5",
+      "label": "C. Fair LP, observed demand ε=0.5",
+      "letter": "C",
+      "policy": "fair_lp",
+      "demand": "raw",
+      "epsilon": 0.5
+    },
+    {
+      "key": "fair_lp-corrected-e0",
+      "label": "D. Fair LP, corrected demand ε=0",
+      "letter": "D",
+      "policy": "fair_lp",
+      "demand": "corrected",
+      "epsilon": 0.0
+    },
+    {
+      "key": "fair_lp-corrected-e0.1",
+      "label": "D. Fair LP, corrected demand ε=0.1",
+      "letter": "D",
+      "policy": "fair_lp",
+      "demand": "corrected",
+      "epsilon": 0.1
+    },
+    {
+      "key": "fair_lp-corrected-e0.25",
+      "label": "D. Fair LP, corrected demand ε=0.25",
+      "letter": "D",
+      "policy": "fair_lp",
+      "demand": "corrected",
+      "epsilon": 0.25
+    },
+    {
+      "key": "fair_lp-corrected-e0.5",
+      "label": "D. Fair LP, corrected demand ε=0.5",
+      "letter": "D",
+      "policy": "fair_lp",
+      "demand": "corrected",
+      "epsilon": 0.5
+    }
+  ],
+  "epsilons": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "sla_hours": 72,
+  "demo": {
+    "start": "2025-01-13",
+    "days": 7,
+    "warmup_days": 7
+  },
+  "cycle_hours": 4
+}

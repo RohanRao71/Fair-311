@@ -1,6 +1,12 @@
 package com.fair311.model;
 
-/** Value of {@code complaint-events}; see docs/schemas.md. */
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+/**
+ * Value of {@code complaint-events}; see schemas/complaint-event.schema.json. Absent fields are
+ * omitted rather than written as null (TICK/END carry only event_type and ts_ms).
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public record ComplaintEvent(
         EventType eventType,
         long tsMs,

@@ -42,6 +42,25 @@ def launcher() -> list[str]:
     return [str(path)]
 
 
+def stop_process(proc: subprocess.Popen[bytes], timeout_s: float = 30) -> None:
+    """Stop a launcher process *and its children*.
+
+    On Windows the launcher is a ``.bat`` file: ``terminate()`` would only kill ``cmd.exe`` and
+    leave the JVM running, so kill the whole process tree instead.
+    """
+    if proc.poll() is not None:
+        return
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True, check=False)
+    else:
+        proc.terminate()
+    try:
+        proc.wait(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=timeout_s)
+
+
 @functools.cache
 def java_env() -> dict[str, str]:
     """Environment with JAVA_HOME set to Gradle's Java 21 toolchain (system JDK may be older)."""
@@ -97,8 +116,7 @@ def run_policy(run: RunData, params: DispatchParams, run_id: str, timeout_s: int
     finally:
         stop.set()
         svc_thread.join(timeout=10)
-        streams.terminate()
-        streams.wait(timeout=30)
+        stop_process(streams)
 
     sim_log = SimLog(assignments=sorted(assignments, key=lambda a: a["cycle_id"]))
     for e in entries:

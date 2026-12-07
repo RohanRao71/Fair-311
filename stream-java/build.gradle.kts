@@ -1,6 +1,7 @@
 plugins {
     java
     application
+    jacoco
 }
 
 group = "com.fair311"
@@ -27,6 +28,7 @@ dependencies {
     implementation("org.slf4j:slf4j-simple:2.0.16")
 
     testImplementation("org.apache.kafka:kafka-streams-test-utils:$kafkaVersion")
+    testImplementation("com.networknt:json-schema-validator:1.5.6")
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -38,8 +40,19 @@ application {
 
 tasks.test {
     useJUnitPlatform()
+    // shared JSON Schemas (also validated by the Python tests)
+    systemProperty("fair311.schemas", layout.projectDirectory.dir("../schemas").asFile.absolutePath)
     testLogging {
         events("passed", "failed", "skipped")
+    }
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required = true
+        html.required = true
     }
 }
 

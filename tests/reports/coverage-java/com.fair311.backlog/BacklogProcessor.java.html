@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BacklogProcessor.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fair311-stream</a> &gt; <a href="index.source.html" class="el_package">com.fair311.backlog</a> &gt; <span class="el_source">BacklogProcessor.java</span></div><h1>BacklogProcessor.java</h1><pre class="source lang-java linenums">package com.fair311.backlog;
+
+import com.fair311.model.Assignment;
+import com.fair311.model.BacklogLogEntry;
+import com.fair311.model.DispatchRequest;
+import com.fair311.model.NtaSnapshot;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import org.apache.kafka.streams.KeyValue;
+import org.apache.kafka.streams.processor.PunctuationType;
+import org.apache.kafka.streams.processor.api.Processor;
+import org.apache.kafka.streams.processor.api.ProcessorContext;
+import org.apache.kafka.streams.processor.api.Record;
+import org.apache.kafka.streams.state.KeyValueIterator;
+import org.apache.kafka.streams.state.KeyValueStore;
+
+/**
+ * Maintains per-NTA backlog state and, on an event-time punctuator every cycle, emits a
+ * snapshot of all NTAs with open backlog. Assignments close the oldest open incidents.
+ *
+ * &lt;p&gt;Output records are {@link BacklogLogEntry} keyed by run id: SNAPSHOTs (also routed to
+ * {@code dispatch-requests}) and RESOLUTIONs.
+ */
+public final class BacklogProcessor implements Processor&lt;String, BacklogInput, String, BacklogLogEntry&gt; {
+    static final long HOUR_MS = 3_600_000L;
+    static final long DAY_MS = 24 * HOUR_MS;
+    static final long WEEK_MS = 7 * DAY_MS;
+
+    private final String runId;
+    private final long cycleMs;
+    private ProcessorContext&lt;String, BacklogLogEntry&gt; context;
+    private KeyValueStore&lt;String, NtaState&gt; store;
+<span class="fc" id="L36">    private long lastBoundary = Long.MIN_VALUE;</span>
+
+<span class="fc" id="L38">    public BacklogProcessor(String runId, Duration cycle) {</span>
+<span class="fc" id="L39">        this.runId = runId;</span>
+<span class="fc" id="L40">        this.cycleMs = cycle.toMillis();</span>
+<span class="fc" id="L41">    }</span>
+
+    @Override
+    public void init(ProcessorContext&lt;String, BacklogLogEntry&gt; context) {
+<span class="fc" id="L45">        this.context = context;</span>
+<span class="fc" id="L46">        this.store = context.getStateStore(BacklogApp.BACKLOG_STORE);</span>
+        // STREAM_TIME schedules are aligned to multiples of the interval since epoch, so with
+        // ts_ms = local wall-clock time the boundaries fall at 00:00, 04:00, ... local.
+<span class="fc" id="L49">        context.schedule(Duration.ofMillis(cycleMs), PunctuationType.STREAM_TIME, this::punctuate);</span>
+<span class="fc" id="L50">    }</span>
+
+    @Override
+    public void process(Record&lt;String, BacklogInput&gt; record) {
+<span class="fc bfc" id="L54" title="All 3 branches covered.">        switch (record.value()) {</span>
+<span class="fc" id="L55">            case BacklogInput.Report r -&gt; onReport(r);</span>
+<span class="fc" id="L56">            case BacklogInput.Assigned a -&gt; onAssignment(a.assignment(), record.timestamp());</span>
+<span class="fc" id="L57">            case BacklogInput.Control c -&gt; { /* TICK/END only advance stream time */ }</span>
+        }
+<span class="fc" id="L59">    }</span>
+
+    private void onReport(BacklogInput.Report r) {
+<span class="fc" id="L62">        String nta = r.event().ntaCode();</span>
+<span class="pc bpc" id="L63" title="2 of 4 branches missed.">        if (nta == null || r.event().incidentKey() == null) {</span>
+<span class="nc" id="L64">            return;</span>
+        }
+<span class="fc" id="L66">        NtaState s = store.get(nta);</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (s == null) {</span>
+<span class="fc" id="L68">            s = new NtaState(nta);</span>
+        }
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (r.equity() != null) {</span>
+<span class="fc" id="L71">            s.incomeQuartile = r.equity().incomeQuartile();</span>
+<span class="fc" id="L72">            s.renterHouseholds = r.equity().renterHouseholds();</span>
+        }
+<span class="fc" id="L74">        s.addReport(r.event().incidentKey(), r.event().tsMs());</span>
+<span class="fc" id="L75">        store.put(nta, s);</span>
+<span class="fc" id="L76">    }</span>
+
+    private void onAssignment(Assignment a, long ts) {
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">        if (!runId.equals(a.runId()) || a.allocations() == null) {</span>
+<span class="fc" id="L80">            return;</span>
+        }
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        for (Assignment.Allocation alloc : a.allocations()) {</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">            if (alloc.reactive() &lt;= 0) {</span>
+<span class="nc" id="L84">                continue;</span>
+            }
+<span class="fc" id="L86">            NtaState s = store.get(alloc.ntaCode());</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">            if (s == null) {</span>
+<span class="nc" id="L88">                continue;</span>
+            }
+<span class="fc bfc" id="L90" title="All 2 branches covered.">            for (Map.Entry&lt;String, NtaState.OpenIncident&gt; closed : s.closeOldest(alloc.reactive())) {</span>
+<span class="fc" id="L91">                BacklogLogEntry res = BacklogLogEntry.resolution(runId, a.cycleId(), a.cycleTsMs(),</span>
+<span class="fc" id="L92">                        s.ntaCode, closed.getKey(), closed.getValue().reportTsMs);</span>
+<span class="fc" id="L93">                context.forward(new Record&lt;&gt;(runId, res, ts));</span>
+<span class="fc" id="L94">            }</span>
+<span class="fc" id="L95">            store.put(alloc.ntaCode(), s);</span>
+<span class="fc" id="L96">        }</span>
+<span class="fc" id="L97">    }</span>
+
+    void punctuate(long streamTime) {
+<span class="fc" id="L100">        long boundary = Math.floorDiv(streamTime, cycleMs) * cycleMs;</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">        if (boundary &lt;= lastBoundary) {</span>
+<span class="nc" id="L102">            return;</span>
+        }
+<span class="fc" id="L104">        lastBoundary = boundary;</span>
+<span class="fc" id="L105">        List&lt;NtaSnapshot&gt; ntas = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L106">        List&lt;KeyValue&lt;String, NtaState&gt;&gt; updates = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L107">        try (KeyValueIterator&lt;String, NtaState&gt; it = store.all()) {</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">            while (it.hasNext()) {</span>
+<span class="fc" id="L109">                KeyValue&lt;String, NtaState&gt; kv = it.next();</span>
+<span class="fc" id="L110">                NtaState s = kv.value;</span>
+<span class="fc" id="L111">                s.pruneArrivals(boundary, WEEK_MS);</span>
+<span class="fc" id="L112">                updates.add(KeyValue.pair(kv.key, s));</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">                if (!s.open.isEmpty()) {</span>
+<span class="fc" id="L114">                    ntas.add(snapshotOf(s, boundary));</span>
+                }
+<span class="fc" id="L116">            }</span>
+        }
+<span class="fc" id="L118">        updates.forEach(kv -&gt; store.put(kv.key, kv.value));</span>
+<span class="fc" id="L119">        ntas.sort(Comparator.comparing(NtaSnapshot::ntaCode));</span>
+<span class="fc" id="L120">        DispatchRequest req = new DispatchRequest(runId, boundary / cycleMs, boundary, ntas);</span>
+<span class="fc" id="L121">        context.forward(new Record&lt;&gt;(runId, BacklogLogEntry.snapshot(req), boundary));</span>
+<span class="fc" id="L122">    }</span>
+
+    static NtaSnapshot snapshotOf(NtaState s, long boundary) {
+<span class="fc" id="L125">        List&lt;Double&gt; ages = s.open.values().stream()</span>
+<span class="fc" id="L126">                .map(i -&gt; Math.max(0, boundary - i.firstTsMs) / (double) HOUR_MS)</span>
+<span class="fc" id="L127">                .sorted(Comparator.reverseOrder())</span>
+<span class="fc" id="L128">                .toList();</span>
+<span class="pc bpc" id="L129" title="1 of 4 branches missed.">        int a24 = (int) s.arrivals.stream().filter(t -&gt; t &gt; boundary - DAY_MS &amp;&amp; t &lt;= boundary).count();</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">        int a7 = (int) s.arrivals.stream().filter(t -&gt; t &lt;= boundary).count();</span>
+<span class="fc" id="L131">        return new NtaSnapshot(s.ntaCode, s.incomeQuartile, s.renterHouseholds, s.open.size(),</span>
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">                s.openReports(), ages.isEmpty() ? 0.0 : ages.getFirst(), ages, a24, a7);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
