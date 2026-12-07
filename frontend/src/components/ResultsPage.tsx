@@ -19,6 +19,19 @@ export function ResultsPage() {
   useEffect(() => {
     api.results().then(setRes).catch((e) => setErr(String(e)));
   }, []);
+  const figs = res ? res.figures.filter((f) => f in FIGURE_TITLES) : [];
+  // lightbox keys: arrows browse figures, Esc closes
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => {
+      const i = figs.indexOf(zoom);
+      if (e.key === "Escape") setZoom(null);
+      else if (e.key === "ArrowRight") setZoom(figs[(i + 1) % figs.length]);
+      else if (e.key === "ArrowLeft") setZoom(figs[(i - 1 + figs.length) % figs.length]);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   if (err) return <div className="panel error">{err}</div>;
   if (!res) return <div className="panel muted">Loading results…</div>;
 
@@ -26,22 +39,34 @@ export function ResultsPage() {
   const cols = table.length ? Object.keys(table[0]) : [];
   const h = res.summary?.headline;
   const pp = (v?: { mean: number }) => (v ? `${(v.mean * 100).toFixed(1)}%` : "–");
-  const figs = res.figures.filter((f) => f in FIGURE_TITLES);
+  const pts = (v?: { mean: number }) => (v ? `${(v.mean * 100).toFixed(1)} pp` : "–");
+  const downloadCsv = () => {
+    const esc = (x: unknown) => `"${String(x ?? "").replace(/"/g, '""')}"`;
+    const csv = [cols.map(esc).join(","), ...table.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = `main_table_${ds}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const arrow = (b: string, d: string) => (
+    <><span>{b}</span><span className="arrow">→</span><span className="after">{d}</span></>
+  );
 
   return (
     <div className="results">
       {h && (
         <div className="cards">
           <div className="card">
-            <div className="card-value">{pp(h.synthetic?.B?.true_unresolved_share_worst_q)} → {pp(h.synthetic?.D?.true_unresolved_share_worst_q)}</div>
+            <div className="card-value">{arrow(pp(h.synthetic?.B?.true_unresolved_share_worst_q), pp(h.synthetic?.D?.true_unresolved_share_worst_q))}</div>
             <div className="card-label">worst-quartile true problems unresolved, B → D (semi-synthetic, ε={res.summary?.highlight_epsilon})</div>
           </div>
           <div className="card">
-            <div className="card-value">{pp(h.synthetic?.B?.true_unresolved_share_gap)} → {pp(h.synthetic?.D?.true_unresolved_share_gap)}</div>
+            <div className="card-value">{arrow(pts(h.synthetic?.B?.true_unresolved_share_gap), pts(h.synthetic?.D?.true_unresolved_share_gap))}</div>
             <div className="card-label">best–worst quartile gap in unresolved true problems, B → D</div>
           </div>
           <div className="card">
-            <div className="card-value">{pp(h.real?.B?.sla_fail_share)} → {pp(h.real?.D?.sla_fail_share)}</div>
+            <div className="card-value">{arrow(pp(h.real?.B?.sla_fail_share), pp(h.real?.D?.sla_fail_share))}</div>
             <div className="card-label">real complaints waiting past the {res.summary?.sla_hours} h SLA, B → D</div>
           </div>
         </div>
@@ -50,13 +75,14 @@ export function ResultsPage() {
         <div className="panel-title">
           Main comparison (mean [95% bootstrap CI];
           {" "}{res.summary ? Object.entries(res.summary.units).map(([k, n]) => `${n} ${k} units`).join(", ") : ""})
-          <span className="tabs small">
+          <span className="seg">
             {["synthetic", "real"].map((d) => (
               <button key={d} className={d === ds ? "active" : ""} onClick={() => setDs(d)}>
                 {d === "real" ? "Real data" : "Semi-synthetic"}
               </button>
             ))}
           </span>
+          <button className="link-btn" onClick={downloadCsv} title="Download this table as CSV">⬇ CSV</button>
         </div>
         <div className="table-wrap">
           <table>
@@ -86,6 +112,7 @@ export function ResultsPage() {
       {zoom && (
         <div className="lightbox" onClick={() => setZoom(null)}>
           <img src={`/figures/${zoom}`} alt={FIGURE_TITLES[zoom]} />
+          <div className="lightbox-caption">{FIGURE_TITLES[zoom]} · ← → to browse · Esc to close</div>
         </div>
       )}
     </div>

@@ -84,11 +84,11 @@ export function Controls(p: Props) {
         </select>
       </label>
       <div className="buttons">
-        <button className="primary" onClick={p.onStart}>Start</button>
+        <button className="primary" onClick={p.onStart} title="Start (Space)">▶ Start</button>
         {p.session?.status === "paused"
-          ? <button onClick={p.onResume}>Resume</button>
-          : <button onClick={p.onPause} disabled={!running}>Pause</button>}
-        <button onClick={p.onReset} disabled={!p.session}>Reset</button>
+          ? <button onClick={p.onResume} title="Resume (Space)">▶ Resume</button>
+          : <button onClick={p.onPause} disabled={!running} title="Pause (Space)">❚❚ Pause</button>}
+        <button onClick={p.onReset} disabled={!p.session} title="Reset (R)">↺ Reset</button>
       </div>
     </div>
   );
