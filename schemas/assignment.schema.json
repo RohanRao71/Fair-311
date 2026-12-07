@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fair311.example/schemas/assignment.schema.json",
+  "title": "Assignment",
+  "description": "Topic assignments, key run_id: the dispatch decision for one cycle.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "cycle_id",
+    "cycle_ts_ms",
+    "policy",
+    "capacity",
+    "allocations"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "cycle_id": {
+      "type": "integer"
+    },
+    "cycle_ts_ms": {
+      "type": "integer"
+    },
+    "policy": {
+      "enum": [
+        "fcfs",
+        "efficiency_lp",
+        "fair_lp",
+        "maxmin_lp"
+      ]
+    },
+    "demand_source": {
+      "enum": [
+        "raw",
+        "corrected"
+      ]
+    },
+    "epsilon": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "inspections available this cycle"
+    },
+    "solver_status": {
+      "type": "string"
+    },
+    "objective": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "allocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nta_code",
+          "reactive",
+          "proactive"
+        ],
+        "properties": {
+          "nta_code": {
+            "type": "string"
+          },
+          "reactive": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "proactive": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

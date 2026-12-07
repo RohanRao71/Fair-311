@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fair311.example/schemas/nta-equity.schema.json",
+  "title": "NtaEquity",
+  "description": "Topic nta-equity (compacted), key nta_code.",
+  "type": "object",
+  "required": [
+    "nta_code",
+    "nta_name",
+    "borough",
+    "households",
+    "renter_households"
+  ],
+  "properties": {
+    "nta_code": {
+      "type": "string"
+    },
+    "nta_name": {
+      "type": "string"
+    },
+    "borough": {
+      "type": "string"
+    },
+    "households": {
+      "type": "number",
+      "minimum": 0
+    },
+    "renter_households": {
+      "type": "number",
+      "minimum": 0
+    },
+    "median_income": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "household-weighted mean of tract median incomes (USD)"
+    },
+    "income_quartile": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 4,
+      "description": "1 = lowest income; null for non-residential NTAs"
+    }
+  }
+}

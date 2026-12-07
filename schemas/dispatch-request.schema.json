@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fair311.example/schemas/dispatch-request.schema.json",
+  "title": "DispatchRequest",
+  "description": "Topic dispatch-requests, key run_id: every NTA with open backlog at a cycle boundary.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "cycle_id",
+    "cycle_ts_ms",
+    "ntas"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "cycle_id": {
+      "type": "integer",
+      "description": "cycle_ts_ms / (cycle_hours * 3600000)"
+    },
+    "cycle_ts_ms": {
+      "type": "integer"
+    },
+    "ntas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nta_code",
+          "open_incidents",
+          "open_reports",
+          "oldest_open_age_h",
+          "open_incident_ages_h",
+          "arrivals_24h",
+          "arrivals_7d"
+        ],
+        "properties": {
+          "nta_code": {
+            "type": "string"
+          },
+          "income_quartile": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 4
+          },
+          "renter_households": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "open_incidents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "open_reports": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "oldest_open_age_h": {
+            "type": "number",
+            "minimum": 0
+          },
+          "open_incident_ages_h": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "age of each open incident (since its first report), oldest first"
+          },
+          "arrivals_24h": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "arrivals_7d": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}
