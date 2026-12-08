@@ -80,7 +80,7 @@ def reset() -> None:
     deadline = time.time() + 60
     while True:
         try:
-            create(list(RUN_TOPICS))
+            create()  # all topics: on a fresh broker nta-equity is missing too, and the seeder would hang
             return
         except Exception:  # noqa: BLE001 - "marked for deletion" race, retry
             if time.time() > deadline:
