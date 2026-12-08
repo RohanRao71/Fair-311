@@ -111,12 +111,31 @@ absolute error for ZT-NegBin is 4–5% when it is correctly specified.
 * ZT-Poisson implies *higher* reporting in low-income NTAs, because their incidents
   attract more repeat calls (2.5 vs 2.1).
 
+## Building-size check (`uv run python -m estimate.building_size`)
+
+Larger buildings have more potential callers, so they get more repeat reports, and low-income
+NTAs have larger buildings. To find out how much of the gradient above is building size, we
+join each incident to its residential units in MapPLUTO (99.6% matched), fit ZT-Poisson
+separately within unit bands (1–5, 6–19, 20–49, 50–99, 100+), and re-weight each quartile to
+the city-wide band mix (`results/building_size_check.csv`, 2024-25):
+
+| | Q1 | Q2 | Q3 | Q4 | Q1 − Q4 |
+|---|---|---|---|---|---|
+| median units per incident | 38 | 32 | 24 | 24 | |
+| raw implied p | 0.866 | 0.841 | 0.826 | 0.797 | 6.9 pp |
+| size-standardised p | 0.816 | 0.795 | 0.799 | 0.766 | 5.0 pp |
+
+* About **30% of the gap is building size**: standardising shrinks Q1 − Q4 from 6.9 to 5.0 pp.
+* **The rest is not.** Within every band Q1 still reports at least as much as Q4 (for example
+  0.546 vs 0.519 for 1–5 units, 0.946 vs 0.882 for 100+). After this check, the finding that
+  low-income NTAs do not under-report heat problems still holds.
+* p rises steeply with size (about 0.52 for 1–5 units, 0.94 for 100+). This is expected: a
+  building with more households has more chances that someone calls.
+
 ## Limitations and next steps
 
-* **Building size confounds repeat counts.** More units means more potential callers.
-  Low-income NTAs have larger buildings, so part of their higher repeat rate is mechanical.
-  Next step: model μ_i per *building* with log(residential units) from PLUTO as an offset.
-  That should also fix the NB degeneracy.
+* **Building size** is now checked by stratifying, not modelled in the estimator. A per-building
+  model with log(units) as an offset could also fix the NB degeneracy; it is not done.
 * Incident grouping by a fixed gap merges back-to-back outages and splits long ones.
 * The estimators identify P(N = 0) only through functional form. The hurdle scenario
   shows the cost when that form is wrong. Treat corrected demand as a sensitivity analysis,
