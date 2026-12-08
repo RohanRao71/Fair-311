@@ -360,9 +360,9 @@ of the replay.
   with a 7-day warm-up and a 7-day drain. Semi-synthetic data uses 10 independent seeds.
 - **CIs.** 95% percentile bootstrap over units, B = 10,000 resamples, seed 11.
 - **Paired tests.** Policy vs B on the same units: two-sided Wilcoxon signed-rank, then Holm
-  correction across the 11 non-baseline policies for each metric. Note the minimum attainable p:
-  2/2^n = 0.0078 for n = 8 and 0.0020 for n = 10. After Holm with m = 11 these become 0.086 and
-  0.021. **State this in the paper**, because it explains why consistent real-data effects are
+  correction across the 12 non-baseline policies for each metric. Note the minimum attainable p:
+  2/2^n = 0.0078 for n = 8 and 0.0020 for n = 10. After Holm with m = 12 these become 0.094 and
+  0.023. **State this in the paper**, because it explains why consistent real-data effects are
   "not significant".
 
 ---
@@ -512,7 +512,7 @@ mean [95% CI] and Holm p vs B.
 
 | | B | D (ε = 0.1) | Δ | Evidence |
 |---|---|---|---|---|
-| Worst-quartile true unresolved | 75.4% | 67.7% | −7.7 pp [−7.8, −7.6] | 10/10 seeds, Holm p = 0.021 |
+| Worst-quartile true unresolved | 75.4% | 67.7% | −7.7 pp [−7.8, −7.6] | 10/10 seeds, Holm p = 0.023 |
 | Quartile gap (true) | 35.1 pp | 20.7 pp | −41% | 10/10 |
 | True problems inspected per season | 81,700 | 92,900 | +14% | 10/10 |
 | Q1 mean wait (reported) | 63.8 h | 40.9 h | −22.9 h | |
@@ -553,6 +553,17 @@ Pick 5–6 for a conference paper; Figures 4, 5 and 6 are essential.
   about 6% at K = 45 for every policy, and policies stay within 1 pp of each other.
 - **Semi-synthetic data.** D's advantage in the worst quartile grows with capacity: −3.9 pp at
   K = 25, −7.7 at 35 and −9.8 at 45. Cycle length changes results by less than 1 pp.
+
+### 8.6 Ablation, robustness and feedback (`results/RESULTS.md` §4b)
+- **Ablation (E).** Correction without fairness gets about half of D's worst-quartile gain
+  (−4.1 vs −7.7 pp) and a quarter of its gap reduction (−3.9 vs −14.3 pp), at no reported-service
+  cost. Write it as: the correction finds hidden problems; fairness decides where to look.
+- **Robustness.** D helps under none, mild, strong and *reversed* gradients (−1.9 to −8.7 pp, all
+  10/10 seeds) and at hit rates 0.1–0.75 (−3.7 to −9.6 pp). Under the hurdle scenario it equals C.
+  Present the hurdle result as the method's boundary, not as a footnote.
+- **Feedback loop.** Over five seasons, B widens the gap (35 → 45 pp) and lets Q1's reporting decay
+  (0.35 → 0.26); D narrows it (21 → 10 pp) and holds Q1's reporting, while Q4's reporting falls
+  (0.79 → 0.57). State the levelling-down part explicitly.
 
 ---
 

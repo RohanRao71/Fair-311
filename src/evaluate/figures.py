@@ -288,7 +288,7 @@ def robustness(tests: pd.DataFrame, cfg: dict[str, Any]) -> None:
         ax.set_xticks(xs, names, fontsize=8)
         ax.set_title(title)
         ax.set_ylabel("Worst-quartile true problems unresolved,\ndifference vs B (pp; below 0 = better)")
-    axes[0].legend(fontsize=8, loc="lower left")
+    axes[1].legend(*axes[0].get_legend_handles_labels(), fontsize=8, loc="lower left")
     fig.suptitle(f"Robustness (semi-synthetic, {rob['synthetic_seeds']} seeds; whiskers: 95% CI of the paired "
                  "difference)", x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()

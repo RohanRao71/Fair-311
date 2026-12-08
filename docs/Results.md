@@ -72,9 +72,9 @@ is wrong.
 
 | Metric (semi-synthetic, 10 seeds) | A. FCFS | **B. Efficiency-only (baseline)** | C. Fair, observed | **D. Ours** | D vs B |
 |---|---|---|---|---|---|
-| **Worst-quartile share of true problems never inspected in time** | 74.2% | 75.4% | 74.6% | **67.7%** | **−7.7 pp** [−7.8, −7.6], 10/10 seeds, p = 0.021 |
-| **Gap between best and worst quartile (true problems)** | 34.3 pp | 35.1 pp | 33.7 pp | **20.7 pp** | **−41%**, 10/10, p = 0.021 |
-| **True problems inspected in time, whole city, per season** | 84,500 | 81,700 | 82,800 | **92,900** | **+11,300 (+14%)**, 10/10, p = 0.021 |
+| **Worst-quartile share of true problems never inspected in time** | 74.2% | 75.4% | 74.6% | **67.7%** | **−7.7 pp** [−7.8, −7.6], 10/10 seeds, p = 0.023 |
+| **Gap between best and worst quartile (true problems)** | 34.3 pp | 35.1 pp | 33.7 pp | **20.7 pp** | **−41%**, 10/10, p = 0.023 |
+| **True problems inspected in time, whole city, per season** | 84,500 | 81,700 | 82,800 | **92,900** | **+11,300 (+14%)**, 10/10, p = 0.023 |
 | All true problems never inspected in time | 66.3% | 67.4% | 66.9% | **62.9%** | −4.5 pp |
 | Lowest-income quartile (Q1): mean wait of its reported complaints | 47.2 h | 63.8 h | 54.7 h | **40.9 h** | −22.9 h |
 | Q1: reported complaints waiting more than 72 h | 29.2% | 36.7% | 32.5% | **22.6%** | −14.1 pp |
@@ -223,7 +223,7 @@ The ingredients and what removing each does:
   - Holm correction for 11 comparisons.
 - **Strength of the semi-synthetic results.** All headline differences have D better than B in
   10 of 10 seeds. This gives the smallest p-value the test can produce with 10 pairs (0.002, or
-  0.021 after Holm).
+  0.023 after Holm).
 - **Correctness of the machinery:**
   - 100/100 automated tests pass ([TEST_REPORT.md](TEST_REPORT.md));
   - the Kafka pipeline and the in-process simulator produce identical results;
@@ -238,9 +238,9 @@ The ingredients and what removing each does:
    scenario, where repeat calls carry no information about first-report probability, it removes only
    part of the bias (Q1 −58% instead of −65%) (`docs/estimator.md`).
 3. On real data the negative-binomial estimator is not identified, so ZT-Poisson is used.
-   Building size confounds repeat counts.
-4. Proactive inspections are modelled with a fixed 50% hit rate. Real canvassing costs are not
-   modelled.
+   Building size explains about 30% of the real-data reporting gradient (MapPLUTO check).
+4. Proactive inspections use a 50% hit rate in the main study; at 10% D's worst-quartile gain
+   shrinks from 7.7 to 3.7 pp (`results/RESULTS.md` §4b). Real canvassing costs are not modelled.
 5. The simulation has no travel times, shifts or borough constraints, and B is a model of current
    practice, not HPD's actual decisions.
 
@@ -250,6 +250,9 @@ The ingredients and what removing each does:
 |---|---|
 | Does our system serve the worst-off income group better than existing approaches when reporting is biased? | **Yes.** −7.7 pp unresolved true problems vs the efficiency-only optimizer (10/10 seeds); the quartile gap is 41% smaller; 11,300 more true problems inspected per season |
 | Is the correction the reason? | **Yes.** The same fairness LP without it changes the gap by only 1.4 pp |
+| Is the fairness constraint needed, or is proactive search enough? | **Both are needed.** Correction without fairness (E) gets half of D's worst-quartile gain and a quarter of its gap reduction |
+| Does it survive other assumptions? | **Mostly.** D helps under every reporting gradient, reversed included, and at a 10% hit rate. It stops helping when repeat reports carry no information (hurdle) |
+| Over several seasons? | In a simulated feedback loop, efficiency-only dispatch widens the gap from 35 to 45 pp; D narrows it from 21 to 10 pp, partly by making Q4's service worse |
 | Does it cost anything? | **Yes, and the cost is measurable and tunable:** wasted proactive visits and slower service for the best-reporting quartile, controlled by ε |
 | Does it help on real NYC heat complaints? | **Not measurably.** Within about 1 pp of the baseline, never worse. Low-income areas already report more, and capacity dominates |
 | Does it beat HPD? | **Not claimed and not testable.** HPD's decisions are not public |

@@ -89,6 +89,14 @@
       "policy": "fair_lp",
       "demand": "corrected",
       "epsilon": 0.5
+    },
+    {
+      "key": "efficiency_lp-corrected",
+      "label": "E. Efficiency LP, corrected demand",
+      "letter": "E",
+      "policy": "efficiency_lp",
+      "demand": "corrected",
+      "epsilon": null
     }
   ],
   "epsilons": [

@@ -102,7 +102,7 @@ step 9 or 10 to present.**
 | 7 | Terminal A: `stream-java\build\install\fair311-stream\bin\fair311-stream.bat backlog --run-id demo` | Starts the Kafka Streams app (per-NTA backlog, 4-hour snapshots) | `BacklogApp running, run_id=demo, cycle=PT4H` | Waiting for complaints |
 | 7 | Terminal B: `uv run python -m optimize.service --run-id demo --p-report data\processed\p_report_real.json` | Starts the Python LP dispatch service (fair LP, corrected demand, ε = 0.1 by default) | `dispatch service up: DispatchParams(...)` | Answers every dispatch request with an assignment |
 | 7 | Terminal C: `stream-java\build\install\fair311-stream\bin\fair311-stream.bat replay data\processed\complaints_replay_real.jsonl --run-id demo --speedup 3600` | Replays the season in event-time order (1 simulated hour per second) | periodic `replayed n / total` lines, then `replay done: … complaints in …s` | The closed loop is running through Kafka |
-| 8 | `uv run python -m evaluate.run_experiments` | Replicated study: every policy (A–E) on 8 real 4-week windows and 10 semi-synthetic seeds, plus sensitivity and robustness variants; bootstrap CIs, Wilcoxon tests, figures | progress lines `[k/N …]`, then the main tables; a few hours on 3 workers (`--quick`: ~10 min) | `results/*.csv`, `results/summary.json`, `results/tables.md`, `figures/*.png` |
+| 8 | `uv run python -m evaluate.run_experiments` | Replicated study: every policy (A–E) on 8 real 4-week windows and 10 semi-synthetic seeds, plus sensitivity and robustness variants; bootstrap CIs, Wilcoxon tests, figures | progress lines `[k/N …]`, then the main tables; about 30 min on 4 workers (`--quick`: ~10 min) | `results/*.csv`, `results/summary.json`, `results/tables.md`, `figures/*.png` |
 | 8b | `uv run python -m evaluate.feedback` | Feedback-loop study: consecutive semi-synthetic seasons in which reporting responds to service | per-chain progress lines, then a last-season table | `results/feedback_*.csv`, `figures/feedback_loop.png` |
 | 9 | `uv run python -m dashboard.traces` | Precomputes the offline demo: the demo week under every policy | `real D. Fair LP, corrected demand ε=0.1  43 frames` … | `results/demo/` (already committed) |
 | 10 | `uv run python -m dashboard.app` | Starts the dashboard backend and serves the built frontend on http://localhost:8000; uses Kafka live if a broker answers, else offline playback | `Uvicorn running on http://127.0.0.1:8000` | Open the URL in a browser |
@@ -166,14 +166,22 @@ HPD's real decisions, which are not public. **D** is the fair LP on corrected de
 
 | | B: efficiency-only | D: fair + correction | Paired evidence |
 |---|---|---|---|
-| Semi-synthetic: worst-quartile true problems unresolved | 75.4% | **67.7%** | better in 10/10 seeds, Holm p = 0.021 |
-| Semi-synthetic: income-quartile gap in unresolved problems | 35.1 pp | **20.7 pp** | 10/10, p = 0.021 |
+| Semi-synthetic: worst-quartile true problems unresolved | 75.4% | **67.7%** | better in 10/10 seeds, Holm p = 0.023 |
+| Semi-synthetic: income-quartile gap in unresolved problems | 35.1 pp | **20.7 pp** | 10/10, p = 0.023 |
 | Semi-synthetic: worst-quartile *reported* SLA failures (the cost) | 36.7% | 40.5% | worse in 10/10 |
 | Semi-synthetic: inspector utilisation (proactive search; 52% finds nothing) | 72% | 81% | |
 | Real: reports waiting > 72 h | 18.4% | 17.8% | 5 better / 1 worse / 2 tied of 8 windows, not significant |
 
 - **The gains depend on the correction.** Fairness constraints on observed complaints alone (C) leave
-  the true-problem gap at 33.7 pp.
+  the true-problem gap at 33.7 pp. Correction without fairness (E) closes it only to 31.2 pp:
+  both parts are needed.
+- **Robust to the direction of the bias.** D helps under every tested reporting gradient, reversed
+  included, and at a proactive hit rate of 10%. It stops helping when repeat reports carry no
+  information about first reports (hurdle scenario).
+- **Over five simulated seasons with a feedback loop** (reporting falls where service is late),
+  efficiency-only dispatch widens the gap from 35 to 45 pp; D narrows it from 21 to 10 pp, partly
+  because Q4's reported service gets worse.
+- **Building size** (MapPLUTO) explains about 30% of the higher reporting in low-income NTAs.
 - **On the real complaints all optimised policies perform alike**, because low-income NTAs
   already report 3.3× more per renter household.
 - **Capacity matters far more than the policy on real data.** At 25 inspectors, worst-quartile SLA

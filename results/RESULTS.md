@@ -126,7 +126,37 @@ How to read it:
 
 ### Robustness (`robustness_table.csv`, `figures/robustness.png`)
 
-ROBUSTNESS_PLACEHOLDER
+Same semi-synthetic design, 10 seeds per variant, ε = 0.1. Each row is the paired difference vs B
+on the same seeds (mean [95% CI]); every difference shown is 10 / 10 seeds the same way (Holm p = 0.006).
+In the reversed gradient the worst-off quartile is Q4, not Q1.
+
+| Variant (P(reported) Q1 → Q4) | D: worst-q unresolved | D: gap | D: worst-q SLA failures | E: worst-q unresolved | C: worst-q unresolved |
+|---|---|---|---|---|---|
+| main (0.35 → 0.80) | −7.7 [−7.8, −7.6] | −14.3 | +3.8 | −4.1 | −0.8 |
+| none (0.65 everywhere) | −1.9 [−2.0, −1.7] | −1.2 | **−4.1** | −1.3 | −0.6 |
+| mild (0.50 → 0.80) | −5.9 [−6.0, −5.7] | −10.0 | **−1.0** | −2.7 | −1.3 |
+| strong (0.20 → 0.80) | −8.0 [−8.1, −7.9] | −17.6 | +8.5 | −4.4 | −0.4 |
+| reversed (0.80 → 0.35) | −8.7 [−8.9, −8.5] | −9.8 | +1.7 | −3.6 | **+0.3** |
+| hit rate 0.1 | −3.7 [−3.7, −3.6] | −10.6 | +3.9 | −0.8 | −0.8 |
+| hit rate 0.25 | −5.3 [−5.4, −5.3] | −12.1 | +3.8 | −2.0 | −0.8 |
+| hit rate 0.75 | −9.6 [−9.6, −9.5] | −16.1 | +3.9 | −5.9 | −0.8 |
+| hurdle (misspecified) | −1.0 [−1.0, −0.9] | −1.5 | −4.3 | −0.0 | −0.9 |
+
+* **D helps under every reporting gradient, including the reversed one.** The correction estimates
+  each NTA's reporting rate from the data, so it works whichever way the bias runs. When the bias is
+  reversed, C (fairness on raw reports) makes the worst-off quartile slightly *worse* (+0.3 pp, gap
+  +1.8 pp); D still improves it by 8.7 pp.
+* **No bias, no harm.** With equal reporting everywhere D still improves things a little and *lowers*
+  worst-quartile SLA failures by 4.1 pp, so applying it where under-reporting is absent costs nothing.
+* **The reported-service cost grows with the bias.** D's extra SLA failures in the worst quartile go
+  from −1.0 pp (mild) to +3.8 (main) and +8.5 (strong): the more hidden demand, the more capacity
+  moves to proactive search.
+* **Low hit rates shrink but do not remove the benefit.** At a 10% hit rate D still lowers the
+  worst quartile's unresolved share by 3.7 pp and the gap by 10.6 pp; E's benefit almost vanishes
+  (−0.8). The fairness constraint matters most when proactive search is inefficient.
+* **When the estimator's assumption fails (hurdle), the correction does nothing.** D and C are then
+  equal (−1.0 vs −0.9 pp), and E equals B. This is the main threat: the benefit depends on repeat
+  reports carrying information about first reports.
 
 ### Feedback loop (`feedback_summary.csv`, `feedback_seasons.csv`, `figures/feedback_loop.png`)
 
@@ -192,19 +222,24 @@ series (motivation analysis) and `nta_income_quartiles.png` (fairness groups).
 2. **The benefit is shown on semi-synthetic data only.** The size of the gain depends on the
    assumed probability that a problem is reported at all: 0.35 / 0.50 / 0.65 / 0.80 for Q1–Q4, with
    NTA-level noise and negative-binomial repeat reports (`config.yaml: synthetic`). This gradient is
-   an assumption chosen to test the method, not an estimate. On real NYC heat complaints the
-   gradient is not visible (§4), and we cannot measure true problems on real data.
+   an assumption chosen to test the method, not an estimate. §4b varies it (none, mild, strong,
+   reversed): D helps in every case, by 1.9–8.7 pp. On real NYC heat complaints the gradient is not
+   visible (§4), and we cannot measure true problems on real data.
 3. **Proactive inspections are modelled simply.** A proactive inspection in an NTA finds a hidden
    problem with probability 0.5 if one exists (`config.yaml: proactive_hit_rate`). Real
-   canvassing costs and hit rates are unknown. Lower hit rates make D more wasteful.
+   canvassing costs and hit rates are unknown. §4b varies the hit rate from 0.1 to 0.75: D's
+   worst-quartile gain falls from 9.6 to 3.7 pp but stays positive.
 4. **Estimator choice.** ZT-NegBin is not identified on real data (heavy-tailed repeat counts), so
    the real-data runs use ZT-Poisson (`docs/estimator.md`). The correction is only as good as the
    estimate of each NTA's reporting rate.
 5. **Statistical power.** With 8 windows and 12 policies, Holm-adjusted p-values cannot go below
    0.094, so real-data differences of about 1 pp cannot reach significance even when they
-   go the same way in 7 of 8 windows. The sensitivity study uses 5 semi-synthetic seeds, against
-   10 in the main study.
-6. **Simplified operations.** Inspections are counted per NTA per cycle. There are no travel
+   go the same way in 7 of 8 windows. The sensitivity study uses 5 semi-synthetic seeds and the
+   feedback study 6; the main and robustness studies use 10.
+6. **The estimator's assumption is load-bearing.** When repeat reports carry no information about
+   first reports (hurdle scenario, §4b), the correction adds nothing over C.
+7. **The feedback loop is assumed.** Its form and strength (β = 2) are not estimated from data.
+8. **Simplified operations.** Inspections are counted per NTA per cycle. There are no travel
    times, inspector shifts, boroughs or repeat visits, and an inspection closes all open reports of
    a building.
 
@@ -217,6 +252,9 @@ series (motivation analysis) and `nta_income_quartiles.png` (fairness groups).
 | `summary.csv`, `quartile_summary.csv` | mean, bootstrap CI, sd and n per policy (× quartile) and metric |
 | `paired_tests.csv` | each policy vs B: mean difference and its CI, wins/losses, Wilcoxon p, Holm p |
 | `sensitivity_summary.csv` | summary rows for the K and cycle-length sweep |
+| `robustness_table.csv` | robustness variants: paired differences vs B for C, D, E |
+| `feedback_seasons.csv`, `feedback_summary.csv` | feedback-loop study: per seed × season × quartile, and summaries |
+| `building_size_check.csv` | reporting rates by income quartile within building-size bands |
 | `main_table_real.csv`, `main_table_synthetic.csv`, `tables.md` | the formatted tables above |
 | `nta_map.csv` | per-NTA metrics behind the map |
 | `demo_failure_series.csv` | per-cycle series behind the time-series figure |
