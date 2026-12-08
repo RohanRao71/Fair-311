@@ -593,20 +593,23 @@ Pick 5–6 for a conference paper; Figures 4, 5 and 6 are essential.
 - **Construct.** "True problems" exist only in semi-synthetic data. The reporting gradient
   (0.35 → 0.80) is an assumption.
 - **Estimator.** Identification relies on the repeat-report assumption. It fails in the hurdle
-  scenario, and ZT-NegBin is not identified on real data. Building size confounds repeat counts.
+  scenario, and ZT-NegBin is not identified on real data. Building size explains about 30% of the
+  real-data reporting gradient (MapPLUTO stratification, `docs/estimator.md`); the rest remains.
 - **Simulator.** There are no travel times, shifts or borough assignments, and an inspection
   closes a whole building incident. It reproduces HPD's median wait within 10% but captures NTA
   variation only weakly (ρ = 0.38).
 - **Baseline.** B models current practice. HPD's real decision rules are unknown.
-- **Proactive model.** A fixed hit rate of 0.5, with no extra cost per proactive visit.
-- **Statistics.** n = 8 real windows limits power, and the sensitivity study used 5 seeds.
+- **Proactive model.** A hit rate of 0.5 in the main study, with no extra cost per proactive visit.
+  The robustness study varies it from 0.1 to 0.75 (`results/robustness_table.csv`).
+- **Statistics.** n = 8 real windows limits power, and the sensitivity study uses 5 seeds.
+- **Feedback loop.** Its form (logistic response to SLA failures, β = 2) is assumed, not estimated.
 - **External validity.** One city, one complaint type, two seasons.
 
 ## 12. Future improvements
 
 1. **Better estimator:**
-   - building-level counts with log(residential units) from PLUTO as an offset (this should also
-     fix the NegBin degeneracy);
+   - building-level counts with log(residential units) from PLUTO as an offset (this could also
+     fix the NegBin degeneracy; the stratified check in `estimate.building_size` is done);
    - spatial pooling (cf. Agostini et al. 2024);
    - comparison with the Boxer et al. (2025) estimates.
 2. **Learning p online.** Update reporting probabilities from proactive-inspection outcomes
@@ -615,8 +618,7 @@ Pick 5–6 for a conference paper; Figures 4, 5 and 6 are essential.
 4. **Other fairness notions:** NTA-level rather than quartile-level fairness, max-min over NTAs,
    and fairness over time (cumulative).
 5. **Other domains:** complaint types with documented under-reporting, and other cities.
-6. **Extra ablation:** an efficiency LP on corrected demand without fairness (ε → ∞). It isolates
-   the effect of proactive capacity from the effect of the fairness constraint.
+6. ~~Extra ablation (efficiency LP on corrected demand)~~: done, policy E.
 7. **Field validation:** compare predicted hidden demand with HPD proactive-inspection or
    violation records (e.g. HPD Housing Maintenance Code Violations on NYC Open Data).
 

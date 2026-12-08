@@ -319,7 +319,8 @@ def feedback_loop(fsum: pd.DataFrame, cfg: dict[str, Any]) -> None:
         ax.set_xticks(sorted(d["season"].unique() + 1))
     axes[0].legend(fontsize=7.5, loc="best")
     fig.suptitle(f"Feedback loop: reporting falls where reports wait past the SLA (β = {fb['beta']:g}, tolerated "
-                 f"failure share {fb['tolerance']:g}); {fb['seeds']} seeds, bands = 95% CI",
+                 f"failure share {fb['tolerance']:g}); {fb['seeds']} seeds, bands = 95% CI. "
+                 "B is hidden under E in the first two panels: both serve reported complaints identically",
                  x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
     _save(fig, "feedback_loop.png")
